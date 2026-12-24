@@ -703,7 +703,7 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('
 document.querySelectorAll('.mvi').forEach(el=>io2.observe(el));
 // timeline progress
 let raf=0;const scheds=[...document.querySelectorAll('.sched')];
-const SDA=CSS.supports&&CSS.supports('animation-timeline: view()');scheds.forEach(sc=>{const l=document.createElement('li');l.className='tl';l.setAttribute('aria-hidden','true');const hd=document.createElement('li');hd.className='tlh';hd.setAttribute('aria-hidden','true');sc.prepend(l,hd);sc._tl=l;sc._hd=hd});const cache1=sc=>{const t=sc.getBoundingClientRect().top;sc._lis=[...sc.children].filter(li=>!li.classList.contains('leg')&&!li.classList.contains('tl')&&!li.classList.contains('tlh')).map(li=>[li,li.getBoundingClientRect().top-t+18]);sc._ok=1};addEventListener('resize',()=>scheds.forEach(sc=>sc._ok=0));
+const SDA=CSS.supports&&CSS.supports('animation-timeline: view()');scheds.forEach(sc=>{const l=document.createElement('li');l.className='tl';l.setAttribute('aria-hidden','true');const hd=document.createElement('li');hd.className='tlh';hd.setAttribute('aria-hidden','true');hd.innerHTML='<i class="tlhv"><svg viewBox=\"0 0 18 32\" width=\"16\" height=\"28\"><rect x=\"1.5\" y=\"1.5\" width=\"15\" height=\"29\" rx=\"5\" fill=\"#fff\" stroke=\"#111418\" stroke-width=\"2\"/><rect x=\"4\" y=\"21\" width=\"10\" height=\"6.5\" rx=\"2\" fill=\"#1c2536\"/><rect x=\"1.5\" y=\"15\" width=\"15\" height=\"3.2\" fill=\"var(--c,#f08300)\"/><rect x=\"5\" y=\"5\" width=\"8\" height=\"2.6\" rx=\"1.3\" fill=\"#1c2536\"/><circle cx=\"5.2\" cy=\"28.6\" r=\"1.4\" fill=\"#ffd400\"/><circle cx=\"12.8\" cy=\"28.6\" r=\"1.4\" fill=\"#ffd400\"/></svg></i>';sc.prepend(l,hd);sc._tl=l;sc._hd=hd});const cache1=sc=>{const t=sc.getBoundingClientRect().top;sc._lis=[...sc.children].filter(li=>!li.classList.contains('leg')&&!li.classList.contains('tl')&&!li.classList.contains('tlh')).map(li=>[li,li.getBoundingClientRect().top-t+18]);sc._ok=1};addEventListener('resize',()=>scheds.forEach(sc=>sc._ok=0));
 const up=()=>{raf=0;if(window.__jump)return;const H=vh(),y=H*.62,SC=new Map(),W=[];
  // phase 1: reads only
  for(const sc of scheds){const sec=sc._sec||(sc._sec=sc.closest('section')||document.body);let sr=SC.get(sec);if(!sr){sr=sec.getBoundingClientRect();SC.set(sec,sr)}
@@ -1232,6 +1232,22 @@ T.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-re
  for(const id in PB){const sec=document.getElementById(id);if(!sec)continue;const[k,t,sub]=PB[id];const d=document.createElement('div');d.className='plb '+k;d.setAttribute('aria-hidden','true');
   d.innerHTML='<div class="sky"><span class="cl c1"></span><span class="cl c2"></span><div class="pw">'+PL+'</div><span class="puff"></span></div><div class="rw"><i></i></div><p><b>'+t+'</b><small>'+sub+'</small></p>';
   const h=sec.querySelector('.dhead');h.parentNode.insertBefore(d,h.nextSibling);io.observe(d)}}
+</script>
+<style>
+/* 滑動進度的前端改成小電車 */
+.sched>li.tlh::before{content:none!important}
+.sched>li.tlh .tlhv{position:absolute;left:50%;top:0;width:16px;height:28px;transform:translate(-50%,-50%);filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.3))}
+.sched>li.tlh .tlhv svg{display:block}
+.js-motion .con:not(.moving):not(.gap)::before{content:none!important}
+.con>.conh{display:none}
+@supports (animation-timeline: view()){
+ .js-motion .con:not(.moving):not(.gap)>.conh{display:block;position:absolute;left:-2.5px;top:0;width:0;height:100%;pointer-events:none;z-index:2;animation:tlhead linear both;animation-timeline:view(block 62% 38%)}
+ .con>.conh>i{position:absolute;left:0;top:0;width:16px;height:28px;transform:translate(-50%,-50%);filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.3))}
+ .con>.conh svg{display:block}
+}
+</style>
+<script>
+{const SVG='<svg viewBox="0 0 18 32" width="16" height="28"><rect x="1.5" y="1.5" width="15" height="29" rx="5" fill="#fff" stroke="#111418" stroke-width="2"/><rect x="4" y="21" width="10" height="6.5" rx="2" fill="#1c2536"/><rect x="1.5" y="15" width="15" height="3.2" fill="var(--c,#f08300)"/><rect x="5" y="5" width="8" height="2.6" rx="1.3" fill="#1c2536"/><circle cx="5.2" cy="28.6" r="1.4" fill="#ffd400"/><circle cx="12.8" cy="28.6" r="1.4" fill="#ffd400"/></svg>';document.querySelectorAll('.con').forEach(c=>{if(!c.querySelector(':scope>.conh'))c.insertAdjacentHTML('beforeend','<span class="conh" aria-hidden="true"><i>'+SVG+'</i></span>')})}
 </script>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}

@@ -131,7 +131,7 @@ li.leg.moving::before{display:block!important;content:"";position:absolute;left:
   <div class="wrap">
     <h1><span class="h1a">大阪</span><span class="h1b">京都</span><span class="h1c">神戶</span></h1>
     <div class="meta"><span>2027.1.13 — 1.20</span><span>7 泊 8 日</span><span id="nowbar" role="status"></span></div>
-    <div class="board" id="board" data-lg="zh" aria-hidden="true"><div class="bd-top"><span class="bd-ttl"><b>次の行程</b><em>下一個行程</em></span><span class="bd-city" id="bdcity"></span><span class="bd-clk" id="bdclk"></span></div><div class="bd-cols"><span class="c1"><b data-j="種別" data-e="Type" data-z="類別">類別</b></span><span class="c2"><b data-j="時刻" data-e="Time" data-z="時間">時間</b></span><span class="c3"><b data-j="行先" data-e="For" data-z="前往">前往</b></span></div><div class="bd-rows" id="bdrows"></div><div class="bd-msg"><div class="bd-mi" id="bdmi"></div></div></div>
+    <div class="board" id="board" data-lg="zh" aria-hidden="true"><div class="bd-top"><span class="bd-ttl"><b>次の行程</b><em>下個行程</em></span><span class="bd-city" id="bdcity"></span><span class="bd-clk" id="bdclk"></span></div><div class="bd-cols"><span class="c1"><b data-j="種別" data-e="Type" data-z="類別">類別</b></span><span class="c2"><b data-j="時刻" data-e="Time" data-z="時間">時間</b></span><span class="c3"><b data-j="行先" data-e="For" data-z="前往">前往</b></span></div><div class="bd-rows" id="bdrows"></div><div class="bd-msg"><div class="bd-mi" id="bdmi"></div></div></div>
     <div hidden aria-hidden="true"><div id="rail"><div class="trk"></div><div class="train" id="train"><em id="trainlbl"></em></div></div></div>
     <details id="demo"><summary>試看旅行中的樣子</summary>
       <div class="dm"><label>日期 <select id="dmd"><option value="13">1/13</option><option value="14">1/14</option><option value="15">1/15</option><option value="16">1/16</option><option value="17">1/17</option><option value="18">1/18</option><option value="19">1/19</option><option value="20">1/20</option></select></label>
@@ -501,7 +501,7 @@ document.getElementById('dmgo').addEventListener('click',()=>{q='2027-01-'+docum
 document.getElementById('dmoff').addEventListener('click',()=>{q=null;tick();scrollTo({top:0,behavior:'smooth'})});
 // 時間軸小電車：停在「現在」的位置，時間到就沿著線開到下一站
 const TLT=document.createElement('div');TLT.id='tlt';TLT.setAttribute('aria-hidden','true');
-TLT.innerHTML='<i class="tlt-r"></i><svg viewBox="0 0 18 32" width="18" height="32"><rect x="1.5" y="1.5" width="15" height="29" rx="5" fill="#fff" stroke="#111418" stroke-width="2"/><rect x="4" y="21" width="10" height="6.5" rx="2" fill="#1c2536"/><rect x="1.5" y="15" width="15" height="3.2" fill="var(--c,#f08300)"/><rect x="5" y="5" width="8" height="2.6" rx="1.3" fill="#1c2536"/><circle cx="5.2" cy="28.6" r="1.4" fill="#ffd400"/><circle cx="12.8" cy="28.6" r="1.4" fill="#ffd400"/></svg>';
+TLT.innerHTML='<i class="tlt-r"></i><svg viewBox="0 0 18 32" width="18" height="32"><rect x="2.5" y="3" width="15" height="29" rx="5" fill="rgba(0,0,0,.22)"/><rect x="1.5" y="1.5" width="15" height="29" rx="5" fill="#fff" stroke="#111418" stroke-width="2"/><rect x="4" y="21" width="10" height="6.5" rx="2" fill="#1c2536"/><rect x="1.5" y="15" width="15" height="3.2" fill="var(--c,#f08300)"/><rect x="5" y="5" width="8" height="2.6" rx="1.3" fill="#1c2536"/><circle cx="5.2" cy="28.6" r="1.4" fill="#ffd400"/><circle cx="12.8" cy="28.6" r="1.4" fill="#ffd400"/></svg>';
 let placeTrain=()=>{const n=jst(),m=n.min,el=document.querySelector('.sched>li.now,.moving');if(!el){TLT.remove();return}
  let box,top,f=0;
  if(el.matches('.con')){const sec=el.closest('section'),rows=[...sec.querySelectorAll('.sched>li[data-s]')];let pv=null,nx=null;for(const r of rows){if(+r.dataset.e<=m)pv=r;else if(+r.dataset.s>m){nx=r;break}}
@@ -564,7 +564,8 @@ document.getElementById('plist').addEventListener('change',()=>setTimeout(chk,0)
 <script>
 {
 const f=document.getElementById('spf'),t=document.getElementById('spt'),m=document.getElementById('days');let raf=0;
-const up=()=>{raf=0;if(window.__jump)return;const r=m.getBoundingClientRect(),h=r.height-innerHeight*.5;const p=Math.max(0,Math.min(1,(innerHeight*.3-r.top)/h));f.style.transform=`scaleX(${p.toFixed(4)})`;t.style.transform=`translate3d(calc(max(40px,${(p*100).toFixed(2)}vw) - 100%),0,0)`};
+if(CSS.supports&&CSS.supports('animation-timeline','scroll()')){m.style.viewTimelineName='--days';document.documentElement.classList.add('sp-sda')}
+let cp=null;const up=()=>{raf=0;if(window.__jump||document.documentElement.classList.contains('sp-sda'))return;const r=m.getBoundingClientRect(),h=r.height-innerHeight*.5;const p=Math.max(0,Math.min(1,(innerHeight*.3-r.top)/h));f.style.transform=`scaleX(${p.toFixed(4)})`;t.style.transform=`translate3d(calc(max(40px,${(p*100).toFixed(2)}vw) - 100%),0,0)`};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up();
 }
 </script>
@@ -703,7 +704,9 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('
 document.querySelectorAll('.mvi').forEach(el=>io2.observe(el));
 // timeline progress
 let raf=0;const scheds=[...document.querySelectorAll('.sched')];
-const SDA=CSS.supports&&CSS.supports('animation-timeline: view()');scheds.forEach(sc=>{const l=document.createElement('li');l.className='tl';l.setAttribute('aria-hidden','true');const hd=document.createElement('li');hd.className='tlh';hd.setAttribute('aria-hidden','true');hd.innerHTML='<i class="tlhv"><svg viewBox=\"0 0 18 32\" width=\"16\" height=\"28\"><rect x=\"1.5\" y=\"1.5\" width=\"15\" height=\"29\" rx=\"5\" fill=\"#fff\" stroke=\"#111418\" stroke-width=\"2\"/><rect x=\"4\" y=\"21\" width=\"10\" height=\"6.5\" rx=\"2\" fill=\"#1c2536\"/><rect x=\"1.5\" y=\"15\" width=\"15\" height=\"3.2\" fill=\"var(--c,#f08300)\"/><rect x=\"5\" y=\"5\" width=\"8\" height=\"2.6\" rx=\"1.3\" fill=\"#1c2536\"/><circle cx=\"5.2\" cy=\"28.6\" r=\"1.4\" fill=\"#ffd400\"/><circle cx=\"12.8\" cy=\"28.6\" r=\"1.4\" fill=\"#ffd400\"/></svg></i>';sc.prepend(l,hd);sc._tl=l;sc._hd=hd});const cache1=sc=>{const t=sc.getBoundingClientRect().top;sc._lis=[...sc.children].filter(li=>!li.classList.contains('leg')&&!li.classList.contains('tl')&&!li.classList.contains('tlh')).map(li=>[li,li.getBoundingClientRect().top-t+18]);sc._ok=1};addEventListener('resize',()=>scheds.forEach(sc=>sc._ok=0));
+const SDA=CSS.supports&&CSS.supports('animation-timeline: view()');scheds.forEach(sc=>{const l=document.createElement('li');l.className='tl';l.setAttribute('aria-hidden','true');const hd=document.createElement('li');hd.className='tlh';hd.setAttribute('aria-hidden','true');hd.innerHTML='<i class="tlhv"><svg viewBox=\"0 0 18 32\" width=\"16\" height=\"28\"><rect x=\"2.5\" y=\"3\" width=\"15\" height=\"29\" rx=\"5\" fill=\"rgba(0,0,0,.22)\"/><rect x=\"1.5\" y=\"1.5\" width=\"15\" height=\"29\" rx=\"5\" fill=\"#fff\" stroke=\"#111418\" stroke-width=\"2\"/><rect x=\"4\" y=\"21\" width=\"10\" height=\"6.5\" rx=\"2\" fill=\"#1c2536\"/><rect x=\"1.5\" y=\"15\" width=\"15\" height=\"3.2\" fill=\"var(--c,#f08300)\"/><rect x=\"5\" y=\"5\" width=\"8\" height=\"2.6\" rx=\"1.3\" fill=\"#1c2536\"/><circle cx=\"5.2\" cy=\"28.6\" r=\"1.4\" fill=\"#ffd400\"/><circle cx=\"12.8\" cy=\"28.6\" r=\"1.4\" fill=\"#ffd400\"/></svg></i>';sc.prepend(l,hd);sc._tl=l;sc._hd=hd});const cache1=sc=>{const t=sc.getBoundingClientRect().top;sc._lis=[...sc.children].filter(li=>!li.classList.contains('leg')&&!li.classList.contains('tl')&&!li.classList.contains('tlh')).map(li=>[li,li.getBoundingClientRect().top-t+18]);sc._ok=1};addEventListener('resize',()=>scheds.forEach(sc=>sc._ok=0));
+let lr=0;const live=new Set();const step=()=>{lr=0;let more=false;for(const sc of live){const d=sc._tv-sc._cv;sc._cv=Math.abs(d)<.0008?sc._tv:sc._cv+d*.32;const v=sc._cv;sc._tl.style.transform='scale3d(1,'+v.toFixed(4)+',1)';sc._hd.style.transform='translate3d(0,'+(v*sc._H).toFixed(1)+'px,0)';sc._hd.style.opacity=(v>0.01&&v<0.99)?1:0;sc._wv=v;if(sc._cv!==sc._tv)more=true;else live.delete(sc)}if(more)lr=requestAnimationFrame(step)};
+const kick=()=>{for(const sc of scheds)if(sc._tv!==undefined&&(sc._cv!==sc._tv||sc._wv!==sc._tv))live.add(sc);if(!lr&&live.size)lr=requestAnimationFrame(step)};
 const up=()=>{raf=0;if(window.__jump)return;const H=vh(),y=H*.62,SC=new Map(),W=[];
  // phase 1: reads only
  for(const sc of scheds){const sec=sc._sec||(sc._sec=sc.closest('section')||document.body);let sr=SC.get(sec);if(!sr){sr=sec.getBoundingClientRect();SC.set(sec,sr)}
@@ -712,7 +715,7 @@ const up=()=>{raf=0;if(window.__jump)return;const H=vh(),y=H*.62,SC=new Map(),W=
   if(!sc._ok)cache1(sc);W.push([sc,r])}
  // phase 2: writes only
  for(const [sc,r,past] of W){if(!r){if(!SDA&&past&&sc._p!=='1'){sc._p='1';sc._tl.style.transform='scaleY(1)'}continue}
-  if(!SDA){const v=Math.max(0,Math.min(1,(y-r.top)/r.height)).toFixed(3);if(sc._p!==v){sc._p=v;sc._tl.style.transform='scaleY('+v+')';sc._hd.style.transform='translateY('+(v*100)+'%)';sc._hd.style.opacity=(v>0.01&&v<0.99)?1:0}}
+  if(!SDA){sc._tv=Math.max(0,Math.min(1,(y-r.top)/r.height));sc._H=r.height;if(sc._cv===undefined)sc._cv=sc._tv;kick()}
   for(const [li,off] of sc._lis||[]){const on=r.top+off<y;if(li._on!==on){li._on=on;li.classList.toggle('past',on)}}}};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up();
 }
@@ -1236,19 +1239,29 @@ T.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-re
 <style>
 /* 滑動進度的前端改成小電車 */
 .sched>li.tlh::before{content:none!important}
-.sched>li.tlh .tlhv{position:absolute;left:50%;top:0;width:16px;height:28px;transform:translate(-50%,-50%);filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.3))}
+.sched>li.tlh .tlhv{position:absolute;left:50%;top:0;width:16px;height:28px;transform:translate(-50%,-50%)}.sched>li.tlh{will-change:transform,opacity;backface-visibility:hidden}
 .sched>li.tlh .tlhv svg{display:block}
 .js-motion .con:not(.moving):not(.gap)::before{content:none!important}
 .con>.conh{display:none}
 @supports (animation-timeline: view()){
  .js-motion .con:not(.moving):not(.gap)>.conh{display:block;position:absolute;left:-2.5px;top:0;width:0;height:100%;pointer-events:none;z-index:2;animation:tlhead linear both;animation-timeline:view(block 62% 38%)}
- .con>.conh>i{position:absolute;left:0;top:0;width:16px;height:28px;transform:translate(-50%,-50%);filter:drop-shadow(0 1.5px 2px rgba(0,0,0,.3))}
+ .con>.conh>i{position:absolute;left:0;top:0;width:16px;height:28px;transform:translate(-50%,-50%)}.js-motion .con:not(.moving):not(.gap)>.conh{will-change:transform,opacity;backface-visibility:hidden}
  .con>.conh svg{display:block}
 }
 </style>
 <script>
-{const SVG='<svg viewBox="0 0 18 32" width="16" height="28"><rect x="1.5" y="1.5" width="15" height="29" rx="5" fill="#fff" stroke="#111418" stroke-width="2"/><rect x="4" y="21" width="10" height="6.5" rx="2" fill="#1c2536"/><rect x="1.5" y="15" width="15" height="3.2" fill="var(--c,#f08300)"/><rect x="5" y="5" width="8" height="2.6" rx="1.3" fill="#1c2536"/><circle cx="5.2" cy="28.6" r="1.4" fill="#ffd400"/><circle cx="12.8" cy="28.6" r="1.4" fill="#ffd400"/></svg>';document.querySelectorAll('.con').forEach(c=>{if(!c.querySelector(':scope>.conh'))c.insertAdjacentHTML('beforeend','<span class="conh" aria-hidden="true"><i>'+SVG+'</i></span>')})}
+{const SVG='<svg viewBox="0 0 18 32" width="16" height="28"><rect x="2.5" y="3" width="15" height="29" rx="5" fill="rgba(0,0,0,.22)"/><rect x="1.5" y="1.5" width="15" height="29" rx="5" fill="#fff" stroke="#111418" stroke-width="2"/><rect x="4" y="21" width="10" height="6.5" rx="2" fill="#1c2536"/><rect x="1.5" y="15" width="15" height="3.2" fill="var(--c,#f08300)"/><rect x="5" y="5" width="8" height="2.6" rx="1.3" fill="#1c2536"/><circle cx="5.2" cy="28.6" r="1.4" fill="#ffd400"/><circle cx="12.8" cy="28.6" r="1.4" fill="#ffd400"/></svg>';document.querySelectorAll('.con').forEach(c=>{if(!c.querySelector(':scope>.conh'))c.insertAdjacentHTML('beforeend','<span class="conh" aria-hidden="true"><i>'+SVG+'</i></span>')})}
 </script>
+<style>
+@supports not (animation-timeline: view()){.sched>li.tlh{height:0!important}.js-motion .sched>.tl{will-change:transform;backface-visibility:hidden}}
+</style>
+<style>
+html.sp-sda{timeline-scope:--days}
+html.sp-sda #spf{animation:spfill linear both;animation-timeline:--days;animation-range:cover 0% contain 100%;transform-origin:0 50%;will-change:transform}
+html.sp-sda #spt{animation:sptrain linear both;animation-timeline:--days;animation-range:cover 0% contain 100%;will-change:transform}
+@keyframes spfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sptrain{from{transform:translate3d(calc(40px - 100%),0,0)}to{transform:translate3d(calc(100vw - 100%),0,0)}}
+</style>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>

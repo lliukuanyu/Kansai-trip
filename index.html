@@ -499,6 +499,22 @@ rnd();document.getElementById('demo').addEventListener('toggle',e=>{if(e.target.
 document.getElementById('dmrnd').addEventListener('click',()=>{rnd();document.getElementById('dmgo').click()});
 document.getElementById('dmgo').addEventListener('click',()=>{q='2027-01-'+document.getElementById('dmd').value+'T'+(document.getElementById('dmt').value||'12:00');tick();btn.click()});
 document.getElementById('dmoff').addEventListener('click',()=>{q=null;tick();scrollTo({top:0,behavior:'smooth'})});
+// 時間軸小電車：停在「現在」的位置，時間到就沿著線開到下一站
+const TLT=document.createElement('div');TLT.id='tlt';TLT.setAttribute('aria-hidden','true');
+TLT.innerHTML='<i class="tlt-r"></i><svg viewBox="0 0 18 32" width="18" height="32"><rect x="1.5" y="1.5" width="15" height="29" rx="5" fill="#fff" stroke="#111418" stroke-width="2"/><rect x="4" y="21" width="10" height="6.5" rx="2" fill="#1c2536"/><rect x="1.5" y="15" width="15" height="3.2" fill="var(--c,#f08300)"/><rect x="5" y="5" width="8" height="2.6" rx="1.3" fill="#1c2536"/><circle cx="5.2" cy="28.6" r="1.4" fill="#ffd400"/><circle cx="12.8" cy="28.6" r="1.4" fill="#ffd400"/></svg>';
+let placeTrain=()=>{const n=jst(),m=n.min,el=document.querySelector('.sched>li.now,.moving');if(!el){TLT.remove();return}
+ let box,top,f=0;
+ if(el.matches('.con')){const sec=el.closest('section'),rows=[...sec.querySelectorAll('.sched>li[data-s]')];let pv=null,nx=null;for(const r of rows){if(+r.dataset.e<=m)pv=r;else if(+r.dataset.s>m){nx=r;break}}
+  if(pv&&nx){const a=+pv.dataset.e,b=+nx.dataset.s;f=b>a?(m-a)/(b-a):.5}box=el;top=Math.max(14,Math.min(el.clientHeight-14,el.clientHeight*f))}
+ else{const S=+el.dataset.s,E=+el.dataset.e;f=m<S?0:m>=E?1:(m-S)/Math.max(1,E-S);box=el.parentElement;top=el.offsetTop+Math.max(16,Math.min(el.offsetHeight-16,el.offsetHeight*f))}
+ const moved=TLT.parentElement!==box;if(moved){TLT.style.transition='none';box.appendChild(TLT)}
+ const bw=box.matches('.con')?parseFloat(getComputedStyle(box).borderLeftWidth)||3:0;TLT.style.left=(box.matches('.con')?-bw/2:1.5)+'px';
+ TLT.classList.toggle('mv',el.matches('.moving'));TLT.style.top=top+'px';
+ if(moved){void TLT.offsetWidth;TLT.style.transition=''}};
+{const _t=tick;tick=function(){_t();placeTrain()}}
+addEventListener('resize',()=>{if(TLT.parentElement)placeTrain()});
+const tltIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))requestAnimationFrame(placeTrain)});let tltBox=null;
+{const _p=placeTrain;placeTrain=()=>{_p();const b=TLT.parentElement;if(b!==tltBox){if(tltBox)tltIO.unobserve(tltBox);tltBox=b;if(b)tltIO.observe(b)}}}
 tick();setInterval(tick,30000);
 // 旅行期間打開網頁自動跳到現在的行程
 {const n=jst(),di=Math.round((Date.UTC(n.y,n.mo-1,n.d)-T0)/864e5);
@@ -1172,6 +1188,50 @@ T.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-re
 </style>
 <script>
 {const W=document.getElementById('mbdw'),H=document.querySelector('.hero');if(W&&H)new IntersectionObserver(es=>{W.classList.toggle('on',!es[0].isIntersecting)},{threshold:0,rootMargin:'-2px 0px 0px 0px'}).observe(H)}
+</script>
+<style>
+#tlt{position:absolute;left:1.5px;top:0;z-index:6;width:18px;height:32px;transform:translate(-50%,-50%);transition:top 1.6s cubic-bezier(.45,0,.2,1);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+#tlt svg{display:block;animation:tltb 1.1s ease-in-out infinite}
+#tlt .tlt-r{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--now,#e0352b);animation:tltr 1.8s ease-out infinite}
+#tlt.mv svg{animation:tltb .45s ease-in-out infinite}
+@keyframes tltb{50%{transform:translateY(1px)}}
+@keyframes tltr{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){#tlt,#tlt svg,#tlt .tlt-r{animation:none;transition:none}}
+</style>
+<style>
+.plb{position:relative;margin:0 0 20px;padding:0 0 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);container-type:inline-size;overflow:hidden}
+.plb .sky{position:relative;height:92px}
+.plb .rw{position:relative;height:8px;margin:0 6px;background:#2b2f36;border-radius:2px;overflow:hidden}
+.plb .rw i{position:absolute;inset:3px 0 auto 0;height:2px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 30px)}
+.plb p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:10px 6px 0}
+.plb p b{font-size:clamp(17px,4.4vw,22px);font-weight:900;color:var(--ink)}
+.plb p small{font-size:12.5px;font-weight:700;color:var(--mute)}
+.plb .pw{position:absolute;left:0;bottom:0;width:64px;height:24px;will-change:transform;opacity:0}
+.plb .pl{display:block;transform-origin:70% 60%}
+.plb .cl{position:absolute;height:14px;border-radius:14px;background:#eef1f5;opacity:.9}
+.plb .cl::before{content:"";position:absolute;left:22%;top:-8px;width:46%;height:16px;border-radius:50%;background:inherit}
+.plb .c1{width:58px;top:18px;left:62%}.plb .c2{width:42px;top:44px;left:18%}
+.plb .puff{position:absolute;bottom:0;left:0;width:18px;height:10px;border-radius:50%;background:#cfd5dd;opacity:0}
+.plb.play .cl{animation:plcl 9s linear infinite}.plb.play .c2{animation-duration:13s}
+@keyframes plcl{from{transform:translateX(30cqw)}to{transform:translateX(-80cqw)}}
+.plb.land.play .pw{animation:plland 5.5s cubic-bezier(.3,.1,.3,1) infinite}
+.plb.land.play .pl{animation:plpitch 5.5s ease-in-out infinite}
+@keyframes plland{0%{opacity:0;transform:translate(-70px,-70px)}8%{opacity:1}52%{transform:translate(42cqw,-2px)}56%{transform:translate(47cqw,0)}86%{opacity:1;transform:translate(72cqw,0)}100%{opacity:0;transform:translate(78cqw,0)}}
+@keyframes plpitch{0%{transform:rotate(9deg)}48%{transform:rotate(4deg)}55%,100%{transform:rotate(0)}}
+.plb.land.play .puff{animation:plpuff 5.5s ease-out infinite}
+@keyframes plpuff{0%,53%{opacity:0;transform:translate(46cqw,0) scale(.4)}56%{opacity:.9;transform:translate(46cqw,-2px) scale(1)}75%,100%{opacity:0;transform:translate(42cqw,-8px) scale(2.2)}}
+.plb.take.play .pw{animation:pltake 5.5s cubic-bezier(.5,0,.6,1) infinite}
+.plb.take.play .pl{animation:plrot 5.5s ease-in-out infinite}
+@keyframes pltake{0%{opacity:0;transform:translate(2cqw,0)}8%{opacity:1}48%{transform:translate(40cqw,0)}88%{opacity:1;transform:translate(78cqw,-64px)}100%{opacity:0;transform:translate(92cqw,-82px)}}
+@keyframes plrot{0%,42%{transform:rotate(0)}58%,100%{transform:rotate(-13deg)}}
+@media (prefers-reduced-motion:reduce){.plb .pw{opacity:1;transform:translate(40cqw,-20px)}.plb *{animation:none!important}}
+</style>
+<script>
+{const PB={day1:['land','16:30 抵達 神戶空港','歡迎來到關西'],day8:['take','17:30 神戶空港 起飛','回家囉']};const PL='<svg class="pl" viewBox="0 0 64 24" width="64" height="24"><path d="M4 13.5c0-1.6 1.3-2.7 3-2.7h40c6 0 11 1.6 13.5 3.2 1 .7.7 1.8-.5 2.1-3 .8-7.5 1.2-13 1.2H8.5C6 17.3 4 15.8 4 13.5z" fill="#fff" stroke="#111418" stroke-width="1.8"/><path d="M5 11.2 2.2 3.2h5.6l7.4 7.6z" fill="var(--ai)" stroke="#111418" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 14.5 33.5 21h5l-5.5-6.5z" fill="var(--ai)" stroke="#111418" stroke-width="1.6" stroke-linejoin="round"/><path d="M52 12.6h4.6l2.4 1.6h-7z" fill="#1c2536"/><g fill="#1c2536"><circle cx="20" cy="13" r="1"/><circle cx="25" cy="13" r="1"/><circle cx="30" cy="13" r="1"/><circle cx="35" cy="13" r="1"/><circle cx="40" cy="13" r="1"/><circle cx="45" cy="13" r="1"/></g><rect x="8" y="15.3" width="44" height="1.4" fill="#f08300"/></svg>';
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting)),{rootMargin:'0px 0px -10% 0px'});
+ for(const id in PB){const sec=document.getElementById(id);if(!sec)continue;const[k,t,sub]=PB[id];const d=document.createElement('div');d.className='plb '+k;d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="sky"><span class="cl c1"></span><span class="cl c2"></span><div class="pw">'+PL+'</div><span class="puff"></span></div><div class="rw"><i></i></div><p><b>'+t+'</b><small>'+sub+'</small></p>';
+  const h=sec.querySelector('.dhead');h.parentNode.insertBefore(d,h.nextSibling);io.observe(d)}}
 </script>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}

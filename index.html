@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="theme-color" content="#111418">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="關西行程">
+
+<title>關西八日行程</title>
+<meta name="claude:search" content="一份 8 天 7 夜的日本關西旅行行程表，依序住大阪、京都、神戶。逐日列出時間、景點、交通、票價與小提醒，旅途中會標出現在進行到哪一站。另有一月氣溫雨量資料與可勾選的行李清單，像一本旅遊手冊或旅のしおり。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("pre")</script>
+<style>
+/* VOICE: 輕快、實用的旅のしおり（旅行小冊子）
+   IDEA: JR 車站路線圖 + 車票：每一天是一張停靠站
+   PICTURE: 頂部大幅路線圖：大阪→京都→神戶三站，標住宿晚數
+   COLOUR/TYPE: 白底、藍（藍染）#1d3557 主色、朱紅鳥居 #d9381e 點綴、淡金 #f2c14e；Noto Sans TC
+   LAYOUT: 標題+路線圖一屏，日期連結列，逐日時刻表（大時間懸掛），最後實用提醒 */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0e1624);--ink:light-dark(#141a24,#e9edf4);--mute:light-dark(#5b6475,#9aa6ba);--ai:light-dark(#1d3557,#8fb3e6);--aiBg:light-dark(#1d3557,#16233a);--shu:light-dark(#c4311a,#ff6b4f);--osk:light-dark(#9a5800,#f2b340);--onc:light-dark(#ffffff,#0e1624);--kin:#f2c14e;--line:light-dark(#e3e7ee,#24324a);--card:light-dark(#f6f8fb,#131e30)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.trip{list-style:none;display:flex;gap:8px;margin:18px 0 12px;padding:0}.trip li{flex:1;position:relative;border:1.5px solid var(--c);border-top-width:5px;border-radius:12px;padding:10px 8px;text-align:center;background:#fff}.trip li+li::before{content:'→';position:absolute;left:-12px;top:50%;transform:translate(-50%,-50%);color:#8a94a6;font-size:13px}.trip b{display:block;font-size:18px;color:var(--c)}.trip span{font-size:13px;color:#4a5568;white-space:nowrap}a.gl{min-width:44px;justify-content:center}
+.sched li.now::before{background:var(--c);animation:nowpulse 1.6s ease-out infinite}
+@keyframes nowpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.nowtag{display:flex;width:fit-content;line-height:1.4;align-items:center;gap:6px;font-size:13px;font-weight:900;color:#fff;background:var(--c);border-radius:999px;padding:4px 12px;margin:0 0 8px}
+.nowtag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.sched li.now{background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:12px;padding-right:10px;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent)}.sched li.meal.now>div{background:#fff}body{padding-bottom:84px}
+.moving{position:relative}
+.moving .lg{color:var(--c);font-weight:900}
+.moving .lg::after{content:"　移動中";}
+li.leg.moving::before{display:block!important;content:"";position:absolute;left:-8.5px;top:0;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent);animation:slide 1.8s ease-in-out infinite;border:0}
+.con.moving{position:relative;background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:12px;padding-top:26px!important}.con.moving::before{content:"";position:absolute;left:12px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--c);animation:slidex 2.2s ease-in-out infinite}@keyframes slidex{0%{left:12px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 24px);opacity:0}}
+@keyframes slide{0%{top:0;opacity:0}20%{opacity:1}80%{opacity:1}100%{top:calc(100% - 14px);opacity:0}}
+.nav a.today b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#16a34a;margin-left:4px;vertical-align:middle;animation:blink 1.2s ease-in-out infinite}
+#nowbtn{transition:opacity .2s;position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:none;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#1d3557;color:#fff;font:inherit;font-size:15px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+#nowbtn i{width:10px;height:10px;border-radius:50%;background:#4ade80;animation:blink 1.2s ease-in-out infinite}
+#nowbar{margin:4px 0 14px;padding:10px 14px;border-radius:12px;background:#f1f5f9;font-size:15px;font-weight:700;color:#1d3557;display:none}
+@media (prefers-reduced-motion:reduce){.sched li.now::before,.nowtag i,#nowbtn i,.nav a.today b::after{animation:none}li.leg.moving::before,.con.moving::before{animation:none;opacity:1}}
+#demo{margin:0 0 14px;font-size:15px}#demo summary{cursor:pointer;color:#1d3557;font-weight:700;min-height:44px;display:flex;align-items:center}#demo .dm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0}#demo select,#demo input{font:inherit;min-height:40px;padding:0 8px;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff}#demo button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#1d3557;color:#fff;cursor:pointer}#demo #dmoff{background:#e2e8f0;color:#1d3557}#demo #dmrnd{background:#fff;color:#1d3557;box-shadow:inset 0 0 0 1.5px #1d3557}.hero .when{font-size:17px;font-weight:700;color:var(--mute);margin:4px 0 12px}.nav a.ex{border:1.5px dashed #cbd5e1}
+.rail{position:relative;height:62px;margin:20px 0 4px;isolation:isolate}
+.rail .trk{position:absolute;left:4%;right:4%;top:35px;height:12px;border-radius:3px;background:#e7e5e0;border-top:2px solid #6b7280;border-bottom:2px solid #6b7280}.rail .trk::after{content:"";position:absolute;inset:-4px 0;background:repeating-linear-gradient(90deg,transparent 0 7px,#9c7a5b 7px 11px);opacity:.75;z-index:-1}.rail .trk{z-index:0}
+.rail.go .trk::after{animation:trk .5s linear infinite}
+@keyframes trk{to{background-position:-11px 0}}.wx.wtile .wl{margin-top:14px}
+.rail .st{position:absolute;top:50px;width:30px;height:6px;margin-left:-15px;border-radius:2px;background:var(--sc);z-index:1}
+.train{position:absolute;top:16px;z-index:2;filter:drop-shadow(0 2px 3px rgba(15,23,42,.15));left:var(--x,16.67%);transform:translateX(-50%);transition:left 1.6s cubic-bezier(.45,0,.2,1);display:flex;flex-direction:column;align-items:center}
+.train svg{display:block;width:122px;height:26px}.rail.go .train svg{animation:bob .35s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-1px)}}
+.train em{position:absolute;top:-22px;white-space:nowrap;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#1d3557;border-radius:99px;padding:1px 9px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+.wx .tbar i{transition:width 1.2s cubic-bezier(.3,.7,.2,1)}
+.wx:not(.grow) .tbar i{width:0!important}
+.wx{position:relative;overflow:hidden}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#bfdbfe;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(18px,330px)}}
+.pk input:checked{animation:pop .3s ease}
+@keyframes pop{50%{transform:scale(1.35)}}
+.pk span{transition:color .3s}
+.cele{position:fixed;inset:0;z-index:80;display:grid;place-items:center;pointer-events:none}
+.cele p{background:#15803d;color:#fff;font-size:22px;font-weight:900;padding:16px 24px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:celep 2.8s ease forwards}
+@keyframes celep{0%{transform:scale(.6);opacity:0}12%{transform:scale(1.05);opacity:1}20%{transform:scale(1)}85%{opacity:1}100%{opacity:0}}
+.cele i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:conf 2.6s ease-in forwards}
+@keyframes conf{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.train,.train svg,.rail.go .trk,.snow i,.pk input:checked,.cele i{animation:none;transition:none}.rv{opacity:1;transform:none;transition:none}.wx:not(.grow) .tbar i{width:auto}}
+
+.nav{position:sticky}.sp{position:relative;height:3px;background:#e2e8f0}
+.sp i{position:absolute;left:0;top:0;bottom:0;width:100%;background:#1546a0;transform-origin:0 0;transform:scaleX(0)}
+#spt{position:absolute;top:-5px;left:0;transform:translateX(-100%);transition:none}
+.box.rv .sched>li,.box.rv .con{opacity:0;transform:translateX(-10px);transition:opacity .45s ease var(--d,0s),transform .45s ease var(--d,0s)}
+.box.rv.in .sched>li{opacity:1;transform:none}
+.sched{--line:0}
+@media (prefers-reduced-motion:reduce){.box.rv .sched>li{opacity:1;transform:none;transition:none}}
+
+.wx.wtile{background:#2b8fdc;border:0;border-top:0;color:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 22px rgba(31,127,207,.25)}
+.wx.wtile header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.wx.wtile h3{color:#fff;font-size:22px;margin:0;justify-content:flex-start;display:flex;align-items:center;gap:8px}.wtile h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff}
+.wtile header span{font-size:14px;font-weight:700;opacity:.9}
+.wmain{display:flex;align-items:center;gap:12px}
+.wi2{width:88px;height:88px;flex:none;overflow:visible}.wi3{width:34px;height:34px;overflow:visible}
+.wt{font-size:52px;line-height:1;font-weight:900;letter-spacing:-1px}
+.ww{margin:4px 0 0;font-weight:800;font-size:16px}.whl{margin:2px 0 0;font-size:14px;opacity:.92}
+.wfacts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.wfacts li{display:flex;gap:10px;background:rgba(255,255,255,.18);border-radius:12px;padding:8px 12px;font-size:15px}
+.wfacts em{font-style:normal;font-weight:900;flex:none;width:2.6em}
+.wtile .wl a{border-color:rgba(255,255,255,.8);color:#fff;background:rgba(255,255,255,.12)}
+.wsub{font-size:19px;color:var(--ai);margin:26px 0 10px}
+.wstrip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.wstrip{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.wstrip li{background:#2b8fdc;color:#fff;border-radius:14px;padding:8px 4px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;border-bottom:4px solid var(--c)}
+.wstrip b{font-size:15px}.wstrip i{font-style:normal;font-size:12px;opacity:.9}.wstrip span{font-size:13px;font-weight:800}.wstrip em{font-style:normal;font-size:12px;opacity:.95}
+.wnote a{color:var(--ai);font-weight:700}
+.wi2 .rays,.wi3 .rays{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+.wi2 .sun,.wi3 .sun{transform-box:fill-box;transform-origin:center;animation:glow 3s ease-in-out infinite}
+.wi2 .cl,.wi3 .cl{animation:drift 5s ease-in-out infinite alternate}
+.wi2 .fl,.wi3 .fl{animation:flake 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes glow{50%{transform:scale(1.06)}}
+@keyframes drift{from{transform:translateX(-3px)}to{transform:translateX(4px)}}
+@keyframes flake{0%{transform:translateY(-6px);opacity:0}20%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wi2 *,.wi3 *{animation:none!important}}
+</style>
+
+<style>section.day,section.wxs,section.packs,section.tips{content-visibility:auto;contain-intrinsic-size:auto 3500px}#day1{contain-intrinsic-size:auto 2688px}#day2{contain-intrinsic-size:auto 5816px}#day3{contain-intrinsic-size:auto 5620px}#day4{contain-intrinsic-size:auto 3455px}#day5{contain-intrinsic-size:auto 3430px}#day6{contain-intrinsic-size:auto 3440px}#day7{contain-intrinsic-size:auto 4553px}#day8{contain-intrinsic-size:auto 3409px}#weather{contain-intrinsic-size:auto 1809px}#pack{contain-intrinsic-size:auto 2455px}section.tips{contain-intrinsic-size:auto 2262px}</style>
+</head>
+<body>
+
+<style>
+.hero{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:900}
+.hero p{margin:10px 0 0;color:var(--mute);font-size:17px;max-width:62ch}
+.map{margin-top:28px;position:relative}
+.map svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;color:var(--mute);font-size:14px}
+.legend b{color:var(--ink)}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1><span class="h1a">大阪</span><span class="h1b">京都</span><span class="h1c">神戶</span></h1>
+    <div class="meta"><span>2027.1.13 — 1.20</span><span>7 泊 8 日</span><span id="nowbar" role="status"></span></div>
+    <div class="board" id="board" data-lg="zh" aria-hidden="true"><div class="bd-top"><span class="bd-ttl"><b>次の行程</b><em>下一個行程</em></span><span class="bd-city" id="bdcity"></span><span class="bd-clk" id="bdclk"></span></div><div class="bd-cols"><span class="c1"><b data-j="種別" data-e="Type" data-z="類別">類別</b></span><span class="c2"><b data-j="時刻" data-e="Time" data-z="時間">時間</b></span><span class="c3"><b data-j="行先" data-e="For" data-z="前往">前往</b></span></div><div class="bd-rows" id="bdrows"></div><div class="bd-msg"><div class="bd-mi" id="bdmi"></div></div></div>
+    <div hidden aria-hidden="true"><div id="rail"><div class="trk"></div><div class="train" id="train"><em id="trainlbl"></em></div></div></div>
+    <details id="demo"><summary>試看旅行中的樣子</summary>
+      <div class="dm"><label>日期 <select id="dmd"><option value="13">1/13</option><option value="14">1/14</option><option value="15">1/15</option><option value="16">1/16</option><option value="17">1/17</option><option value="18">1/18</option><option value="19">1/19</option><option value="20">1/20</option></select></label>
+      <label>時間 <input id="dmt" type="time" value="12:40" step="300"></label>
+      <button type="button" id="dmgo">看看</button><button type="button" id="dmrnd">隨機換一個</button><button type="button" id="dmoff">回到現在</button></div>
+    </details>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.nav a.on{background:var(--nc,var(--ai));color:#fff}
+.nav a.on b{color:#fff}
+@media(max-width:600px){.nav .row{padding:6px 10px;gap:4px}.nav a{padding:4px 9px}}
+.nav .row{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.nav a{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:4px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:13px;line-height:1.2}
+.nav a b{font-size:16px;white-space:nowrap}.nav .wd{font-size:12px;font-weight:600;color:var(--sub,#666)}.nav a.on .wd{color:#fff}
+@media (hover:hover){.nav a:hover{background:var(--card)}}.nav a:focus-visible{outline:2px solid var(--ai);outline-offset:-2px}.nav a.on,.nav a.on:hover{background:var(--nc,var(--ai));color:#fff}
+</style>
+<nav class="nav" aria-label="日期快速切換"><div class="row scroll" id="nav"></div><div class="sp" aria-hidden="true"><i id="spf"></i><svg id="spt" viewBox="0 0 166 34" width="44" height="10"><use href="#mini"/></svg></div><div class="mbdw" id="mbdw"><div class="mbd" id="mbd" data-lg="zh" aria-hidden="true"><div class="mbd-r" id="mbdr"></div><div class="mbd-m"><div class="bd-mi" id="mbdmi"></div></div></div></div></nav><template id="xmini"><svg viewBox="0 0 166 34" width="64" height="14"><use href="#mini"/></svg></template><svg width="0" height="0" style="position:absolute"><defs><g id="mini"><rect x="2" y="4" width="78" height="24" rx="4" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M86 9q0-5 5-5h64q9 0 9 6v18q0 3-3 3H89q-3 0-3-3z" fill="#fff" stroke="#1d2433" stroke-width="3"/><rect x="2" y="18" width="162" height="5" fill="var(--tc,#c4311a)"/><rect x="18" y="9" width="20" height="6" fill="#1d2433"/><rect x="48" y="9" width="20" height="6" fill="#1d2433"/><rect x="104" y="9" width="20" height="6" fill="#1d2433"/><path d="M155 8.5q4 .5 5 4v4h-5z" fill="#1d2433"/></g></defs></svg>
+
+<style>
+.day{border-bottom:1px solid var(--line)}
+.dhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:end;margin-bottom:22px}
+.date{font-size:clamp(40px,6vw,52px);font-weight:900;line-height:1;color:var(--c)}
+.date small{display:block;font-size:14px;font-weight:700;color:var(--mute);margin-top:6px}
+.dhead h2{font-size:clamp(22px,3vw,32px)}
+.tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--c);color:var(--onc);font-size:13px;font-weight:700;white-space:nowrap}
+.sched{list-style:none;margin:0;padding:0;border-left:3px solid var(--c);margin-left:6px}
+.sched li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 16px;padding:10px 0 14px 18px;position:relative}
+.sched li::before{content:"";position:absolute;left:-9px;top:17px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.sched li.move::before{background:var(--c)}
+.t{font-weight:900;font-size:17px;white-space:nowrap;color:var(--c)}
+.sched h3{font-size:17px;font-weight:700;line-height:1.35}
+.sched p{margin:2px 0 0;color:var(--mute);font-size:15px;max-width:68ch}
+.t small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.dur{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--card);white-space:nowrap}
+.gm{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--c);color:var(--c);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.gm:hover,.gm:focus-visible{background:var(--c);color:var(--onc);outline:none}
+.gm:focus-visible,.gl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.gm,.gl{cursor:pointer;transition:background-color .2s,color .2s}
+@media(max-width:600px){.t small{display:inline;margin-left:4px}}
+.sched li.leg{padding:0 0 4px 18px}.sched li.leg::before{display:none}
+.sched li.leg>div{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.lg{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.gl{font-size:13px;color:var(--c);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:600px){.sched li.leg .t{display:none}}
+.sched li.home h3{color:var(--c)}
+.sched li.home::before{background:var(--c);border-radius:4px}
+.route{margin:6px 0 4px;font-size:15px;font-weight:700;color:var(--mute)}
+.sched li.area{padding:14px 0 2px 18px}
+.sched li.area::before{width:21px;height:21px;left:-12px;top:14px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--c)}
+.ar{display:inline-block;font-size:15px;font-weight:900;color:var(--onc);background:var(--c);padding:3px 12px;border-radius:8px}
+.flow{max-width:900px}
+.box{border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:16px;padding:6px 16px 6px 10px;background:var(--bg)}
+.box .sched{border-left-color:color-mix(in srgb,var(--c) 40%,transparent)}
+.bh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:10px 0 6px 6px;border-bottom:1px dashed var(--line);margin-bottom:6px}
+.br{font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
+.box.mv{border-style:dashed;background:var(--card)}
+.con{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-left:22px;padding:10px 0 10px 22px;border-left:3px dotted color-mix(in srgb,var(--c) 60%,transparent)}
+.con.gap{padding:6px 0}
+@media(max-width:600px){.box{padding:4px 10px 4px 6px}.con{margin-left:14px}}
+.note{margin-top:20px;padding:12px 16px;border-radius:12px;background:var(--card);font-size:15px;max-width:80ch}
+.rs{display:inline-flex;align-items:center;min-height:28px;font-size:13px;font-weight:900;padding:3px 10px;border-radius:8px;white-space:nowrap}
+.rs.need{background:var(--shu);color:var(--onc)}
+.rs.ok1,.rs.ok2{background:#15803d;color:#fff}.rs.rec{border:2px solid var(--shu);color:var(--shu)}
+.rs.tix{border:2px solid var(--c);color:var(--c)}
+.rs.walk{border:1.5px dashed var(--mute);color:var(--mute)}
+.rslegend{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px;font-size:14px;color:#cfd9ea}
+.tkp{margin:8px 0 0!important}
+.fare{display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:3px 10px;white-space:normal}
+.tk{display:block;font-size:14px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 12px;line-height:1.55;max-width:560px}
+.tk b{display:block;font-size:13px;color:var(--c);margin-bottom:2px}
+.tk.free{border-left-color:var(--line)}.tk.free b{color:var(--mute)}
+.pass{display:inline-flex;align-items:center;font-size:13px;font-weight:900;color:#fff;background:#0b6e4f;border-radius:8px;padding:2px 9px;margin-top:6px;white-space:nowrap}
+.tk s{color:var(--mute)}
+.fare.pf{border-color:#0b6e4f;color:#0b6e4f}
+.sub{display:block;padding:4px 0 4px 10px;border-left:2px solid var(--line);margin:4px 0}
+.sub b{display:block;color:var(--c);font-weight:900;white-space:nowrap}
+.sched li.meal>div{background:#fff7ed;border:1.5px solid #fed7aa;border-radius:12px;padding:10px 12px}
+.sched li.meal::before{background:#c2410c;border-color:#c2410c}
+.mealtag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:900;color:#fff;background:#c2410c;border-radius:8px;padding:3px 10px 3px 8px;margin-bottom:6px}
+.ut{width:15px;height:15px}
+.warn{display:flex;gap:10px;align-items:flex-start;background:#fef2f2;border:2px solid #b91c1c;border-radius:12px;padding:10px 12px;margin:6px 0 8px;color:#7f1d1d}
+.warn b{display:block;color:#b91c1c;font-size:15px;font-weight:900;margin-bottom:2px}
+.wi{flex:none;width:22px;height:22px;color:#b91c1c;margin-top:2px}
+.rs.b15{background:#0b6e4f;color:#fff}
+.rs.dive{background:#b91c1c;color:#fff}
+.rs.cruise{background:#b91c1c;color:#fff}
+.rs.must2{background:#b91c1c;color:#fff}
+.rs.must{background:#b91c1c;color:#fff}
+.hr{display:block;font-size:14px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-left:4px solid #64748b;border-radius:10px;padding:8px 12px;line-height:1.55;max-width:560px;margin-bottom:6px}
+.hr b{display:block;font-size:13px;color:#475569;margin-bottom:2px}
+.info{display:block;background:#fff;border:1.5px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:4px 12px;max-width:560px;font-size:14px;line-height:1.55;color:var(--ink)}
+.ir{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:6px 0}
+.ir+.ir{border-top:1px dashed var(--line)}
+.ir b{font-size:13px;color:var(--c);white-space:nowrap}
+.ir .pass{margin-top:2px}
+.tipsday{max-width:900px;background:#fffbeb;border:1.5px solid #fcd34d;border-radius:14px;padding:12px 16px;margin:0 0 18px}
+.td{display:block;font-size:15px;font-weight:900;color:#92400e;margin-bottom:4px}
+.tipsday ul{margin:0;padding-left:1.2em}
+.tipsday li{font-size:15px;line-height:1.6;margin:4px 0}
+.tipsday li b{color:#b91c1c}
+.note b{color:var(--shu)}
+@media(max-width:600px){.sched li{grid-template-columns:minmax(0,1fr)}.dhead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="days"></main>
+
+<style>
+.tips{background:#fff;border-top:1px solid var(--line)}
+.tips h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tip{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tip h3{font-size:17px;margin-bottom:6px;color:var(--ai)}
+.tip p{margin:0;font-size:15px;color:var(--mute)}
+.foot{font-size:13px;color:var(--mute);margin-top:22px}
+</style>
+
+<style>
+.wxs{background:#fff;border-top:1px solid var(--line)}
+.wxs h2,.packs h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 18px;font-size:15px}
+.wx{border:1.5px solid var(--c);border-top-width:5px;border-radius:14px;padding:16px;background:#fff}
+.wx h3{font-size:22px;color:var(--c);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}.wx h3 span{font-size:14px;color:var(--mute);font-weight:600}
+.tbar{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#bfdbfe,#fde68a);margin:0 14px 30px}
+.tbar i{position:absolute;top:-3px;height:16px;border-radius:99px;background:var(--c)}
+.tbar b{position:absolute;top:-28px;transform:translateX(-50%);font-size:16px;font-weight:900}
+.wx dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.wx dt{font-size:13px;color:var(--mute)}.wx dd{margin:0;font-weight:800;font-size:16px}
+.wl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.wl a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--c);color:var(--c);font-weight:700;text-decoration:none;font-size:15px}
+.wnote{font-size:14px;color:var(--mute);margin-top:14px}
+.packs{background:var(--bg)}
+.pbar{display:flex;align-items:center;gap:12px;margin:0 0 18px;flex-wrap:wrap}.pbar .tr{flex:1;min-width:160px;height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden}.pbar .tr i{display:block;height:100%;width:0;background:#15803d;transition:width .3s}
+.pbar b{font-size:15px}.pbar button,.padd button{font:inherit;font-weight:700;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;cursor:pointer}
+.pk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pk h3{font-size:17px;color:var(--ai);margin-bottom:4px}
+.pk ul{list-style:none;margin:0;padding:0}
+.pk li label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:10px 0;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:15px}
+.pk li:last-child label{border-bottom:0}
+.pk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#15803d}
+.pk input:checked+span{color:#94a3b8;text-decoration:line-through}
+.pk .del{margin-left:auto;border:0;background:none;color:#94a3b8;font-size:20px;min-width:44px;min-height:44px;cursor:pointer}
+.padd{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.padd input{flex:1;min-width:180px;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid #cbd5e1;border-radius:10px}
+.padd button{background:#1d3557;color:#fff;border-color:#1d3557}
+</style>
+<section class="band wxs" id="weather"><div class="wrap">
+  <h2>天氣</h2>
+  <p class="lead">日本氣象廳一月平年值（1991–2020）。出發前一週會換成氣象廳實際預報。</p>
+  <div class="grid"><article class="wx wtile" style="--c:var(--osk)"><header><h3>大阪</h3><span>1/13–1/16</span></header>
+  <div class="wmain"><svg class="wi2" viewBox="0 0 64 64" aria-hidden="true"><g class="sun"><circle cx="24" cy="22" r="10" fill="#FFD91F"/><g class="rays" stroke="#FFD91F" stroke-width="3.2" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="9" transform="rotate(0 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(45 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(90 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(135 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(180 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(225 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(270 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(315 24 22)"/></g></g><path class="cl" d="M20 50c-6 0-10-4-10-9 0-4.6 3.4-8.4 8-9 1.6-6 7-10 13-10 7.2 0 12.8 5.2 13.6 12 4 .8 7 4.2 7 8.4 0 4.4-3.6 7.6-8 7.6z" fill="#fff"/></svg><div><b class="wt">6.2°</b><p class="ww">晴時多雲</p><p class="whl">最高 9.7° ・ 最低 3°</p></div></div>
+  <ul class="wfacts"><li><em>帶傘</em><span>折傘備著就好（一月雨量 47 mm）</span></li><li><em>穿</em><span>發熱衣＋毛衣＋羽絨</span></li><li><em>日照</em><span>146.5 小時・降雪 0 cm</span></li></ul>
+  <p class="wl"><a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=270000" target="_blank" rel="noopener">氣象廳預報 ↗</a><a href="https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=62&amp;block_no=47772" target="_blank" rel="noopener">平年值 ↗</a></p></article><article class="wx wtile" style="--c:var(--shu)"><header><h3>京都</h3><span>1/16–1/19</span></header>
+  <div class="wmain"><svg class="wi2" viewBox="0 0 64 64" aria-hidden="true"><path class="cl" d="M18 40c-6 0-10-4-10-9 0-4.6 3.4-8.4 8-9 1.6-6 7-10 13-10 7.2 0 12.8 5.2 13.6 12 4 .8 7 4.2 7 8.4 0 4.4-3.6 7.6-8 7.6z" fill="#fff"/><g fill="#fff"><circle class="fl" cx="20" cy="46" r="2.6" style="animation-delay:0s"/><circle class="fl" cx="31" cy="46" r="2.6" style="animation-delay:0.7s"/><circle class="fl" cx="42" cy="46" r="2.6" style="animation-delay:1.4s"/><circle class="fl" cx="26" cy="46" r="2.6" style="animation-delay:1.9s"/><circle class="fl" cx="37" cy="46" r="2.6" style="animation-delay:0.35s"/></g></svg><div><b class="wt">4.8°</b><p class="ww">多雲・偶有小雪</p><p class="whl">最高 9.1° ・ 最低 1.5°</p></div></div>
+  <ul class="wfacts"><li><em>帶傘</em><span>折傘備著就好（一月雨量 53.3 mm）</span></li><li><em>穿</em><span>發熱衣＋毛衣＋羽絨</span></li><li><em>日照</em><span>123.5 小時・降雪 5 cm</span></li></ul>
+  <p class="wl"><a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=260000" target="_blank" rel="noopener">氣象廳預報 ↗</a><a href="https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=61&amp;block_no=47759" target="_blank" rel="noopener">平年值 ↗</a></p></article><article class="wx wtile" style="--c:var(--ai)"><header><h3>神戶</h3><span>1/19–1/20</span></header>
+  <div class="wmain"><svg class="wi2" viewBox="0 0 64 64" aria-hidden="true"><g class="sun"><circle cx="32" cy="32" r="13" fill="#FFD91F"/><g class="rays" stroke="#FFD91F" stroke-width="3.6" stroke-linecap="round"><line x1="32" y1="8" x2="32" y2="13" transform="rotate(0 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(45 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(90 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(135 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(180 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(225 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(270 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(315 32 32)"/></g></g></svg><div><b class="wt">6.2°</b><p class="ww">晴</p><p class="whl">最高 9.4° ・ 最低 3.1°</p></div></div>
+  <ul class="wfacts"><li><em>帶傘</em><span>折傘備著就好（一月雨量 38.4 mm）</span></li><li><em>穿</em><span>發熱衣＋毛衣＋羽絨</span></li><li><em>日照</em><span>145.8 小時・降雪 0 cm</span></li></ul>
+  <p class="wl"><a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=280000" target="_blank" rel="noopener">氣象廳預報 ↗</a><a href="https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=63&amp;block_no=47770" target="_blank" rel="noopener">平年值 ↗</a></p></article></div>
+  <h3 class="wsub">每天在哪個城市</h3>
+  <ol class="wstrip"><li style="--c:var(--osk)"><b>1/13</b><i>（三）</i><svg class="wi3" viewBox="0 0 64 64" aria-hidden="true"><g class="sun"><circle cx="24" cy="22" r="10" fill="#FFD91F"/><g class="rays" stroke="#FFD91F" stroke-width="3.2" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="9" transform="rotate(0 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(45 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(90 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(135 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(180 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(225 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(270 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(315 24 22)"/></g></g><path class="cl" d="M20 50c-6 0-10-4-10-9 0-4.6 3.4-8.4 8-9 1.6-6 7-10 13-10 7.2 0 12.8 5.2 13.6 12 4 .8 7 4.2 7 8.4 0 4.4-3.6 7.6-8 7.6z" fill="#fff"/></svg><span>大阪</span><em>9.7° / 3°</em></li><li style="--c:var(--osk)"><b>1/14</b><i>（四）</i><svg class="wi3" viewBox="0 0 64 64" aria-hidden="true"><g class="sun"><circle cx="24" cy="22" r="10" fill="#FFD91F"/><g class="rays" stroke="#FFD91F" stroke-width="3.2" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="9" transform="rotate(0 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(45 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(90 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(135 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(180 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(225 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(270 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(315 24 22)"/></g></g><path class="cl" d="M20 50c-6 0-10-4-10-9 0-4.6 3.4-8.4 8-9 1.6-6 7-10 13-10 7.2 0 12.8 5.2 13.6 12 4 .8 7 4.2 7 8.4 0 4.4-3.6 7.6-8 7.6z" fill="#fff"/></svg><span>大阪</span><em>9.7° / 3°</em></li><li style="--c:var(--osk)"><b>1/15</b><i>（五）</i><svg class="wi3" viewBox="0 0 64 64" aria-hidden="true"><g class="sun"><circle cx="24" cy="22" r="10" fill="#FFD91F"/><g class="rays" stroke="#FFD91F" stroke-width="3.2" stroke-linecap="round"><line x1="24" y1="5" x2="24" y2="9" transform="rotate(0 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(45 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(90 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(135 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(180 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(225 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(270 24 22)"/><line x1="24" y1="5" x2="24" y2="9" transform="rotate(315 24 22)"/></g></g><path class="cl" d="M20 50c-6 0-10-4-10-9 0-4.6 3.4-8.4 8-9 1.6-6 7-10 13-10 7.2 0 12.8 5.2 13.6 12 4 .8 7 4.2 7 8.4 0 4.4-3.6 7.6-8 7.6z" fill="#fff"/></svg><span>大阪</span><em>9.7° / 3°</em></li><li style="--c:var(--shu)"><b>1/16</b><i>（六）</i><svg class="wi3" viewBox="0 0 64 64" aria-hidden="true"><path class="cl" d="M18 40c-6 0-10-4-10-9 0-4.6 3.4-8.4 8-9 1.6-6 7-10 13-10 7.2 0 12.8 5.2 13.6 12 4 .8 7 4.2 7 8.4 0 4.4-3.6 7.6-8 7.6z" fill="#fff"/><g fill="#fff"><circle class="fl" cx="20" cy="46" r="2.6" style="animation-delay:0s"/><circle class="fl" cx="31" cy="46" r="2.6" style="animation-delay:0.7s"/><circle class="fl" cx="42" cy="46" r="2.6" style="animation-delay:1.4s"/><circle class="fl" cx="26" cy="46" r="2.6" style="animation-delay:1.9s"/><circle class="fl" cx="37" cy="46" r="2.6" style="animation-delay:0.35s"/></g></svg><span>京都</span><em>9.1° / 1.5°</em></li><li style="--c:var(--shu)"><b>1/17</b><i>（日）</i><svg class="wi3" viewBox="0 0 64 64" aria-hidden="true"><path class="cl" d="M18 40c-6 0-10-4-10-9 0-4.6 3.4-8.4 8-9 1.6-6 7-10 13-10 7.2 0 12.8 5.2 13.6 12 4 .8 7 4.2 7 8.4 0 4.4-3.6 7.6-8 7.6z" fill="#fff"/><g fill="#fff"><circle class="fl" cx="20" cy="46" r="2.6" style="animation-delay:0s"/><circle class="fl" cx="31" cy="46" r="2.6" style="animation-delay:0.7s"/><circle class="fl" cx="42" cy="46" r="2.6" style="animation-delay:1.4s"/><circle class="fl" cx="26" cy="46" r="2.6" style="animation-delay:1.9s"/><circle class="fl" cx="37" cy="46" r="2.6" style="animation-delay:0.35s"/></g></svg><span>京都</span><em>9.1° / 1.5°</em></li><li style="--c:var(--shu)"><b>1/18</b><i>（一）</i><svg class="wi3" viewBox="0 0 64 64" aria-hidden="true"><path class="cl" d="M18 40c-6 0-10-4-10-9 0-4.6 3.4-8.4 8-9 1.6-6 7-10 13-10 7.2 0 12.8 5.2 13.6 12 4 .8 7 4.2 7 8.4 0 4.4-3.6 7.6-8 7.6z" fill="#fff"/><g fill="#fff"><circle class="fl" cx="20" cy="46" r="2.6" style="animation-delay:0s"/><circle class="fl" cx="31" cy="46" r="2.6" style="animation-delay:0.7s"/><circle class="fl" cx="42" cy="46" r="2.6" style="animation-delay:1.4s"/><circle class="fl" cx="26" cy="46" r="2.6" style="animation-delay:1.9s"/><circle class="fl" cx="37" cy="46" r="2.6" style="animation-delay:0.35s"/></g></svg><span>京都</span><em>9.1° / 1.5°</em></li><li style="--c:var(--ai)"><b>1/19</b><i>（二）</i><svg class="wi3" viewBox="0 0 64 64" aria-hidden="true"><g class="sun"><circle cx="32" cy="32" r="13" fill="#FFD91F"/><g class="rays" stroke="#FFD91F" stroke-width="3.6" stroke-linecap="round"><line x1="32" y1="8" x2="32" y2="13" transform="rotate(0 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(45 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(90 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(135 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(180 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(225 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(270 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(315 32 32)"/></g></g></svg><span>神戶</span><em>9.4° / 3.1°</em></li><li style="--c:var(--ai)"><b>1/20</b><i>（三）</i><svg class="wi3" viewBox="0 0 64 64" aria-hidden="true"><g class="sun"><circle cx="32" cy="32" r="13" fill="#FFD91F"/><g class="rays" stroke="#FFD91F" stroke-width="3.6" stroke-linecap="round"><line x1="32" y1="8" x2="32" y2="13" transform="rotate(0 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(45 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(90 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(135 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(180 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(225 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(270 32 32)"/><line x1="32" y1="8" x2="32" y2="13" transform="rotate(315 32 32)"/></g></g></svg><span>神戶</span><em>9.4° / 3.1°</em></li></ol>
+  <p class="wnote">有馬溫泉（1/20）在六甲山北側，會比神戶市區冷一些。即時天氣可以看你的小工具「<a href="https://claude.ai/artifact/RNrHrQaoqPiRB6cuLezQHH" target="_blank" rel="noopener">關西天氣</a>」。</p>
+</div></section>
+<section class="band packs" id="pack"><div class="wrap">
+  <h2>行李清單</h2>
+  <div class="pbar"><div class="tr"><i id="pfill"></i></div><b id="pcount"></b><button type="button" id="preset">全部取消勾選</button></div>
+  <div class="grid" id="plist"><div class="pk"><h3>證件・錢</h3><ul><li><label><input type="checkbox" data-k="p0-0"><span>護照（效期 6 個月以上）</span></label></li><li><label><input type="checkbox" data-k="p0-1"><span>Visit Japan Web 入境 QR Code 截圖</span></label></li><li><label><input type="checkbox" data-k="p0-2"><span>機票／電子登機證</span></label></li><li><label><input type="checkbox" data-k="p0-3"><span>信用卡 2 張（退稅要登記一張）</span></label></li><li><label><input type="checkbox" data-k="p0-4"><span>日幣現金＋零錢包（扭蛋、一番賞、巴士用硬幣）</span></label></li><li><label><input type="checkbox" data-k="p0-5"><span>ICOCA 或手機 Suica／ICOCA</span></label></li><li><label><input type="checkbox" data-k="p0-6"><span>旅平險保單</span></label></li></ul></div><div class="pk"><h3>訂位・票券</h3><ul><li><label><input type="checkbox" data-k="p1-0"><span>Tonton 訂位確認（1/14 12:15）</span></label></li><li><label><input type="checkbox" data-k="p1-1"><span>燒肉力丸訂位確認（1/15 20:30）</span></label></li><li><label><input type="checkbox" data-k="p1-2"><span>大阪周遊パス 2 日券（1/14–15）</span></label></li><li><label><input type="checkbox" data-k="p1-3"><span>三間飯店訂房確認</span></label></li><li><label><input type="checkbox" data-k="p1-4"><span>有馬溫泉金之湯／銀之湯（1/20）</span></label></li></ul></div><div class="pk"><h3>衣物（一月約 1–10°C）</h3><ul><li><label><input type="checkbox" data-k="p2-0"><span>保暖外套（防風）</span></label></li><li><label><input type="checkbox" data-k="p2-1"><span>發熱衣・保暖內搭</span></label></li><li><label><input type="checkbox" data-k="p2-2"><span>毛衣／刷毛衣，洋蔥式穿法</span></label></li><li><label><input type="checkbox" data-k="p2-3"><span>圍巾・手套・毛帽</span></label></li><li><label><input type="checkbox" data-k="p2-4"><span>好走的鞋（每天走 1.5–2 萬步）</span></label></li><li><label><input type="checkbox" data-k="p2-5"><span>厚襪子</span></label></li><li><label><input type="checkbox" data-k="p2-6"><span>睡衣・換洗衣物</span></label></li></ul></div><div class="pk"><h3>電子用品</h3><ul><li><label><input type="checkbox" data-k="p3-0"><span>手機＋充電線</span></label></li><li><label><input type="checkbox" data-k="p3-1"><span>行動電源（只能放隨身行李）</span></label></li><li><label><input type="checkbox" data-k="p3-2"><span>網卡／eSIM</span></label></li><li><label><input type="checkbox" data-k="p3-3"><span>耳機</span></label></li><li><label><input type="checkbox" data-k="p3-4"><span>插頭：日本也是 A 型、100V，台灣充電器通常直接能用，不用轉接頭</span></label></li></ul></div><div class="pk"><h3>盥洗・藥品</h3><ul><li><label><input type="checkbox" data-k="p4-0"><span>牙刷牙膏（很多飯店不再提供）</span></label></li><li><label><input type="checkbox" data-k="p4-1"><span>保濕乳液・護唇膏（很乾）</span></label></li><li><label><input type="checkbox" data-k="p4-2"><span>暖暖包</span></label></li><li><label><input type="checkbox" data-k="p4-3"><span>常備藥（感冒、腸胃、止痛）</span></label></li><li><label><input type="checkbox" data-k="p4-4"><span>個人藥品</span></label></li><li><label><input type="checkbox" data-k="p4-5"><span>口罩</span></label></li><li><label><input type="checkbox" data-k="p4-6"><span>面紙・濕紙巾</span></label></li></ul></div><div class="pk"><h3>其他</h3><ul><li><label><input type="checkbox" data-k="p5-0"><span>摺疊傘</span></label></li><li><label><input type="checkbox" data-k="p5-1"><span>購物袋（日本塑膠袋要錢）</span></label></li><li><label><input type="checkbox" data-k="p5-2"><span>行李箱留空間給戰利品</span></label></li><li><label><input type="checkbox" data-k="p5-3"><span>小背包（白天用）</span></label></li><li><label><input type="checkbox" data-k="p5-4"><span>溫泉用小毛巾（有馬可現場買）</span></label></li></ul></div><div class="pk" id="pmine"><h3>我自己加的</h3><ul id="pul"></ul></div></div>
+  <form class="padd" id="pform"><input id="pin" placeholder="新增項目，例如：相機" aria-label="新增行李項目" autocomplete="off"><button>新增</button></form>
+  <p class="wnote">勾選的狀態只存在這支手機的瀏覽器裡，換裝置不會同步。</p>
+</div></section>
+<section class="band tips">
+  <div class="wrap">
+    <h2>出發前要知道的</h2>
+    <div class="grid">
+      <div class="tip"><h3>天氣與穿著</h3><p>一月是關西最冷的時候，白天約 6–10°C、早晚接近 0°C，京都盆地體感更冷。洋蔥式穿法＋發熱衣，嵐山與伏見稻荷爬山時會流汗。</p></div>
+      <div class="tip"><h3>交通卡</h3><p>一張 ICOCA（或手機 Suica / ICOCA）就能搭三個城市的 JR、私鐵、地鐵與巴士。京都市巴士常擠爆，能搭地鐵或 JR 就先搭。</p></div>
+      <div class="tip"><h3>門票預算</h3><p>八天需付費的景點原價大約 ¥16,000／人（其中大阪的 ¥12,200 用周遊卡免費）：大阪城＋御座船 ¥3,000、通天閣（展望台＋溜滑梯＋DIVE&WALK）¥5,600、道頓堀觀光船 ¥2,000、HEP FIVE 摩天輪 ¥1,600、東福寺 ¥600、清水寺 ¥500、天龍寺 ¥500、金閣寺 ¥500、銀閣寺 ¥1,000、金之湯 ¥650，異人館、神戶港塔、摩天輪看想進哪幾個另外加。標「參考」的票價出發前再查一次。</p></div>
+      <div class="tip"><h3>交通費</h3><p>照這份行程，電車、地鐵、巴士加起來大約 <b>¥8,000／人</b>（八天），京都段都排巴士和嵐電，不用搭計程車；趕時間的話，旁邊有標計程車的參考時間和車資。全程用一張 ICOCA 刷卡就好。標「約」的是依距離估算，以 Google 地圖查到的為準。</p></div>
+      <div class="tip"><h3>周遊卡：只買大阪周遊パス 2 日券</h3><p><b>1/14–1/15 用大阪周遊パス 2 日券（¥5,000）</b>：兩天地鐵、巴士坐到飽，大阪城天守閣、御座船、通天閣展望台、溜滑梯、DIVE&WALK、道頓堀觀光船、HEP FIVE 摩天輪都免費。這兩天門票加車資原價約 ¥14,000，大約省 ¥9,000；2026 年度起改成手機 QR 碼，要用信用卡在網路上買。<br><b>其他天都不用買</b>：京都主要搭京阪、阪急，市區巴士一趟 ¥230，「地下鉄・バス1日券」¥1,100 回不了本；神戶那兩天直接刷 ICOCA 最划算。</p></div>
+      <div class="tip" id="book"><h3>訂位清單</h3><p><b>必須訂位：</b>Tonton 心齋橋（1/14 午餐，Gurunavi 可線上訂；當天無故取消會收費）、神戶牛晚餐（1/19，先選定店家，出發前一兩週訂）。<br><b>建議訂位：</b>燒肉力丸 難波道頓堀店（1/15 晚餐，可線上訂）、先斗町晚餐（1/16 週六）。<br><b>不能訂位：</b>かつくら 三条本店，現場排隊。<br><b>景點都不用先買票：</b>大阪城、御座船、通天閣、DIVE&WALK、道頓堀觀光船、HEP FIVE 摩天輪用周遊卡免費，其他景點現場買票或免費入場即可。</p></div>
+      <div class="tip"><h3>1/17 的兩件事</h3><p>當天是三十三間堂「通し矢」（大的大會），一般人免費入場，但人非常多且要邊走邊看。也是阪神大地震紀念日，神戶東遊園地有追悼儀式，那天你們在京都。</p></div>
+      <div class="tip"><h3>神戶光之祭典</h3><p>2027 年的神戶 Luminarie 是 1/29–2/7 才開始，這趟剛好錯過；神戶港夜景與 Harborland 摩天輪一樣漂亮。</p></div>
+      <div class="tip"><h3>行李</h3><p>換城市那兩天（1/16、1/19）建議早上先把行李寄放新飯店或車站置物櫃，再輕裝出門。也可用飯店之間的「手ぶら観光」行李宅配。</p></div>
+    </div>
+    <p class="foot">營業時間參考 Google 地圖與各官方資料（2026 年 12 月），年初可能有特別營業時間，出發前再確認一次。航班：1/13 16:30 抵達神戶機場，1/20 17:30 神戶機場起飛。交通時間為大約值，出發前請再查一次。</p>
+  </div>
+</section>
+
+<script>
+{
+const H={osaka:'Apartment Hotel 11 難波南',kyoto:'MIMARU 河原町五條',kobe:'相鐵 FRESA INN 神戶三宮'};
+const C={osaka:'var(--osk)',kyoto:'var(--shu)',kobe:'var(--ai)'};
+const days=[
+ {d:'1/13',tips:["在神戶機場入境後，先買好或儲值 ICOCA（手機版也可以），之後整趟都刷它。", "神戶機場到飯店約 1.5 小時、轉 2 次車（Port Liner → 阪神或 JR → 地鐵到大國町），約 ¥760–1,000；直接點「查路線」導航到飯店。", "到大阪已經天黑，晚上在飯店附近吃吃逛逛就好；明天 08:10 要出門，早點睡。", "固力果看板 2026/12 起改裝，第 7 代要到 2027 年春天才亮相，這次只會看到施工圍板。"],w:'三',city:'osaka',cityName:'大阪',title:'神戶機場入境・直奔大阪',items:[
+  ['16:30','抵達神戶機場','入境＋領行李約 30–45 分；在機場順便買 ICOCA 或設定手機交通卡。'],
+  ['17:15','神戶機場 → Apartment Hotel 11 Namba Minami III','Port Liner 約 18 分到三宮，轉阪神線（或 JR）往大阪，再搭地鐵到大國町，出站走幾分鐘到飯店；全程約 1.5 小時、轉 2 次車。點「查路線」會直接導航到飯店門口，照當下的班次走最準。',1],
+  ['18:45','★ Apartment Hotel 11 Namba Minami III','check-in（自助入住機）。飯店在難波南邊，到道頓堀走路約 15 分。'],
+  ['19:30','★ 道頓堀','逛道頓堀和心齋橋筋；固力果看板 2026/12 起改裝、要到 2027 年春天才會換上第 7 代，這次看到的是施工圍板，戎橋上一樣可以拍道頓堀霓虹。'],
+  ['20:00','道頓堀簡單吃','剛下飛機不想排隊，就吃拉麵、章魚燒或金龍拉麵這類不用等的，吃飽早點休息。'],
+  ['21:05','★ Taito Station 難波','想玩再去夾娃娃、打音遊，累了可以直接回飯店。'],
+  ['22:15','回 Apartment Hotel 11 Namba Minami III','Apartment Hotel 11 難波南，休息。']]},
+ {d:'1/14',tips:["<b>08:10 出門</b>，08:40 到大阪城排隊，<b>09:30 前一定要換好御座船票</b>。", "今天開始用<b>大阪周遊パス 2 日券</b>：大阪城、御座船、DIVE&amp;WALK、溜滑梯、通天閣展望台全免費，地鐵坐到飽。", "<b>Tonton 已訂位 12:15（4 人）</b>，換完船票先過去，當天沒通知取消會被收費。", "DIVE&amp;WALK 18:15 截止報名，有身高、體重限制；建議穿褲子和好走的鞋。", "<b>午餐前先去太左衛門橋換今晚 19:45 的觀光船票</b>（周遊卡免費），晚上班次熱門，先換好才不怕沒票。"],pass:1,w:'四',city:'osaka',cityName:'大阪',title:'大阪城・新世界・道頓堀夜遊船',items:[
+  ['08:10','從 Apartment Hotel 11 Namba Minami III 出發','Apartment Hotel 11 難波南。今天要早點出門，御座船換票要排隊。'],
+  ['08:40','★ 大阪城公園・天守閣・御座船','<span class="warn"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>09:30 前一定要換好御座船票</b>要先排隊，08:40 就到極樂橋旁的乘船券賣場排隊，出示周遊卡換乘船券。</span></span><span class="sub"><b>08:40–09:30</b>在天守閣北邊、極樂橋旁的御座船乘船券賣場排隊換票，選 10:40 左右的班次</span><span class="sub"><b>09:30–10:30</b>進天守閣看展覽、上 8 樓展望台</span><span class="sub"><b>10:40–11:00</b>照票上時間到極樂橋旁搭御座船，繞內濠一圈約 20 分</span><span class="sub"><b>11:00–11:20</b>在公園散步，拍天守閣和石垣</span>'],
+  ['11:40','先去換道頓堀觀光船票','從大阪城搭地鐵到心齋橋一帶，先到太左衛門橋旁的とんぼりリバークルーズ售票處（11:00 開），出示周遊卡換<b>今晚 19:45</b> 那班的乘船券，晚上就不用排隊、也不怕賣完。換好再走 5 分去 Tonton。'],
+  ['12:15','★ Tonton 心齋橋（壽喜燒吃到飽）','<b>已訂 12:15、4 人</b>，吃 <b>¥4,000 午餐限定壽喜燒吃到飽（60 分鐘）</b>；加上入座、結帳，排 75 分鐘。換完船票走 5 分過來，早到可以在附近逛一下。'],
+  ['13:50','阿倍野 HARUKAS 近鐵本店','日本最大級的百貨公司之一，地下美食街、伴手禮、生活雜貨都有，退稅櫃台人多要預留時間。展望台這次不上去。'],
+  ['15:45','通天閣 DIVE&amp;WALK・溜滑梯・展望台','<span class="sub"><b>15:45</b>到通天閣旁的「通天閣 SATELLITE」報名 DIVE&amp;WALK（最後受理 18:15，身高、體重有限制）</span><span class="sub"><b>15:50–16:30</b>DIVE&amp;WALK：繫上安全繩，繞 3 樓中間展望台屋頂外圍（離地約 26 公尺）走一圈，再從離地約 40 公尺的塔身往下跳約 14 公尺</span><span class="sub"><b>16:30–17:00</b>TOWER SLIDER：從 3 樓附近沿著電梯塔外圈螺旋滑到地下 1 樓，全長 60 公尺</span><span class="sub"><b>17:00–17:40</b>上展望台：5 樓「黃金展望台」摸幸運之神比利肯的腳底；特別屋外展望台「天望パラダイス」剛好看 17:15 左右的夕陽，還有透明地板的凸出平台</span>'],
+  ['17:55','名代とんかつ かつくら（阿倍野 HARUKAS 店）','走回 HARUKAS，上近鐵本店塔館 13 樓吃晚餐；營業到 22:00。'],
+  ['19:30','道頓堀 とんぼりリバークルーズ（夜）','<span class="warn"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>搭 19:45 那班</b>中午前已經用周遊卡換好票，19:40 前到太左衛門橋乘船處就好；營業到 21:00。</span></span><span class="sub"><b>19:30</b>從天王寺搭御堂筋線到難波，走到太左衛門橋乘船處</span><span class="sub"><b>19:45–20:05</b>搭船約 20 分：從水面看道頓堀霓虹，船上有導覽員帶動氣氛（固力果看板施工中）</span><span class="sub"><b>20:05–20:30</b>上岸在戎橋拍道頓堀夜景，逛一下道頓堀</span>'],
+  ['20:50','回 Apartment Hotel 11 Namba Minami III','從道頓堀走回飯店約 20 分。']]},
+ {d:'1/15',tips:["周遊卡第 2 天：地鐵坐到飽，<b>HEP FIVE 摩天輪免費</b>，留到 17:15 日落搭。", "梅田地下街很容易迷路，跟著頭上的站名指標走。", "今天整天在梅田：阪急（10:00 開門）→ LUCUA（5F nano・universe）→ 午餐 → HEP FIVE（B1 免稅券 → 1–7F → 8F Bandai → 9F 一番賞 → 摩天輪）→ 往北到茶屋町 UNIQLO・GU → #C-pla 扭蛋 → 回阪急買伴手禮（20:00 打烊）。", "2026 年 11 月起日本免稅改成「先付含稅、出境時退稅」：結帳出示護照、登記退款的信用卡，離境託運行李前到海關機器過一下才會退款，買的東西要帶在身上。", "<b>燒肉力丸已訂位 20:30（4 人）</b>；明天要換城市，回飯店先整理行李。"],pass:1,w:'五',city:'osaka',cityName:'大阪',title:'梅田逛一整天・燒肉晚餐',items:[
+  ['09:35','從 Apartment Hotel 11 Namba Minami III 出發','走到難波站搭御堂筋線直達梅田，今天一整天都在梅田逛。'],
+  ['10:00','★ 阪急梅田本店','就在梅田站正上方，10:00 一開門就進去，早上人少好逛；早上以逛化妝品、服飾為主，吃的伴手禮先看好，晚上離開梅田前再回來買，就不用提一整天。旁邊的阪神百貨也可以順便看。'],
+  ['11:15','nano・universe（LUCUA 5F）','穿過 JR 大阪站走到西側，先上 LUCUA 5 樓逛 nano・universe，日系男女裝選品店。'],
+  ['11:50','LUCUA・Grand Front 大阪','接著逛 LUCUA 其他樓層：年輕服飾和雜貨多；有時間再去對面的 Grand Front 看生活家居。'],
+  ['12:35','午餐・LUCUA／Grand Front 餐廳樓層','LUCUA 10 樓、B2「バルチカ」和 Grand Front 7–9 樓都有很多餐廳，逛到哪就在哪吃。'],
+  ['13:45','HEP FIVE 購物','<b>先到 B1 免稅櫃台，出示護照拿折價券</b>，再從 1 樓逛到 7 樓的服飾精品。'],
+  ['15:50','バンダイナムコ Cross Store（Bandai）','HEP FIVE 8–9 樓，萬代南夢宮的官方店集合：「ガシャポンのデパート」大型扭蛋區、各作品官方周邊，還有 namco 遊樂場。'],
+  ['16:45','一番賞公式ショップ','9 樓，世界第一間一番賞專賣店，系列最齊；上位賞的實物會擺出來，先看再決定抽哪一套，每抽都有獎。'],
+  ['17:15','HEP FIVE 摩天輪','一月日落大約 17:15，在紅色摩天輪上看夕陽轉夜景，一圈約 15 分，最高離地 106 公尺；車廂有冷暖氣。最後搭乘 22:45。'],
+  ['17:50','UNIQLO OSAKA・GU 旗艦店','從 HEP FIVE 往北走到茶屋町，超大間旗艦店，GU 在同一棟的下面樓層，可以一起逛。'],
+  ['18:55','#C-pla 梅田茶屋町店','再往北一點的扭蛋專賣店，三層樓都是扭蛋機，店內有換零錢機。'],
+  ['19:35','★ 阪急梅田本店 買伴手禮','走回阪急，趁 20:00 打烊前到地下美食街買吃的伴手禮；買完直接從樓下梅田站搭御堂筋線回難波吃燒肉。'],
+  ['20:30','★ 燒肉力丸 難波道頓堀店','晚餐吃燒肉；<b>已訂 20:30、4 人</b>，從梅田過來會早到約 15 分。吃完走回飯店。'],
+  ['22:15','回 Apartment Hotel 11 Namba Minami III','從道頓堀走回飯店。']]},
+ {d:'1/16',navName:'大阪→京都',tips:["退房後先搭地鐵＋京阪到清水五条，把行李寄放在 MIMARU（還沒到入住時間也能寄），再去伏見稻荷。", "今天都搭京阪：清水五条 ↔ 伏見稻荷 ↔ 東福寺，各一兩站。", "東福寺冬季 15:30 停止入場，別在伏見稻荷待太久。", "週六晚上先斗町人很多，想吃特定的店要先訂位。"],w:'六',city:'kyoto',cityName:'京都',title:'移動京都・伏見稻荷・祇園',items:[
+  ['09:30','Apartment Hotel 11 Namba Minami III 退房 → MIMARU KYOTO 河原町五條','地鐵御堂筋線到淀屋橋，轉京阪特急到清水五条，約 1 小時；先把行李寄放 MIMARU（步行約 5 分）。',1],
+  ['11:30','★ 伏見稻荷大社','從清水五条搭京阪到「伏見稲荷」站約 10 分。千本鳥居走到四辻約 45 分，可遠眺京都市區。午餐在參道上吃稻荷壽司、烏龍麵或小吃。'],
+  ['14:00','東福寺','和伏見稻荷同一條京阪線，冬天人少，通天橋與方丈庭園很安靜。'],
+  ['16:00','★ MIMARU KYOTO 河原町五條','從東福寺搭京阪回清水五条 check-in；飯店在鴨川邊，到祇園、清水寺都走得到。'],
+  ['17:30','祇園・花見小路・白川','從飯店沿鴨川走約 15 分。傍晚石板路點燈最美，有機會遇到藝伎，請勿拍攝阻擋。'],
+  ['19:00','先斗町晚餐','窄巷裡吃京料理或串燒，週六建議先訂位。'],
+  ['20:45','回 MIMARU KYOTO 河原町五條','MIMARU 河原町五條，沿鴨川走回去。']]},
+ {d:'1/17',tips:["三十三間堂「大的大會」沒有觀眾席，要排成單向人流邊走邊看，人很多，看半小時體驗一下就好。", "今天是阪神大地震紀念日，神戶有追悼活動（你們今天在京都）。", "清水寺境內禁止飲食，要吃東西去二年坂、三年坂吃。", "八坂之塔內部只有週六日 10:00–15:00 開放，今天週日，想進去要在 15:00 前；錦市場 17:00 左右收攤。"],w:'日',city:'kyoto',cityName:'京都',title:'三十三間堂通し矢・東山',items:[
+  ['08:45','從 MIMARU KYOTO 河原町五條 出發','MIMARU 河原町五條。'],
+  ['09:00','三十三間堂「大的大會」','一年一度的射箭成人禮：新成人穿振袖配袴射 60 公尺遠的靶，9:00–15:30，當天免費入場。同日還有「楊枝のお加持」法會。',0],
+  ['11:00','★ 清水寺','從三十三間堂步行約 20 分。清水舞台看冬天的東山。'],
+  ['12:30','二年坂・三年坂','午餐吃湯豆腐或抹茶甜點，順著坡道往下走。'],
+  ['14:30','八坂之塔・高台寺・寧寧之道','八坂庚申堂的彩色布猴是拍照點。'],
+  ['16:00','八坂神社 → 錦市場','錦市場傍晚 17:00 左右就陸續收攤，早點去。'],
+  ['18:30','四條河原町晚餐','吃完沿鴨川散步。'],
+  ['20:15','回 MIMARU KYOTO 河原町五條','MIMARU 河原町五條。']]},
+ {d:'1/18',tips:["嵐山越早越好，竹林早上 8 點多人最少。", "嵐山小火車停駛中：舊車廂 2026/12/29 最後一班，新車廂 2027/3/1 才營運。", "嵐山到金閣寺：嵐電到北野白梅町轉巴士，約 50 分、¥480。", "かつくら 三条本店不能訂位，最後點餐 20:30；明天換神戶，回飯店先整理行李。"],w:'一',city:'kyoto',cityName:'京都',title:'嵐山・金閣寺',items:[
+  ['07:45','MIMARU KYOTO 河原町五條 → 嵐山','走到京都河原町站搭阪急，在桂站轉車到「嵐山」，約 30 分；越早越好。',1],
+  ['08:35','★ 嵐山竹林小徑','早上人最少，拍照最乾淨。'],
+  ['09:25','天龍寺・曹源池庭園','世界遺產庭園，冬天枯景也很有味道。'],
+  ['11:00','★ 渡月橋・嵐山商店街','午餐吃湯葉、蕎麥麵或嵐山的可樂餅。'],
+  ['14:00','金閣寺','從嵐電嵐山站搭到北野白梅町，再轉巴士到金閣寺道；冬天若下雪就是「雪金閣」。'],
+  ['15:30','北野天滿宮','一月中旬早開的梅花可能已經冒出來，週一人少。'],
+  ['18:30','★ かつくら 三条本店','京都炸豬排名店（和 1/14 阿倍野那家是同一個品牌），從四條河原町走過去約 10 分；晚餐時間可能要排一下。'],
+  ['20:05','回 MIMARU KYOTO 河原町五條','MIMARU 河原町五條；明天要換到神戶，晚上先整理行李。']]},
+ {d:'1/19',navName:'京都→神戶',tips:["早上先退房、把行李寄在 MIMARU 櫃台，再去銀閣寺；10:45 回來拿行李。", "京都河原町 → 神戶三宮搭阪急，在十三轉車，¥640；到三宮先把行李寄放 FRESA INN。", "神戶牛晚餐要先選好店、出發前一兩週訂位。", "神戶光之祭典 Luminarie 1/29 才開始，這次看不到；美利堅公園和 Harborland 夜景一樣漂亮。"],w:'二',city:'kobe',cityName:'神戶',title:'移動神戶・異人館・港口夜景',items:[
+  ['07:45','從 MIMARU KYOTO 河原町五條 退房出發','先退房、行李寄放櫃台，在河原町五條搭市巴士 17 號到銀閣寺道。'],
+  ['08:30','京都最後一站：銀閣寺・哲學之道','<b>銀閣寺冬季 9:00 才開門</b>，先在門前參道和哲學之道北段散步，9:00 一開門就進去。散步一圈約 1.5 小時，不想趕也可以睡晚一點直接出發。'],
+  ['10:45','回 MIMARU KYOTO 河原町五條 拿行李','銀閣寺道搭市巴士 17 號回河原町五條。'],
+  ['11:30','京都河原町 → 神戶三宮','阪急京都線到十三，轉神戶線到「神戶三宮」，約 70 分；行李先寄放相鐵 FRESA INN（三宮站附近）。',1],
+  ['13:00','北野異人館街','風見雞館、萌黃館等西式洋館，坡道上可俯瞰港口。'],
+  ['15:00','生田神社 → 南京町','中華街吃豬肉包（老祥記）等小吃。'],
+  ['16:30','舊居留地 → 美利堅公園','BE KOBE 標誌、神戶港塔；日落後看港口夜景。'],
+  ['18:30','神戶牛晚餐','三宮一帶鐵板燒，記得事先訂位。'],
+  ['20:00','Harborland・摩天輪','umie 商場與夜景，最後一晚慢慢逛。'],
+  ['21:45','回 相鐵 FRESA INN 神戶三宮','相鐵 FRESA INN 神戶三宮。']]},
+ {d:'1/20',tips:["早上把行李寄在 FRESA INN 櫃台，輕裝去有馬溫泉。", "金之湯週三有營業（休第 2、4 個週二）；金泉含鐵會把白毛巾染成褐色，泡完記得補水。", "<b>14:45 前回三宮拿行李</b>，Port Liner 18 分到神戶機場，<b>15:30 前完成報到</b>（17:30 起飛）。", "神戶機場伴手禮店比較少，要買的在三宮先買好。"],w:'三',city:'kobe',cityName:'神戶',title:'有馬溫泉半日・17:30 回程',items:[
+  ['08:15','★ 相鐵 FRESA INN 神戶三宮 退房','行李先寄在飯店櫃台，輕裝出門。'],
+  ['08:30','三宮 → ★ 有馬溫泉','三宮巴士總站搭往有馬溫泉的高速巴士約 30 分；或搭地下鐵到谷上，再轉神戶電鐵到有馬溫泉站，約 40 分。',1],
+  ['09:15','★ 金之湯','有馬招牌的赤褐色「金泉」外湯，8:00 開門，平日 650 円，早上人最少。週三有營業（休第 2、4 個週二）。門口的太閤足湯免費。'],
+  ['10:30','有馬溫泉街散步','吃炭酸煎餅、有馬汽水，逛湯本坂；時間夠可以去「銀之湯」再泡一次。'],
+  ['11:45','有馬溫泉 → 三宮','搭巴士回三宮，約 30 分。',1],
+  ['12:30','三宮午餐・最後採買','午餐吃神戶洋食或牛排丼；伴手禮推薦神戶布丁、法蘭酥、各家麵包店。'],
+  ['14:15','回 相鐵 FRESA INN 神戶三宮 拿行李','三宮站前搭 Port Liner。'],
+  ['14:45','三宮 → 神戶機場','Port Liner 約 18 分，預計 15:15 前到機場。',1],
+  ['17:30','神戶機場起飛','建議起飛前 2 小時（15:30）完成報到；機場不大，伴手禮店選擇比關西機場少，要買的先在三宮買好。']]}
+];
+const X=[["神戶機場", 45, null], ["神戶空港駅|Apartment Hotel 11 Namba Minami III", 90, null], ["Apartment Hotel 11 Namba Minami III", 30, [15, "步行"]], ["道頓堀 固力果看板", 25, [5, "步行"]], ["道頓堀 拉麵", 60, [5, "步行"]], ["Taito Station Namba", 60, [10, "步行"]], ["Apartment Hotel 11 Namba Minami III", 0, null], ["Apartment Hotel 11 Namba Minami III", 0, [25, "步行＋地鐵"]], ["大阪城天守閣", 160, [20, "地鐵"]], ["とんぼりリバークルーズ", 10, [5, "步行"]], ["Sukiyaki Shabu-shabu Tonton Shinsaibashi", 75, [20, "地鐵"]], ["阿倍野HARUKAS 近鐵本店", 100, [15, "步行"]], ["通天閣", 115, [15, "步行"]], ["かつくら あべのハルカス", 75, [20, "地鐵＋步行"]], ["とんぼりリバークルーズ", 60, [20, "步行"]], ["Apartment Hotel 11 Namba Minami III", 0, null], ["Apartment Hotel 11 Namba Minami III", 0, [25, "步行＋地鐵"]], ["阪急梅田本店", 65, [10, "步行"]], ["LUCUA osaka", 30, [5, "館內步行"]], ["LUCUA osaka", 40, [5, "館內步行"]], ["LUCUA osaka", 60, [10, "步行"]], ["HEP FIVE", 120, [2, "館內電梯"]], ["HEP FIVE", 50, [2, "館內電梯"]], ["HEP FIVE", 25, [5, "步行"]], ["HEP FIVE", 30, [5, "步行"]], ["UNIQLO OSAKA", 60, [5, "步行"]], ["#C-pla 茶屋町", 30, [10, "步行"]], ["阪急梅田本店", 20, [20, "地鐵＋步行"]], ["燒肉力丸 難波道頓堀店", 90, [15, "步行"]], ["Apartment Hotel 11 Namba Minami III", 0, null], ["Apartment Hotel 11 Namba Minami III|MIMARU KYOTO KAWARAMACHI GOJO", 60, [10, "京阪"]], ["伏見稻荷大社", 135, [15, "京阪＋步行"]], ["東福寺", 90, [15, "京阪＋步行"]], ["MIMARU KYOTO KAWARAMACHI GOJO", 60, [15, "步行"]], ["花見小路", 80, [10, "步行"]], ["先斗町", 90, [15, "步行"]], ["MIMARU KYOTO KAWARAMACHI GOJO", 0, null], ["MIMARU KYOTO KAWARAMACHI GOJO", 0, [15, "步行"]], ["三十三間堂", 90, [20, "步行"]], ["清水寺", 85, [5, "步行"]], ["二年坂", 115, [5, "步行"]], ["八坂之塔", 70, [20, "步行"]], ["錦市場", 120, [5, "步行"]], ["四條河原町", 90, [15, "步行"]], ["MIMARU KYOTO KAWARAMACHI GOJO", 0, null], ["MIMARU KYOTO KAWARAMACHI GOJO|阪急嵐山駅", 30, [20, "步行"]], ["嵐山竹林小徑", 45, [3, "步行"]], ["天龍寺", 75, [10, "步行"]], ["渡月橋", 125, [50, "嵐電＋巴士"]], ["金閣寺", 70, [20, "步行"]], ["北野天滿宮", 75, [30, "巴士"]], ["Katsukura Tonkatsu Sanjo Main Store", 75, [20, "步行"]], ["MIMARU KYOTO KAWARAMACHI GOJO", 0, null], ["MIMARU KYOTO KAWARAMACHI GOJO", 0, [45, "巴士＋步行"]], ["銀閣寺", 90, [45, "步行＋巴士"]], ["MIMARU KYOTO KAWARAMACHI GOJO", 30, [10, "步行"]], ["京都河原町駅|神戸三宮駅", 70, [20, "步行"]], ["北野異人館街", 100, [20, "步行"]], ["南京町", 80, [10, "步行"]], ["美利堅公園", 105, [15, "步行"]], ["三宮 神戶牛 鐵板燒", 80, [10, "JR"]], ["神戶Harborland umie", 90, [15, "JR＋步行"]], ["相鐵FRESA INN 神戶三宮", 0, null], ["相鐵FRESA INN 神戶三宮", 10, [5, "步行"]], ["三宮バスターミナル|有馬温泉駅", 40, [5, "步行"]], ["有馬本溫泉 金之湯", 70, [2, "步行"]], ["有馬溫泉 湯本坂", 75, null], ["有馬温泉駅|三宮駅", 40, [5, "步行"]], ["三宮中心街", 95, [10, "步行"]], ["相鐵FRESA INN 神戶三宮", 15, [3, "步行"]], ["三宮駅|神戸空港", 30, null], ["神戶機場", 0, null]];
+const AR=["神戶機場", null, "難波・道頓堀", "難波・道頓堀", "難波・道頓堀", "難波・道頓堀", "難波・道頓堀", "難波・道頓堀", "大阪城", "心齋橋・道頓堀", "心齋橋・道頓堀", "天王寺・阿倍野", "新世界", "天王寺・阿倍野", "難波・道頓堀", "難波・道頓堀", "難波・道頓堀", "梅田", "梅田", "梅田", "梅田", "梅田", "梅田", "梅田", "梅田", "茶屋町", "茶屋町", "梅田", "難波・道頓堀", "難波・道頓堀", null, "伏見・東福寺", "伏見・東福寺", "河原町五條（飯店）", "祇園・先斗町", "祇園・先斗町", "河原町五條（飯店）", "河原町五條（飯店）", "東山", "東山", "東山", "東山", "四條河原町・錦市場", "四條河原町・錦市場", "河原町五條（飯店）", null, "嵐山", "嵐山", "嵐山", "金閣寺・北野", "金閣寺・北野", "三条・河原町", "河原町五條（飯店）", "河原町五條（飯店）", "銀閣寺・哲學之道", "河原町五條（飯店）", null, "北野異人館", "三宮・元町・神戶港", "三宮・元町・神戶港", "三宮・元町・神戶港", "三宮・元町・神戶港", "三宮（飯店）", "三宮（飯店）", null, "有馬溫泉", "有馬溫泉", null, "三宮", "三宮（飯店）", null, "神戶機場"];
+const FA=[null, "約 ¥760–1,000（依路線）", null, null, null, null, null, "周遊卡免費（原 約 ¥240）", "周遊卡免費（原 約 ¥240）", null, "周遊卡免費（原 約 ¥240）", null, null, "周遊卡免費（原 約 ¥240）", null, null, "周遊卡免費（原 約 ¥240）", null, null, null, null, null, null, null, null, null, null, "周遊卡免費（原 約 ¥240）", null, null, "約 ¥670（地鐵＋京阪）／下一段京阪 約 ¥220", "約 ¥170", "約 ¥170", null, null, null, null, null, null, null, null, null, null, null, null, "約 ¥240", null, null, "嵐電 ¥250＋巴士 ¥230（計程車參考：約 25 分、¥3,000）", null, "¥230", null, null, "巴士 ¥230（計程車參考：約 20 分、¥2,000）", "巴士 ¥230（計程車參考：約 20 分、¥2,000）", null, "¥640", null, null, null, "約 ¥170", "約 ¥170", null, null, "約 ¥720（電車）", null, null, "約 ¥720", null, null, "¥340", null];
+const PL={"UNIQLO OSAKA": ["UNIQLO OSAKA", "ChIJX0TR0pPmAGAR871bHr0FRWQ"], "#C-pla 茶屋町": ["#C-pla 梅田茶屋町店", "ChIJU3ciRADnAGAR0f7hMq67rq0"], "神戶機場": ["Kobe Airport", "ChIJXSAmuWeIAGARW3BMlO8FPKY"], "神戶空港駅": ["Kobe-Airport Station", "ChIJhWPryiiSAGARlA1ogu2iikY"], "大阪難波駅": ["Osaka-Namba Station", "ChIJS5Bp-xLnAGARY0sWE2da7Zs"], "Apartment Hotel 11 Namba Minami III": ["Apartment Hotel 11 Namba Minami III", "ChIJDfOyIQDnAGARJXk4LpLrbh8"], "道頓堀 固力果看板": ["Glico Sign Dotonbori", "ChIJ6XHOkxTnAGARvyn92D4gWVs"], "道頓堀 拉麵": ["Dotonbori", "ChIJg2DcJhXnAGARCbeAHoZrPeQ", "道頓堀 ラーメン"], "Taito Station Namba": ["Taito Station Namba", "ChIJwztH22vnAGARz3SN7JOgs_4"], "大阪城天守閣": ["Osaka Castle Museum", "ChIJJ_AZutLgAGARwYqBzSs8DkM"], "Sukiyaki Shabu-shabu Tonton Shinsaibashi": ["Sukiyaki Shabu-shabu Tonton Shinsaibashi", "ChIJI_JnihTnAGARh8yL71Tin3A"], "通天閣": ["Tsutenkaku", "ChIJ_0Lgd2DnAGARV0X03lbPy-U"], "阿倍野HARUKAS 300展望台": ["Harukas 300", "ChIJ3eA7J_DdAGARil7_EwUaR_I"], "道頓堀 お好み焼き": ["Dotonbori", "ChIJg2DcJhXnAGARCbeAHoZrPeQ", "道頓堀 お好み焼き"], "大阪天滿宮": ["Osaka Tenmangu Shrine", "ChIJ7xwqpNvmAGARsm6fpyLvNaE"], "天神橋筋商店街": ["Tenjinbashi-suji Shopping Street", "ChIJTW9DUrnmAGARVwa3Ga1U-JI"], "LUCUA osaka": ["LUCUA Osaka", "ChIJ_W6qxY3mAGARSV21ZIJAEmM"], "HEP FIVE": ["HEP FIVE", "ChIJkfagoZPmAGARIcaEGF7Vd2U"], "梅田藍天大廈 空中庭園展望台": ["Kuchu Teien Observatory", "ChIJbbXqmojmAGARh-OQXHzkwEc"], "阪急梅田本店": ["Hankyu Umeda Main Store", "ChIJ67mcWJLmAGARrUf0FlFtm7w"], "燒肉力丸 難波道頓堀店": ["Yakiniku Rikimaru Nanba Dotonbori", "ChIJCem2DlLnAGAROrtvamZXSI0"], "MIMARU KYOTO KAWARAMACHI GOJO": ["MIMARU KYOTO KAWARAMACHI GOJO", "ChIJL-21fbkIAWAR12IkiC-d0po"], "伏見稻荷大社": ["Fushimi Inari Taisha", "ChIJIW0uPRUPAWAR6eI6dRzKGns"], "東福寺": ["Tofuku-ji Temple", "ChIJrZ8NkJJIAWARwRVgbKoRx2I"], "花見小路": ["Hanamikoji-dori", "ChIJpbbNCeoIAWARwF2GEvKOAOw"], "先斗町": ["Pontocho alley", "ChIJP2DblBgJAWARAgLlF0vWT6o"], "三十三間堂": ["Sanjusangendo Temple", "ChIJs4Cbj8oIAWARiBZl2-sBK6o"], "清水寺": ["Kiyomizu-dera", "ChIJB_vchdMIAWARujTEUIZlr2I"], "二年坂": ["Ninenzaka", "ChIJlwyrGNAIAWARNb5hUHdZruY"], "八坂之塔": ["Hokan-ji Temple (Yasaka Pagoda)", "ChIJIcT4YMUIAWARSTUi4EEky7E"], "錦市場": ["Nishiki Market", "ChIJT8uMzZwIAWARnGzsARCjnrY"], "四條河原町": ["Kyoto-Kawaramachi Station", "ChIJt1KKCpUIAWARE77F3iQNKYk"], "阪急嵐山駅": ["Arashiyama Station (Hankyu)", "ChIJDWyLZ1EHAWARdNvzB02i3Fk"], "嵐山竹林小徑": ["Arashiyama Bamboo Forest", "ChIJrYtcv-urAWAR3XzWvXv8n_s"], "天龍寺": ["Tenryu-ji", "ChIJk54PuAGqAWARwEgz_9o-nM0"], "渡月橋": ["Togetsukyo Bridge", "ChIJd2mRAFMHAWARPSiWJOj4FOw"], "金閣寺": ["Kinkaku-ji", "ChIJvUbrwCCoAWARX2QiHCsn5A4"], "北野天滿宮": ["Kitano Tenman-gu", "ChIJbeDwe-0HAWARGu4ubMH-Jls"], "Katsukura Tonkatsu Sanjo Main Store": ["Katsukura Tonkatsu Sanjo Main Store", "ChIJVVXJS5IIAWARFaVO44YN2fw"], "銀閣寺": ["Ginkaku-ji", "ChIJ4W9CCwUJAWARyauI6BzKiiU"], "京都河原町駅": ["Kyoto-Kawaramachi Station", "ChIJt1KKCpUIAWARE77F3iQNKYk"], "神戸三宮駅": ["Kobe-Sannomiya Station", "ChIJLaExxuSOAGARgg3ZryclKP4"], "北野異人館街": ["Kobe Kitano Ijinkan-Gai", "ChIJT6cViuCOAGARegX_ORkvbs0"], "南京町": ["Nankinmachi", "ChIJkaqwvf2OAGARARl_1gEYbx0"], "美利堅公園": ["Meriken Park", "ChIJZVMziP-OAGAR11WzVqBbDIQ"], "三宮 神戶牛 鐵板燒": ["Sannomiya Station", "ChIJMyrOC-OOAGARaYTs9vv5t4w", "三宮 神戸牛 鉄板焼き"], "神戶Harborland umie": ["Kobe Harborland umie", "ChIJuzTLRwePAGARTAkpdj5blxU"], "相鐵FRESA INN 神戶三宮": ["Sotetsu Fresa Inn Kobe-Sannomiya", "ChIJR0KKku-OAGARD66dFExVm4o"], "三宮バスターミナル": ["Sannomiya Bus terminal", "ChIJYXKrUeWOAGAR-NuxLcbcM6A"], "有馬温泉駅": ["Arimaonsen Station", "ChIJKb2DTGqKAGARqkHst2q3UzE"], "有馬本溫泉 金之湯": ["Arima Onsen Kin no Yu", "ChIJb65UH0KKAGARz_AgIriHO4E"], "有馬溫泉 湯本坂": ["Arima Main Road (Yumotozaka)", "ChIJJ5ccNkKKAGARZCrK0JeXmKQ"], "三宮駅": ["Sannomiya Station", "ChIJMyrOC-OOAGARaYTs9vv5t4w"], "三宮中心街": ["Kobe Sannomiya Center Gai Shopping Street", "ChIJaVjGIvuOAGARwft1z2jr7y8"], "神戸空港": ["Kobe Airport", "ChIJXSAmuWeIAGARW3BMlO8FPKY"], "かつくら あべのハルカス": ["KATSUKURA ABENO HARUKAS shop", "ChIJhcv325DdAGARXVVSMsRY3Eg"], "阿倍野HARUKAS 近鐵本店": ["Kintetsu Department Store Abeno Harukas Main Store", "ChIJ-dCc3xndAGAR3GSqJ_WvtPI"], "あべのキューズモール": ["Abeno Q’s Mall", "ChIJf7da8PHdAGARh2TXdoPIlYk"], "とんぼりリバークルーズ": ["Tombori River Cruise (Tazaemon Bridge Pier)", "ChIJ2ySFjBTnAGAR3ngfXW-dwaU"]};
+const esc=s=>String(s);
+let k=0;days.forEach(d=>d.items.forEach(it=>{it.f=FA[k];it.a=AR[k];it.x=X[k++]}));
+const hm=(t,m)=>{const[a,b]=t.split(':').map(Number);const v=a*60+b+m;return String(Math.floor(v/60)%24).padStart(2,'0')+':'+String(v%60).padStart(2,'0')};
+const pt=(q,end)=>{const p=q.split('|');return p.length>1?(end?p[1]:p[0]):q};
+const MVI={walk:'<svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.4" fill="currentColor"/><path d="M12 7v7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><g class="arm a1"><path d="M12 8.5l-3.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><g class="arm a2"><path d="M12 8.5l3.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><g class="lgg l1"><path d="M12 14l-3 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g><g class="lgg l2"><path d="M12 14l3 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g></svg>',train:'<span class="trk2"></span><svg class="trn" viewBox="0 0 27 14"><rect x="1" y="2" width="12" height="9.5" rx="1.6" fill="#fff" stroke="currentColor" stroke-width="1.1"/><path d="M14 3.6q0-1.6 1.6-1.6h8q2.4 0 2.4 2.6v6q0 .9-.9.9H14z" fill="#fff" stroke="currentColor" stroke-width="1.1"/><rect x="1" y="7.4" width="25" height="1.4" fill="currentColor"/><rect x="3" y="3.8" width="3" height="2.4" fill="currentColor"/><rect x="8" y="3.8" width="3" height="2.4" fill="currentColor"/><rect x="16" y="3.8" width="3" height="2.4" fill="currentColor"/><path d="M23.4 3.4q1.4.3 1.8 1.6v1.2h-1.8z" fill="currentColor"/><circle cx="5" cy="12.4" r="1.2" fill="currentColor"/><circle cx="21" cy="12.4" r="1.2" fill="currentColor"/></svg>',bus:'<svg viewBox="0 0 26 18"><g class="bs"><rect x="1.5" y="2" width="23" height="11" rx="2.5" fill="#fff" stroke="currentColor" stroke-width="1.4"/><path d="M4 5h4v3H4zM10 5h4v3h-4zM16 5h4v3h-4z" fill="currentColor"/><path d="M1.5 10h23" stroke="currentColor" stroke-width="1.2"/></g><circle class="wh" cx="7" cy="14.5" r="2.2" fill="currentColor"/><circle class="wh" cx="19" cy="14.5" r="2.2" fill="currentColor"/></svg>'};
+const leg=(it,nx)=>{const g=it.x[2];if(!g||!nx)return '';const md=g[1]==='步行'?'walking':g[1]==='計程車'?'driving':'transit';const A=PL[pt(it.x[0],1)],B=PL[pt(nx.x[0],0)];const u='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(A[0])+'&origin_place_id='+A[1]+'&destination='+encodeURIComponent(B[0])+'&destination_place_id='+B[1]+'&travelmode='+md;const mk=/巴士/.test(g[1])?'bus':/^步行$/.test(g[1])||g[1]==='館內步行'?'walk':/電梯/.test(g[1])?'walk':'train';return `<li class="leg"><span class="t"></span><div><span class="lg"><span class="mvi mv-${mk}" aria-hidden="true">${MVI[mk]}</span>${g[1]}約 ${g[0]} 分</span>${it.f&&!(it[3]||it.x[0].includes('|'))?`<span class="fare${it.f.startsWith('周遊卡')?' pf':''}">車資 ${it.f}</span>`:''}${A[1]===B[1]?'':`<a class="gl" href="${u}" target="_blank" rel="noopener">路線 ↗</a>`}</div></li>`};
+const TK=[["とんぼりリバークルーズ", "<s>大人 ¥2,000</s> <span class=\"pass\">大阪周遊パス免費</span>"], ["大阪城公園", "天守閣 ¥1,200＋御座船 ¥1,800"], ["通天閣 DIVE", "<s>DIVE&WALK ¥3,000</s> <s>TOWER SLIDER ¥1,100</s> <s>展望台（一般＋特別屋外）¥1,500</s> <span class=\"pass\">大阪周遊パス免費</span>"], ["大阪天滿宮", "免費"], ["天神橋筋商店街", "免費"], ["空中庭園", "¥2,000（周遊卡只在 15:00 前免費）"], ["HEP FIVE 摩天輪", "官網票價 ¥1,600"], ["伏見稻荷", "免費"], ["東福寺", "通天橋・開山堂 ¥600／本坊庭園 ¥500／共通券 ¥1,000"], ["祇園・花見小路", "免費"], ["三十三間堂", "平常 ¥600；大的大會當天往年免費開放（2027 年寺方公告未出）"], ["★ 清水寺", "參考 ¥500"], ["二年坂", "免費"], ["八坂之塔", "步行免費；高台寺入內需另購票"], ["八坂神社 → 錦市場", "免費"], ["嵐山竹林", "免費"], ["天龍寺", "庭園 ¥500（大方丈等諸堂 +¥300）"], ["渡月橋", "免費"], ["金閣寺", "參考 ¥500"], ["北野天滿宮", "免費"], ["銀閣寺", "¥1,000（2026/4 起調漲）"], ["北野異人館街", "各館分開收費，參考 ¥500 起；可買多館套票"], ["生田神社", "免費"], ["美利堅公園", "公園免費；神戶港塔展望樓層 ¥1,000（屋頂甲板另計）"], ["Harborland", "摩天輪另購票，以現場為準"], ["金之湯", "平日 ¥650"]];
+const AP=['大阪城公園','空中庭園','HEP FIVE 摩天輪'];
+const tk=h=>{const r=TK.find(([k])=>h.includes(k));if(!r)return '';const ap=AP.some(k=>h.includes(k));return `<span class="ir"><b>門票</b><span>${ap?'<s>'+r[1]+'</s> <span class="pass">大阪周遊パス免費</span>':r[1]}</span></span>`};
+const RS=[['とんぼりリバークルーズ（夜）','cruise'],['先去換道頓堀觀光船票','must2'],['通天閣 DIVE','dive'],['御座船','must'],['空中庭園','b15'],['Tonton','ok1'],['神戶牛晚餐','need'],['燒肉力丸','ok2'],['先斗町晚餐','rec'],['かつくら 三条','walk']];
+const RL={ok1:'✓ 已訂位 12:15・4 人・60 分',ok2:'✓ 已訂位 20:30・4 人',must2:'換今晚 19:45 的票',cruise:'19:45 班次',dive:'DIVE&WALK 18:15 前報名',b15:'15:00 前進場',must:'09:30 前換票',tix:'建議先買票',need:'必須訂位',rec:'建議訂位',walk:'不能訂位・現場排隊'};
+const rs=h=>{const r=RS.find(([k])=>h.includes(k));return r?`<span class="rs ${r[1]}">${RL[r[1]]}</span>`:''};
+const ML=[["午餐・LUCUA", "午餐"], ["道頓堀簡單吃", "晚餐"], ["Tonton", "午餐"], ["天神橋筋商店街", "午餐・邊走邊吃"], ["燒肉力丸", "晚餐"], ["伏見稻荷", "午餐・參道小吃"], ["先斗町晚餐", "晚餐"], ["二年坂", "午餐"], ["四條河原町晚餐", "晚餐"], ["渡月橋", "午餐"], ["かつくら", "晚餐"], ["南京町", "午餐・中華街小吃"], ["神戶牛晚餐", "晚餐"], ["三宮午餐", "午餐"]];
+const UT='<svg class="ut" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v8a2 2 0 0 1-2 2v10M3 2v6a2 2 0 0 0 2 2M7 2v6a2 2 0 0 1-2 2M5 2v8M17 22V2c-2.5 1.5-4 4-4 8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ml=h=>{const r=ML.find(([k])=>h.includes(k));return r?r[1]:''};
+const HR=[["とんぼりリバークルーズ", "11:00–21:00"], ["★ 道頓堀", "街區 24 小時"], ["道頓堀簡單吃", "各店不同，道頓堀很多店開到深夜"], ["Taito Station", "10:00–24:00"], ["大阪城公園", "天守閣 9:00–18:00（最後入館 17:30）；御座船 10:00–16:30 末班"], ["Tonton", "11:30–翌 1:00；午餐方案到 17:00"], ["阿倍野 HARUKAS 近鐵本店", "10:00–20:00"], ["キューズモール", "10:00–21:00"], ["かつくら（阿倍野", "11:00–22:00"], ["通天閣 DIVE", "DIVE&WALK 9:10–19:00（最後受理 18:15）；TOWER SLIDER 10:00–20:00（最後受理 19:30）；展望台 9:00–22:00（最後受理 21:30）"], ["大阪天滿宮", "9:00–17:00"], ["天神橋筋商店街", "商店街 24 小時，各店營業時間不同"], ["空中庭園", "9:30–22:30（最後入場 22:00）"], ["nano・universe", "10:30–20:30（同 LUCUA）"], ["LUCUA", "10:30–20:30"], ["HEP FIVE 購物", "11:00–21:00"], ["バンダイナムコ Cross Store", "約 11:00–21:00（同 HEP FIVE，各店略有不同）"], ["一番賞公式ショップ", "約 11:00–21:00（同 HEP FIVE）"], ["午餐・LUCUA", "餐廳約 11:00–23:00，各店不同"], ["UNIQLO OSAKA", "11:00–21:00"], ["#C-pla", "10:00–23:00"], ["HEP FIVE 摩天輪", "11:00–23:00（最後搭乘 22:45）"], ["阪急梅田本店", "10:00–20:00"], ["燒肉力丸", "11:30–翌 1:00（週一 16:00 起）"], ["伏見稻荷", "24 小時"], ["東福寺", "冬季（12 月初–3 月）9:00–15:30 最後入場，16:00 關門"], ["花見小路", "街道 24 小時"], ["先斗町晚餐", "各店不同，晚餐多從 17:00 開始"], ["三十三間堂", "平常 9:00–16:00；1/17 大的大會 9:00–15:30"], ["★ 清水寺", "6:00–18:00"], ["二年坂", "商店多 17:00–18:00 打烊"], ["八坂之塔", "法觀寺內部週六日 10:00–15:00（1/17 是週日）"], ["錦市場", "多數店 17:00 左右收攤"], ["四條河原町晚餐", "各店不同"], ["竹林", "24 小時"], ["天龍寺", "8:30–17:00"], ["渡月橋", "24 小時"], ["金閣寺", "9:00–17:00"], ["北野天滿宮", "7:00–17:00"], ["かつくら 三条", "11:00–21:00（最後點餐 20:30）"], ["銀閣寺", "冬季（12–2 月）9:00–16:30"], ["北野異人館街", "約 9:00–17:00（各館不同）"], ["南京町", "街區 24 小時，店家多傍晚收"], ["美利堅公園", "公園 24 小時；神戶港塔 9:00–23:00"], ["神戶牛晚餐", "各店不同"], ["Harborland", "umie 10:00–20:00"], ["金之湯", "8:00–22:00（最後入館 21:30）；第 2、4 個週二休"], ["有馬溫泉街", "各店不同，多 17:00 前打烊"], ["三宮午餐", "三宮中心街 10:00–21:00"]];
+const hr=h=>{const r=HR.find(([k])=>h.includes(k));return r?`<span class="ir"><b>營業時間</b><span>${r[1]}</span></span>`:''};
+const row=(it)=>{const[t,h,p,m]=it,[q,mi]=it.x,mv=!!m||q.includes('|'),ok=/^\d/.test(t)&&mi>0;const mm=ml(h);const tm=/^\d\d:\d\d/.test(t)?(+t.slice(0,2))*60+ +t.slice(3,5):null;return `<li${tm!==null?` data-s="${tm}" data-e="${tm+mi}"`:''} class="${mv?'move':''}${/^從 .+ 出發$|^回 (?!.*拿行李)/.test(h)?' home':''}${mm?' meal':''}"><span class="t">${t}${ok?`<small>–${hm(t,mi)}</small>`:''}</span><div>${mm?`<span class="mealtag">${UT}${mm}</span>`:''}<h3>${h}</h3><p>${p}</p>${hr(h)||tk(h)?`<p class="tkp"><span class="info">${hr(h)}${tk(h)}</span></p>`:''}<div class="meta">${rs(h)}${mi>0?`<span class="dur">${mv?'車程':'停留'}約 ${dur(mi)}</span>`:''}${mv&&it.f?`<span class="fare${it.f.startsWith('周遊卡')?' pf':''}">車資 ${it.f}</span>`:''}<a class="gm" href="${url(q)}" target="_blank" rel="noopener">${mv?'查路線':'Google 地圖'} ↗</a></div></div></li>`};
+const KY=["三条・河原町", "伏見・東福寺", "四條河原町・錦市場", "嵐山", "東山", "河原町五條（飯店）", "祇園・先斗町", "金閣寺・北野", "銀閣寺・哲學之道"],KB=["三宮", "三宮・元町・神戶港", "三宮（飯店）", "北野異人館", "有馬溫泉", "神戶機場"];
+const ac=a=>KY.includes(a)?C.kyoto:KB.includes(a)?C.kobe:C.osaka;
+const flow=x=>{const G=[];x.items.forEach((it,ix)=>{const last=G[G.length-1];if(it.a&&last&&last.a===it.a)last.list.push(ix);else G.push({a:it.a,list:[ix]})});
+ return G.map((g,gi)=>{const its=g.list.map(i=>x.items[i]);const f=its[0],l=its[its.length-1];const nxt=x.items[g.list[g.list.length-1]+1];
+  const inner=g.list.map((i,j)=>row(x.items[i])+(j<g.list.length-1?leg(x.items[i],x.items[i+1]):'')).join('');
+  const end=/^\d/.test(l[0])&&l.x[1]>0?hm(l[0],l.x[1]):l[0];const ca=g.a||(G.slice(gi+1).find(h=>h.a)||{}).a;const col=ca?ac(ca):'var(--c)';const nca=(G[gi+1]&&(G[gi+1].a||(G.slice(gi+2).find(h=>h.a)||{}).a));const ncol=nca?ac(nca):col;
+  const box=g.a?`<section class="box" style="--c:${col}"><header class="bh"><span class="ar">${g.a}</span><span class="br">${f[0]}${end!==f[0]?'–'+end:''}</span></header><ol class="sched">${inner}</ol></section>`:`<div class="box mv" style="--c:${col}"><ol class="sched">${inner}</ol></div>`;
+  const con=nxt?(leg(l,nxt).replace('<li class="leg"><span class="t"></span><div>','<div class="con" style="--c:'+ncol+'">').replace('</div></li>','</div>')||'<div class="con gap"></div>'):'';
+  return box+con}).join('')};
+const dur=m=>m<60?m+' 分':Math.floor(m/60)+' 小時'+(m%60?' '+m%60+' 分':'');
+const url=q=>{const p=q.split('|');if(p.length>1){const a=PL[p[0]],b=PL[p[1]];return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a[0])+'&origin_place_id='+a[1]+'&destination='+encodeURIComponent(b[0])+'&destination_place_id='+b[1]+'&travelmode='+(p[2]||'transit')}const a=PL[q];return a[2]?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a[2]):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a[0])+'&query_place_id='+a[1]};
+document.getElementById('nav').innerHTML=days.map((x,i)=>`<a href="#day${i+1}" style="--nc:${x.navName?`linear-gradient(90deg,${C[{'1/16':'osaka','1/19':'kyoto'}[x.d]]} 0 50%,${C[x.city]} 50% 100%)`:C[x.city]}"><b>${x.d}<small class="wd">（${'日一二三四五六'[new Date(2027,+x.d.split('/')[0]-1,+x.d.split('/')[1]).getDay()]}）</small></b>${x.navName||x.cityName}</a>`).join('')+'<a href="#weather" class="ex"><b>天氣</b>氣象廳</a><a href="#pack" class="ex"><b>行李</b>清單</a>';
+document.getElementById('days').innerHTML=days.map((x,i)=>`
+<section class="band day" id="day${i+1}" style="--c:${C[x.city]}"><div class="wrap">
+ <div class="dhead"><div class="date">${x.d}<small>週${x.w}・Day ${i+1}</small></div>
+ <div><h2>${x.title}</h2><p class="route">${x.items.map(o=>o.a).filter((a,i,arr)=>a&&a!==arr.slice(0,i).reverse().find(Boolean)).join(' → ')}</p><span class="tag">住 ${H[x.city]}</span>${x.pass?` <span class="pass">大阪周遊パス 2 日券</span>`:''}</div></div>
+ ${x.tips?`<div class="tipsday"><b class="td">今日小提醒</b><ul>${x.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
+ <div class="flow">${flow(x)}</div>
+
+</div></section>`).join('');
+const navLinks=[...document.querySelectorAll('#nav a')];
+const setOn=id=>{navLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on){const r=a.parentElement;r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})};
+const secs=[...document.querySelectorAll('section.day,#weather,#pack')],navEl=document.getElementById('nav').closest('.nav')||document.getElementById('nav');
+let lock=0,cur='';
+const spy=()=>{if(Date.now()<lock)return;const top=navEl.getBoundingClientRect().bottom+12;let id=secs[0].id;secs.forEach(sc=>{if(sc.getBoundingClientRect().top<=top)id=sc.id});if(id!==cur){cur=id;setOn(id)}};
+const fitPad=()=>{document.documentElement.style.scrollPaddingTop=navEl.offsetHeight+'px'};
+fitPad();addEventListener('resize',()=>{fitPad();spy()});
+let held=0,idle;
+addEventListener('scroll',()=>{if(held){clearTimeout(idle);idle=setTimeout(()=>{held=0;lock=0;spy()},200);return}spy()},{passive:true});
+navLinks.forEach(a=>a.addEventListener('click',()=>{const id=a.getAttribute('href').slice(1);cur=id;setOn(id);held=1;lock=Date.now()+4000;clearTimeout(idle);idle=setTimeout(()=>{held=0;lock=0;spy()},600)}));
+spy();
+}
+</script>
+
+<footer class="fin"><div class="wrap"><p>よい旅を。</p><small>祝旅途愉快・2027.1.13 – 1.20</small></div><div class="ftrk" aria-hidden="true"></div><div class="ft" aria-hidden="true"><svg viewBox="0 0 166 34" width="200" height="41" aria-hidden="true"><ellipse cx="83" cy="32.5" rx="80" ry="1.6" fill="rgba(15,23,42,.18)"/><rect x="2" y="4" width="78" height="24" rx="4" fill="#eef1f5" stroke="#8b97a6" stroke-width="1"/><rect x="5" y="4.6" width="70" height="2.2" rx="1" fill="#cfd6df"/><rect x="22" y="9.5" width="17" height="6.5" rx="1" fill="#2a3446"/><rect x="54" y="9.5" width="6" height="6.5" rx="1" fill="#2a3446"/><rect x="10" y="8" width="9" height="19" rx="1" fill="#dfe4ea" stroke="#9aa5b3" stroke-width=".7"/><rect x="11.5" y="10" width="6" height="6" rx=".8" fill="#2a3446"/><rect x="42" y="8" width="9" height="19" rx="1" fill="#dfe4ea" stroke="#9aa5b3" stroke-width=".7"/><rect x="43.5" y="10" width="6" height="6" rx=".8" fill="#2a3446"/><rect x="63" y="8" width="9" height="19" rx="1" fill="#dfe4ea" stroke="#9aa5b3" stroke-width=".7"/><rect x="64.5" y="10" width="6" height="6" rx=".8" fill="#2a3446"/><rect x="2.5" y="19" width="77" height="3.2" fill="var(--tc,#c4311a)"/><rect x="8" y="28" width="16" height="4" rx="2" fill="#3a4352"/><rect x="56" y="28" width="16" height="4" rx="2" fill="#3a4352"/><rect x="80" y="17" width="6" height="4" fill="#6b7686"/><path d="M86 9q0-5 5-5h64q9 0 9 6v18q0 3-3 3H89q-3 0-3-3z" fill="#eef1f5" stroke="#8b97a6" stroke-width="1"/><rect x="89" y="4.6" width="70" height="2.2" rx="1" fill="#cfd6df"/><rect x="106" y="9.5" width="17" height="6.5" rx="1" fill="#2a3446"/><rect x="138" y="9.5" width="10" height="6.5" rx="1" fill="#2a3446"/><rect x="94" y="8" width="9" height="19" rx="1" fill="#dfe4ea" stroke="#9aa5b3" stroke-width=".7"/><rect x="95.5" y="10" width="6" height="6" rx=".8" fill="#2a3446"/><rect x="126" y="8" width="9" height="19" rx="1" fill="#dfe4ea" stroke="#9aa5b3" stroke-width=".7"/><rect x="127.5" y="10" width="6" height="6" rx=".8" fill="#2a3446"/><rect x="86.5" y="19" width="78" height="3.2" fill="var(--tc,#c4311a)"/><path d="M159 8.5q4 .5 5 4v6h-5z" fill="#1c2536"/><rect x="160.4" y="23" width="3" height="2" rx=".6" fill="#fff6c8"/><rect x="92" y="28" width="16" height="4" rx="2" fill="#3a4352"/><rect x="140" y="28" width="16" height="4" rx="2" fill="#3a4352"/></svg></div></footer>
+<button id="nowbtn" type="button" aria-label="跳到現在行程"><i></i><span>現在地</span></button>
+<button id="topbtn" type="button" aria-label="回到最上面"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V6M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
+<script>
+(()=>{
+const T0=Date.UTC(2027,0,13);
+let q=new URLSearchParams(location.search).get('now')||(location.hash.match(/now=([\dT:-]+)/)||[])[1]||null;
+const jst=()=>{if(q){const m=q.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);if(m)return{y:+m[1],mo:+m[2],d:+m[3],min:(+m[4])*60+ +m[5]}}const d=new Date(Date.now()+9*36e5);return{y:d.getUTCFullYear(),mo:d.getUTCMonth()+1,d:d.getUTCDate(),min:d.getUTCHours()*60+d.getUTCMinutes()}};
+const btn=document.getElementById('nowbtn'),bar=document.getElementById('nowbar');let target=null;
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function clear(){document.querySelectorAll('.now,.moving').forEach(e=>e.classList.remove('now','moving'));document.querySelectorAll('.nowtag').forEach(e=>e.remove());document.querySelectorAll('.nav a.today').forEach(e=>e.classList.remove('today'))}
+function tag(li,txt,sub){const t=document.createElement('span');t.className='nowtag';t.innerHTML='<b><i></i>'+txt+'</b>'+(sub?'<em>'+sub+'</em>':'');li.querySelector(':scope>div').prepend(t)}
+function tick(){clear();const n=jst();const di=Math.round((Date.UTC(n.y,n.mo-1,n.d)-T0)/864e5);target=null;window.__ns={di,m:n.min,demo:!!q,d:n.d};
+ if(di<0){bar.style.display='block';bar.textContent='距離出發還有 '+(-di)+' 天（1/13 16:30 抵達神戶機場）';btn.style.display='none';return}
+ if(di>7){bar.style.display='block';bar.textContent='旅程已經結束，歡迎回家！';btn.style.display='none';return}
+ const sec=document.getElementById('day'+(di+1));if(!sec)return;
+ const nav=document.querySelector('#nav a[href="#day'+(di+1)+'"]');if(nav)nav.classList.add('today');
+ const els=[...sec.querySelectorAll('.sched>li,.con')];const rows=els.filter(e=>e.dataset.s!==undefined);
+ const m=n.min;let msg='';
+ const cur=rows.find(r=>+r.dataset.s<=m&&m<+r.dataset.e);
+ if(cur){cur.classList.add('now');const S=+cur.dataset.s,E=+cur.dataset.e,rem=E-m;cur.style.setProperty('--pg',((m-S)/Math.max(1,E-S)).toFixed(3));tag(cur,'現在地',rem>0?'還有 '+rem+' 分・'+fmt(E)+' 出發':'');if(E>S){const pg=Math.round((m-S)/(E-S)*100);cur.querySelector('.nowtag').insertAdjacentHTML('beforeend',`<span class="pgb" style="--pg:${pg}%"><em>${fmt(S)}</em><span class="tr2"><i></i><b></b></span><em>${fmt(E)}</em></span>`)}target=cur;msg='現在地：'+cur.querySelector('h3').textContent}
+ else{let prev=null,next=null;for(const r of rows){if(+r.dataset.e<=m)prev=r;else if(+r.dataset.s>m){next=r;break}}
+  if(!prev){next=rows[0];next.classList.add('now');tag(next,'出發前',fmt(+next.dataset.s)+' 出門'+' 出發');target=next;msg='今天 '+fmt(+next.dataset.s)+' 出發'}
+  else if(!next){prev.classList.add('now');tag(prev,'今天結束','好好休息');target=prev;msg='今天的行程結束了，好好休息'}
+  else{const a=els.indexOf(prev),b=els.indexOf(next);const mv=els.slice(a+1,b).find(e=>e.matches('li.leg,.con'));
+   if(mv){mv.classList.add('moving');target=mv}else{next.classList.add('now');tag(next,'下一站',fmt(+next.dataset.s)+' 抵達');target=next}
+   msg='移動中 → '+next.querySelector('h3').textContent+'（'+fmt(+next.dataset.s)+'）'}}
+ bar.style.display='block';bar.textContent=(q?'【試看 1/'+n.d+' '+fmt(m)+'】':'')+msg;watch();btn.style.display='inline-flex'}
+let vis=false;const io2=new IntersectionObserver(es=>{vis=es[0].isIntersecting;btn.style.opacity=vis?'0':'1';btn.style.pointerEvents=vis?'none':'auto'},{threshold:.2});let obs=null;
+const watch=()=>{if(obs)io2.unobserve(obs);obs=target;if(target)io2.observe(target)};
+btn.addEventListener('click',()=>{if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})});
+bar.addEventListener('click',()=>btn.click());
+const rnd=()=>{const d=13+Math.floor(Math.random()*8),rows=[...document.querySelectorAll('#day'+(d-12)+' .sched>li[data-s]')];let lo=8*60,hi=22*60;if(rows.length){lo=Math.max(0,+rows[0].dataset.s-30);hi=Math.min(23*60+55,+rows[rows.length-1].dataset.e+30)}const m=Math.round((lo+Math.random()*(hi-lo))/5)*5;document.getElementById('dmd').value=String(d);document.getElementById('dmt').value=fmt(m)};
+rnd();document.getElementById('demo').addEventListener('toggle',e=>{if(e.target.open)rnd()});
+document.getElementById('dmrnd').addEventListener('click',()=>{rnd();document.getElementById('dmgo').click()});
+document.getElementById('dmgo').addEventListener('click',()=>{q='2027-01-'+document.getElementById('dmd').value+'T'+(document.getElementById('dmt').value||'12:00');tick();btn.click()});
+document.getElementById('dmoff').addEventListener('click',()=>{q=null;tick();scrollTo({top:0,behavior:'smooth'})});
+tick();setInterval(tick,30000);
+// 旅行期間打開網頁自動跳到現在的行程
+{const n=jst(),di=Math.round((Date.UTC(n.y,n.mo-1,n.d)-T0)/864e5);
+ if(di>=0&&di<=7&&!location.hash.replace(/#?now=[\dT:-]+/,'')){let k=0,stop=false;const ab=()=>{stop=true};['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,ab,{once:true,passive:true}));
+  const go=()=>{if(stop||!target)return;const r=target.getBoundingClientRect(),want=innerHeight*.5-r.height/2;const d=r.top-Math.max(110,want);if(Math.abs(d)>3)scrollBy({top:d,behavior:'instant'});if(++k<8)setTimeout(go,150)};setTimeout(go,700)}}
+})();
+</script>
+
+<script>
+{
+const KEY='kansai-pack-v1';let st={c:{},m:[]};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ul=document.getElementById('pul');
+const drawMine=()=>{ul.innerHTML=st.m.map((t,i)=>`<li><label><input type="checkbox" data-k="m-${esc(t)}"><span>${esc(t)}</span><button type="button" class="del" data-i="${i}" aria-label="刪除 ${esc(t)}">×</button></label></li>`).join('');document.getElementById('pmine').style.display=st.m.length?'':'none';sync()};
+const sync=()=>{const all=[...document.querySelectorAll('#plist input[type=checkbox]')];all.forEach(b=>b.checked=!!st.c[b.dataset.k]);const n=all.filter(b=>b.checked).length;document.getElementById('pcount').textContent=n+' / '+all.length;document.getElementById('pfill').style.width=(all.length?n/all.length*100:0)+'%'};
+document.getElementById('plist').addEventListener('change',e=>{const b=e.target;if(b.dataset.k){if(b.checked)st.c[b.dataset.k]=1;else delete st.c[b.dataset.k];save();sync()}});
+ul.addEventListener('click',e=>{const d=e.target.closest('.del');if(!d)return;e.preventDefault();const t=st.m[+d.dataset.i];delete st.c['m-'+t];st.m.splice(+d.dataset.i,1);save();drawMine()});
+document.getElementById('pform').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('pin');const t=i.value.trim();if(t&&!st.m.includes(t)){st.m.push(t);save();drawMine()}i.value=''});
+document.getElementById('preset').addEventListener('click',()=>{st.c={};save();sync()});
+drawMine();
+}
+</script>
+
+<script>
+{
+const rail=document.getElementById('rail'),tr=document.getElementById('train'),lb=document.getElementById('trainlbl');
+const X=['16.67%','50%','83.33%'],cityOf=el=>{const b=el&&el.closest('.box');const c=b&&b.style.getPropertyValue('--c')||'';return c.includes('shu')?1:c.includes('--ai')?2:0};
+const place=()=>{const bar=document.getElementById('nowbar').textContent;const now=document.querySelector('.now,.moving');rail.classList.remove('go');
+ if(!now){if(bar.includes('結束')){tr.style.setProperty('--x',X[2]);tr.style.setProperty('--tc',['var(--osk)','var(--shu)','var(--ai)'][2]);lb.textContent='回家囉'}else{tr.style.setProperty('--x','16.67%');tr.style.setProperty('--tc',['var(--osk)','var(--shu)','var(--ai)'][0]);lb.textContent='準備出發'}return}
+ let i=cityOf(now);
+ if(now.classList.contains('moving')||now.matches('li.move')){const box=now.closest('.box')||now;let p=box,pc=null;while(p=p.previousElementSibling){if(p.matches('.box')){pc=p;break}}const dn=+(now.closest('section.day')?.id||'day1').slice(3);const pi=pc?cityOf(pc.querySelector('li')):[0,0,0,0,1,1,1,2][dn-1];const ni=now.classList.contains('moving')&&!now.closest('.box')?(()=>{let n=now;while(n=n.nextElementSibling)if(n.matches('.box'))return cityOf(n.querySelector('li'));return i})():i;if(pi!==ni){tr.style.setProperty('--x',`calc((${X[pi]} + ${X[ni]})/2)`);lb.textContent='移動中';tr.style.setProperty('--tc',['var(--osk)','var(--shu)','var(--ai)'][ni]);rail.classList.add('go');return}}
+ tr.style.setProperty('--x',X[i]);tr.style.setProperty('--tc',['var(--osk)','var(--shu)','var(--ai)'][i]);lb.textContent=['在大阪','在京都','在神戶'][i]};
+new MutationObserver(place).observe(document.getElementById('nowbar'),{childList:true,characterData:true,subtree:true});
+setTimeout(place,50);
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm&&'IntersectionObserver'in window){const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in','grow');io3.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ {const H=innerHeight,sm=new Map(),els=[...document.querySelectorAll('.box,.tipsday,.wx,.pk,.tip')];const S1=scrollY<50?document.querySelector('section.day'):null;const vis=els.map(el=>S1?(el.closest('section')===S1&&el.getBoundingClientRect().top<H):false);
+ els.forEach((el,i)=>{if(vis[i]){el.classList.add('grow');return}el.classList.add('rv');el.querySelectorAll(':scope .sched>li').forEach((li,k)=>li.style.setProperty('--d',Math.min(k*.08,.6)+'s'));io3.observe(el)})}}
+else document.querySelectorAll('.wx').forEach(w=>w.classList.add('grow'));
+let was=null;const chk=()=>{const all=[...document.querySelectorAll('#plist input[type=checkbox]')],done=all.length&&all.every(b=>b.checked);if(was===false&&done&&!rm){const c=document.createElement('div');c.className='cele';const cols=['#c4311a','#9a5800','#1d3557','#15803d','#f59e0b'];c.innerHTML='<p>行李都準備好了，出發吧！</p>'+Array.from({length:40},(_,k)=>`<i style="left:${Math.random()*100}%;background:${cols[k%5]};--dx:${(Math.random()*120-60)|0}px;animation-delay:${Math.random()*.6}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}was=!!done};
+document.getElementById('plist').addEventListener('change',()=>setTimeout(chk,0));chk();
+}
+</script>
+
+<script>
+{
+const f=document.getElementById('spf'),t=document.getElementById('spt'),m=document.getElementById('days');let raf=0;
+const up=()=>{raf=0;if(window.__jump)return;const r=m.getBoundingClientRect(),h=r.height-innerHeight*.5;const p=Math.max(0,Math.min(1,(innerHeight*.3-r.top)/h));f.style.transform=`scaleX(${p.toFixed(4)})`;t.style.transform=`translate3d(calc(max(40px,${(p*100).toFixed(2)}vw) - 100%),0,0)`};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up();
+}
+</script>
+
+<style>
+/* ===== design: 路線図 / 時刻表 ===== */
+:root{--paper:#ffffff;--ink:#111418;--line:#dde1e6;--num:"Barlow Condensed","Noto Sans TC",sans-serif}
+body{background:var(--paper);padding-bottom:0!important}
+.hero{background:var(--paper);color:var(--ink);border-bottom:2px solid var(--ink);padding:clamp(22px,4vw,48px) max(5vw,16px) 18px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:10px}
+.hero .meta>span:first-child{font-family:var(--num);font-size:18px;letter-spacing:.02em}
+.hero #nowbar{margin:0 0 0 auto;padding:0;background:none;border-radius:0;color:var(--ink);font-size:14px;display:flex!important;align-items:center;gap:8px;cursor:pointer}
+.hero #nowbar::before{content:"";width:8px;height:8px;border-radius:50%;background:#16a34a;flex:none}
+.hero h1{display:flex;flex-wrap:wrap;gap:0 .32em;margin:clamp(18px,3vw,30px) 0 0;font-size:clamp(52px,11vw,124px);line-height:.95;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.hero h1 span{position:relative;padding-bottom:.08em}
+.hero h1 span::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:.09em}
+.h1a::after{background:var(--osk)}.h1b::after{background:var(--shu)}.h1c::after{background:var(--ai)}
+.hero .sub{border:0!important;padding:0!important;margin:16px 0 0;font-size:16px;font-weight:700;color:var(--mute);max-width:none}
+.map{margin-top:clamp(26px,4vw,44px)}
+.hero .rail{position:relative;height:54px;margin:0;isolation:isolate}
+.hero .rail .trk{position:absolute;left:0;right:0;top:34px;height:10px;border:0;border-radius:0;background:linear-gradient(90deg,var(--osk) 0 33.33%,var(--shu) 33.33% 66.66%,var(--ai) 66.66% 100%)}
+.hero .rail .trk::after{content:none}
+.hero .rail.go .trk{background-image:linear-gradient(90deg,var(--osk) 0 33.33%,var(--shu) 33.33% 66.66%,var(--ai) 66.66% 100%)}
+.stn{position:absolute;top:28px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;border:5px solid var(--ink);z-index:1}
+.hero .train{top:4px;z-index:3;filter:none}
+.hero .train svg{width:122px;height:25px}
+@media(min-width:800px){.hero .train svg{width:166px;height:34px}.hero .train{top:-5px}}
+.hero .train em{top:-20px;background:var(--ink);color:#fff;border-radius:2px;padding:1px 7px;font-size:12px}
+.stns{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stns li{text-align:center;display:flex;flex-direction:column;align-items:center}
+.stns b{font-size:clamp(26px,5vw,40px);font-weight:900;line-height:1.1}
+.stns .ro{font-family:var(--num);font-size:15px;font-weight:600;color:var(--mute);letter-spacing:.04em}
+.stns .nt{margin-top:6px;font-size:13px;font-weight:700;color:var(--c);display:flex;gap:6px;align-items:baseline}
+.stns .nt em{font-style:normal;font-family:var(--num);font-size:17px;color:var(--ink)}
+.hero #demo{margin:18px 0 0;border-top:1px solid var(--line);padding-top:4px}
+.hero #demo summary{color:var(--ink)}
+/* nav */
+.nav{background:#fff;border-bottom:2px solid var(--ink);box-shadow:none;backdrop-filter:none}
+.nav a{border-radius:4px}
+.nav a b{font-family:var(--num);font-size:19px;letter-spacing:.01em}
+.nav a.ex{border:1.5px solid var(--line)}
+.sp{background:#fff}.sp i{background:var(--ink)}
+/* day: 時刻表 */
+.day{border-bottom:2px solid var(--ink);padding-top:clamp(26px,5vw,52px)}
+.dhead{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:0 18px!important;align-items:start!important;border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:18px!important}
+.dhead .date{font-family:var(--num);font-size:clamp(64px,12vw,104px);font-weight:700;line-height:.82;color:var(--c);letter-spacing:-.01em}
+.dhead .date small{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:0;margin-top:10px}
+.dhead h2{font-size:clamp(21px,3.4vw,32px);font-weight:900}
+.route{color:var(--mute);font-size:14px}
+.tag{border-radius:2px;background:var(--ink);color:#fff}
+.pass{border-radius:2px}
+.tipsday{background:#fff;border:1.5px solid var(--ink);border-radius:0;border-left:8px solid #f2b300;box-shadow:none}
+.tipsday .td{font-size:14px}
+.box{background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 70%,#fff);border-left:6px solid var(--c);border-radius:4px;box-shadow:none}
+.bh{border-bottom:1px solid var(--line)}
+.ar{border-radius:2px;padding:3px 10px}
+.bh .br,.sched .t{font-family:var(--num);letter-spacing:.01em}.sched .t{font-size:1.2em}
+.mealtag,.nowtag,.rs{border-radius:3px!important}
+.sched li.now{border-radius:4px}
+.wl a,.gl,.mp,.btn{border-radius:4px!important}
+/* section heads */
+.wxs,.packs,.tips{background:#fff!important;border-top:2px solid var(--ink)!important}
+.wxs h2,.packs h2,.tips h2{font-size:clamp(30px,5vw,48px)!important;font-weight:900;letter-spacing:-.01em;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.pk,.tip{border:1.5px solid var(--ink)!important;border-radius:4px!important;box-shadow:none!important;background:#fff!important}
+.wx.wtile{border-radius:6px;box-shadow:none}
+.wstrip li{border-radius:4px}
+/* footer */
+.fin{background:var(--ink);color:#fff;padding:44px max(5vw,16px) calc(104px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+.fin p{margin:0;font-size:clamp(34px,7vw,64px);font-weight:900;letter-spacing:-.01em}
+.fin small{display:block;margin-top:8px;font-size:15px;opacity:.75}
+.fin .ftrk{position:absolute;left:0;right:0;bottom:50px;height:8px;background:linear-gradient(90deg,var(--osk) 0 33.33%,var(--shu) 33.33% 66.66%,#4f7cc4 66.66% 100%)}
+.fin .ft{position:absolute;bottom:52px;left:0;animation:run 10s linear infinite}
+.fin .ft svg{width:200px;height:42px;display:block}
+@keyframes run{from{transform:translateX(-220px)}to{transform:translateX(100vw)}}
+@media (prefers-reduced-motion:reduce){.fin .ft{animation:none;left:40%}}
+</style>
+<style>
+/* ===== itinerary motion ===== */
+.lg{display:inline-flex;align-items:center;gap:6px}
+.mvi{display:inline-flex;color:var(--c)}
+.mv-walk svg{width:18px;height:18px}.mv-train svg{width:40px;height:15px}.mv-bus svg{width:24px;height:17px}
+.mvi .arm,.mvi .lgg{transform-box:view-box;transform-origin:12px 8.5px}
+.mvi .lgg{transform-origin:12px 14px}
+.play .a1,.play .l2{animation:sw .7s ease-in-out infinite alternate}
+.play .a2,.play .l1{animation:sw .7s ease-in-out infinite alternate-reverse}
+@keyframes sw{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.mv-walk.play svg{animation:stepx 1.4s ease-in-out infinite alternate}
+@keyframes stepx{to{transform:translateX(4px)}}
+.mv-train .tr{transform-box:view-box}
+.mv-train.play .tr{animation:tr 2.6s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes tr{0%{transform:translateX(-6px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(22px);opacity:0}}
+.mv-bus.play .bs{animation:bb .5s ease-in-out infinite alternate}
+@keyframes bb{to{transform:translateY(-1px)}}
+.mv-bus.play svg{animation:stepx 1.6s ease-in-out infinite alternate}
+/* timeline drawing */
+.js-motion .sched{border-left:0;position:relative;padding-left:3px}
+.js-motion .sched::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:color-mix(in srgb,var(--c) 22%,#fff)}
+.js-motion .sched>.tl{position:absolute;left:0;top:0;width:3px;height:100%;background:var(--c);transform:scaleY(0);transform-origin:0 0;z-index:0;pointer-events:none;list-style:none;padding:0}
+.js-motion .sched>li{z-index:1}
+.js-motion .sched li:not(.leg)::before{transition:background .3s ease,transform .3s ease}
+.js-motion .sched li.past:not(.leg)::before{background:var(--c);transform:scale(1.08)}
+/* date flip */
+.date .fc{display:inline-block;transform-origin:50% 55%;backface-visibility:hidden}
+.date{perspective:400px}
+.date .fc.fl{animation:flap .09s ease-out}
+@keyframes flap{from{transform:rotateX(50deg)}to{transform:none}}
+/* underline + area tag */
+.js-motion .dhead{border-bottom:0!important;position:relative}
+.js-motion .dhead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.7,.2,1) .15s}
+.js-motion .dhead.seen::after{transform:none}
+.js-motion .h1a::after,.js-motion .h1b::after,.js-motion .h1c::after{transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.js-motion .hero.seen .h1a::after{transform:none;transition-delay:.1s}.js-motion .hero.seen .h1b::after{transform:none;transition-delay:.3s}.js-motion .hero.seen .h1c::after{transform:none;transition-delay:.5s}
+.js-motion .box .ar{clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.2,.7,.2,1) .1s}
+.js-motion .box.seen .ar{clip-path:inset(0 0 0 0)}
+</style>
+<script>
+{
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm){
+document.documentElement.classList.add('js-motion');
+const vh=()=>innerHeight;
+// seen observer
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+const iof=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!window.__jump)flip(e.target)}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.dhead,.box').forEach(el=>io.observe(el));document.querySelectorAll('.dhead .date').forEach(el=>iof.observe(el));
+const hero=document.querySelector('.hero');requestAnimationFrame(()=>hero.classList.add('seen'));
+// date split-flap
+document.querySelectorAll('.dhead .date').forEach(d=>{const n=d.firstChild;if(n&&n.nodeType===3){const t=n.textContent;const w=document.createElement('span');w.className='fw';w.setAttribute('aria-label',t);w.innerHTML=[...t].map(c=>`<span class="sf${/\d/.test(c)?' dg':' sl'}" data-c="${c}" aria-hidden="true"><span class="h ht"><b>${c}</b></span><span class="h hb"><b>${c}</b></span><span class="h ht f1"><b>${c}</b></span><span class="h hb f2"><b>${c}</b></span></span>`).join('');d.replaceChild(w,n)}});
+window.__flip=d=>flip(d);function flip(d){if(d._fl)return;d._fl=1;setTimeout(()=>d._fl=0,1400);d.querySelectorAll('.sf.dg').forEach((c,k)=>{const fin=c.dataset.c,[T,B,F1,F2]=c.querySelectorAll('.h b');let cur=T.textContent===fin?String((+fin+5)%10):T.textContent,n=0;const max=3+k;
+ const step=()=>{const nx=n<max?String((+cur+1+((Math.random()*3)|0))%10):fin;T.textContent=nx;B.textContent=cur;F1.textContent=cur;F2.textContent=nx;
+  const a1=F1.parentNode.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-90deg)'}],{duration:70,easing:'ease-in',fill:'forwards'});
+  a1.onfinish=()=>{const a2=F2.parentNode.animate([{transform:'rotateX(90deg)'},{transform:'rotateX(0deg)'}],{duration:70,easing:'ease-out',fill:'forwards'});a2.onfinish=()=>{B.textContent=nx;F1.textContent=nx;a1.cancel();a2.cancel();cur=nx;if(n++<max)setTimeout(step,25);else c.classList.remove('busy')}}};
+ c.classList.add('busy');T.textContent=cur;B.textContent=cur;F1.textContent=cur;F2.textContent=cur;setTimeout(step,k*90)})}
+// play leg icons only when visible
+const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting)),{rootMargin:'40px'});
+document.querySelectorAll('.mvi').forEach(el=>io2.observe(el));
+// timeline progress
+let raf=0;const scheds=[...document.querySelectorAll('.sched')];
+const SDA=CSS.supports&&CSS.supports('animation-timeline: view()');scheds.forEach(sc=>{const l=document.createElement('li');l.className='tl';l.setAttribute('aria-hidden','true');const hd=document.createElement('li');hd.className='tlh';hd.setAttribute('aria-hidden','true');sc.prepend(l,hd);sc._tl=l;sc._hd=hd});const cache1=sc=>{const t=sc.getBoundingClientRect().top;sc._lis=[...sc.children].filter(li=>!li.classList.contains('leg')&&!li.classList.contains('tl')&&!li.classList.contains('tlh')).map(li=>[li,li.getBoundingClientRect().top-t+18]);sc._ok=1};addEventListener('resize',()=>scheds.forEach(sc=>sc._ok=0));
+const up=()=>{raf=0;if(window.__jump)return;const H=vh(),y=H*.62,SC=new Map(),W=[];
+ // phase 1: reads only
+ for(const sc of scheds){const sec=sc._sec||(sc._sec=sc.closest('section')||document.body);let sr=SC.get(sec);if(!sr){sr=sec.getBoundingClientRect();SC.set(sec,sr)}
+  if(sr.bottom<-50||sr.top>H+50){W.push([sc,null,sr.bottom<0]);continue}
+  const r=sc.getBoundingClientRect();if(r.bottom<-50||r.top>H+50){W.push([sc,null,r.bottom<0]);continue}
+  if(!sc._ok)cache1(sc);W.push([sc,r])}
+ // phase 2: writes only
+ for(const [sc,r,past] of W){if(!r){if(!SDA&&past&&sc._p!=='1'){sc._p='1';sc._tl.style.transform='scaleY(1)'}continue}
+  if(!SDA){const v=Math.max(0,Math.min(1,(y-r.top)/r.height)).toFixed(3);if(sc._p!==v){sc._p=v;sc._tl.style.transform='scaleY('+v+')';sc._hd.style.transform='translateY('+(v*100)+'%)';sc._hd.style.opacity=(v>0.01&&v<0.99)?1:0}}
+  for(const [li,off] of sc._lis||[]){const on=r.top+off<y;if(li._on!==on){li._on=on;li.classList.toggle('past',on)}}}};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up();
+}
+}
+</script>
+<style>
+/* ===== 現在地 marker ===== */
+:root{--now:#d7261e}
+.sched li.now{background:none!important;box-shadow:none!important;border-radius:0!important;padding-right:0!important}
+.sched li.now>div{position:relative;border-left:4px solid var(--now);padding-left:12px;margin-left:-16px}
+.sched li.now>div::before{content:"";position:absolute;left:-4px;top:0;width:4px;height:calc(var(--pg,0)*100%);background:#7f1d1d}
+.sched li.now::before{background:var(--now)!important;border-color:var(--now)!important;width:19px!important;height:19px!important;left:-11px!important;top:15px!important;box-shadow:0 0 0 0 rgba(215,38,30,.45);animation:pin 1.8s ease-out infinite!important}
+.sched li.now::after{content:"";position:absolute;left:-4.5px;top:21.5px;width:7px;height:7px;border-radius:50%;background:#fff;z-index:2}
+@keyframes pin{0%{box-shadow:0 0 0 0 rgba(215,38,30,.45)}100%{box-shadow:0 0 0 16px rgba(215,38,30,0)}}
+.sched li.meal.now>div{border-left:4px solid var(--now)!important;margin-left:0;padding-left:12px}
+.nowtag{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 10px;background:none!important;color:var(--now)!important;padding:0!important;margin:0 0 6px!important;border-radius:0!important;width:auto!important}
+.nowtag b{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:900;letter-spacing:.04em;background:var(--now);color:#fff;padding:2px 8px 2px 6px}
+.nowtag i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.2s ease-in-out infinite}
+.nowtag em{font-style:normal;font-family:var(--num);font-size:16px;font-weight:600;color:var(--ink)}
+/* moving */
+.con.moving{background:none!important;border-left:3px dashed var(--now)!important;padding-top:10px!important}
+.con.moving::before,li.leg.moving::before{background:var(--now)!important;box-shadow:none!important}
+.moving .lg{color:var(--now)!important}
+.moving .lg::after{content:"移動中"!important;margin-left:8px;background:var(--now);color:#fff;font-size:12px;padding:1px 7px}
+.moving .mvi{color:var(--now)}
+/* header line + floating button */
+.hero #nowbar::before{background:var(--now);box-shadow:0 0 0 3px rgba(215,38,30,.18)}
+#nowbtn{border-radius:0!important;background:var(--ink)!important;padding:0 16px!important;font-size:14px!important;letter-spacing:.04em;box-shadow:0 6px 18px rgba(0,0,0,.22)!important}
+#nowbtn i{background:var(--now)!important;box-shadow:0 0 0 3px rgba(215,38,30,.35)}
+.nav a.today b::after{background:var(--now)!important}
+</style>
+
+<style>
+/* ===== intro ===== */
+.pre .hero h1 span{opacity:0;transform:translateY(30px)}
+.hero h1 span{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.hero h1 .h1b{transition-delay:.12s}.hero h1 .h1c{transition-delay:.24s}
+.hero .rail .trk{transition:clip-path 1.3s cubic-bezier(.6,0,.2,1) .3s}
+.pre .hero .rail .trk{clip-path:inset(0 100% 0 0)}
+.hero .rail .trk{clip-path:inset(0 0 0 0)}
+.stn{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.stn:nth-of-type(1){transition-delay:.55s}.stn:nth-of-type(2){transition-delay:.95s}.stn:nth-of-type(3){transition-delay:1.35s}
+.pre .stn{transform:scale(0)}
+.stns li{transition:opacity .5s ease,transform .5s ease}
+.stns li:nth-child(1){transition-delay:.7s}.stns li:nth-child(2){transition-delay:1.1s}.stns li:nth-child(3){transition-delay:1.5s}
+.pre .stns li{opacity:0;transform:translateY(10px)}
+.pre .hero .train{left:-40%!important}
+.hero .train.fast{transition:left 1.9s cubic-bezier(.15,.75,.2,1)}
+.hero .train::before{content:"";position:absolute;right:92%;top:30%;width:0;height:55%;background:repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 7px);opacity:.55;transition:width .5s ease}
+.hero .train.fast::before{width:90px;animation:lines .25s linear infinite}
+@keyframes lines{50%{opacity:.25}}
+/* ===== transfer band ===== */
+.xfer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 14px;margin:0 0 20px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.xfer b{font-size:clamp(22px,5vw,32px);font-weight:900}
+.xfer .xa{color:var(--ca)}.xfer .xb{color:var(--cb)}
+.xl{position:relative;height:30px;container-type:inline-size}
+.xl::before{content:"";position:absolute;left:0;right:0;top:20px;height:6px;background:var(--line)}
+.xl i{position:absolute;left:0;top:20px;height:6px;width:100%;background:var(--ink);transform-origin:0 0;transform:scaleX(0)}
+.xl svg{position:absolute;top:3px;left:0;display:block}
+.xfer small{grid-column:1/-1;text-align:center;font-size:13px;font-weight:700;color:var(--mute)}
+/* ===== easter eggs ===== */
+.egg{display:inline-block;width:28px;height:28px;vertical-align:-6px;margin-left:6px;color:var(--c)}
+.egg svg{width:100%;height:100%;overflow:visible}
+.egg .stm{stroke:#94a3b8;stroke-width:1.8;fill:none;stroke-linecap:round;opacity:0}
+.egg.play .stm{animation:steam 2.2s ease-in-out infinite}
+.egg.play .stm:nth-of-type(2){animation-delay:.7s}.egg.play .stm:nth-of-type(3){animation-delay:1.4s}
+@keyframes steam{0%{opacity:0;transform:translateY(3px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-7px)}}
+.egg .whl{transform-box:fill-box;transform-origin:center}
+.egg.play .whl{animation:spin 8s linear infinite}
+.egg.play .cap{transform-box:fill-box;transform-origin:50% 90%;animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(12deg)}90%{transform:rotate(-6deg)}}
+.egg.play .boat{animation:bob2 2s ease-in-out infinite}
+.egg.play .wav{animation:wav 2s linear infinite}
+@keyframes bob2{50%{transform:translateY(-1.6px) rotate(-2deg)}}
+@keyframes wav{to{transform:translateX(-6px)}}
+</style>
+<script>
+{
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tr=document.getElementById('train');
+// intro
+requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!rm){tr.classList.add('fast');setTimeout(()=>tr.classList.remove('fast'),2000)}document.documentElement.classList.remove('pre')}));
+// transfer bands
+const XF={day4:['大阪','京都','var(--osk)','var(--shu)','地鐵＋京阪 約 1 小時・換到京都'],day7:['京都','神戶','var(--shu)','var(--ai)','阪急 約 70 分・換到神戶']};
+const bands=[];
+for(const id in XF){const sec=document.getElementById(id);if(!sec)continue;const [a,b,ca,cb,t]=XF[id];const d=document.createElement('div');d.className='xfer';d.style.cssText='--ca:'+ca+';--cb:'+cb;d.setAttribute('aria-hidden','true');
+ d.innerHTML='<b class="xa">'+a+'</b><div class="xl"><i></i>MINI</div><b class="xb">'+b+'</b><small>'+t+'</small>';d.innerHTML=d.innerHTML.replace('MINI','__M__');
+ d.querySelector('.xl').insertAdjacentHTML('beforeend',document.getElementById('xmini').innerHTML);d.innerHTML=d.innerHTML.replace('__M__','');
+ const h=sec.querySelector('.dhead');h.parentNode.insertBefore(d,h.nextSibling);bands.push(d)}
+// eggs
+const SV={"plane": "<svg viewBox=\"0 0 32 32\"><g class=\"a-fly\"><path transform=\"rotate(50 16 16)\" d=\"M16 3c1 0 1.6 1 1.6 2.4V12l9 5v2.4l-9-2.6v5.6l2.6 2v1.8L16 25l-4.2 1.2v-1.8l2.6-2v-5.6l-9 2.6V17l9-5V5.4C14.4 4 15 3 16 3z\" fill=\"currentColor\"/></g><path class=\"a-dash\" d=\"M2 29h10M16 29h6\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\".5\"/></svg>", "neon": "<svg viewBox=\"0 0 32 32\"><rect x=\"4\" y=\"5\" width=\"24\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle class=\"a-blink\" style=\"animation-delay:0.0s\" cx=\"8\" cy=\"19\" r=\"1.5\" fill=\"#f59e0b\"/><circle class=\"a-blink\" style=\"animation-delay:0.15s\" cx=\"12\" cy=\"9\" r=\"1.5\" fill=\"#f59e0b\"/><circle class=\"a-blink\" style=\"animation-delay:0.3s\" cx=\"16\" cy=\"19\" r=\"1.5\" fill=\"#f59e0b\"/><circle class=\"a-blink\" style=\"animation-delay:0.44999999999999996s\" cx=\"20\" cy=\"9\" r=\"1.5\" fill=\"#f59e0b\"/><circle class=\"a-blink\" style=\"animation-delay:0.6s\" cx=\"24\" cy=\"19\" r=\"1.5\" fill=\"#f59e0b\"/><circle class=\"a-blink\" style=\"animation-delay:0.75s\" cx=\"28\" cy=\"9\" r=\"1.5\" fill=\"#f59e0b\"/><path d=\"M10 14h12\" stroke=\"#d7261e\" stroke-width=\"2.2\" stroke-linecap=\"round\" class=\"a-glow\"/><path d=\"M12 23v5M20 23v5\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>", "claw": "<svg viewBox=\"0 0 32 32\"><rect x=\"4\" y=\"3\" width=\"24\" height=\"26\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><g class=\"a-claw\"><path d=\"M16 4v8\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M12 15q4-5 8 0M12 15l-1 3M20 15l1 3\" stroke=\"currentColor\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/></g><circle cx=\"11\" cy=\"25\" r=\"2.4\" fill=\"#f472b6\"/><circle cx=\"17\" cy=\"25.5\" r=\"2.2\" fill=\"#60a5fa\"/><circle cx=\"22\" cy=\"25\" r=\"2.4\" fill=\"#facc15\"/></svg>", "castle": "<svg viewBox=\"0 0 32 32\"><path d=\"M6 29h20l-2-5H8z\" fill=\"currentColor\" opacity=\".5\"/><rect x=\"10\" y=\"17\" width=\"12\" height=\"7\" fill=\"currentColor\"/><path d=\"M7 18q5 0 7-4h4q2 4 7 4z\" fill=\"currentColor\"/><rect x=\"12\" y=\"10\" width=\"8\" height=\"5\" fill=\"currentColor\"/><path d=\"M9.5 11q4 0 5-3h3q1 3 5 3z\" fill=\"currentColor\"/><path d=\"M16 8V2\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path class=\"a-flag\" d=\"M16 2.2l6 1.6-6 1.6z\" fill=\"#d7261e\"/></svg>", "ticket": "<svg viewBox=\"0 0 32 32\"><g class=\"a-wig\"><path d=\"M4 10h24v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M20 10v12\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-dasharray=\"2 2\"/><path d=\"M8 15h8M8 18h5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g></svg>", "pot": "<svg viewBox=\"0 0 32 32\"><circle class=\"a-bub\" cx=\"12\" cy=\"13\" r=\"1.6\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><circle class=\"a-bub\" style=\"animation-delay:.6s\" cx=\"17\" cy=\"12\" r=\"1.3\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><circle class=\"a-bub\" style=\"animation-delay:1.2s\" cx=\"21\" cy=\"13\" r=\"1.5\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/><path d=\"M4 17h24l-2 9H6z\" fill=\"currentColor\"/><path d=\"M2 18h4M26 18h4\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M8 17q4-3 8 0t8 0\" stroke=\"#fca5a5\" stroke-width=\"1.6\" fill=\"none\"/></svg>", "tall": "<svg viewBox=\"0 0 32 32\"><path d=\"M11 30V7l5-4 5 4v23z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect class=\"a-win\" style=\"animation-delay:0.00s\" x=\"13.2\" y=\"8\" width=\"2\" height=\"2.2\" fill=\"#f59e0b\"/><rect class=\"a-win\" style=\"animation-delay:0.37s\" x=\"16.8\" y=\"8\" width=\"2\" height=\"2.2\" fill=\"#f59e0b\"/><rect class=\"a-win\" style=\"animation-delay:0.74s\" x=\"13.2\" y=\"12\" width=\"2\" height=\"2.2\" fill=\"#f59e0b\"/><rect class=\"a-win\" style=\"animation-delay:1.11s\" x=\"16.8\" y=\"12\" width=\"2\" height=\"2.2\" fill=\"#f59e0b\"/><rect class=\"a-win\" style=\"animation-delay:1.48s\" x=\"13.2\" y=\"16\" width=\"2\" height=\"2.2\" fill=\"#f59e0b\"/><rect class=\"a-win\" style=\"animation-delay:1.85s\" x=\"16.8\" y=\"16\" width=\"2\" height=\"2.2\" fill=\"#f59e0b\"/><rect class=\"a-win\" style=\"animation-delay:0.22s\" x=\"13.2\" y=\"20\" width=\"2\" height=\"2.2\" fill=\"#f59e0b\"/><rect class=\"a-win\" style=\"animation-delay:0.59s\" x=\"16.8\" y=\"20\" width=\"2\" height=\"2.2\" fill=\"#f59e0b\"/><rect class=\"a-win\" style=\"animation-delay:0.96s\" x=\"13.2\" y=\"24\" width=\"2\" height=\"2.2\" fill=\"#f59e0b\"/><rect class=\"a-win\" style=\"animation-delay:1.33s\" x=\"16.8\" y=\"24\" width=\"2\" height=\"2.2\" fill=\"#f59e0b\"/></svg>", "tsuten": "<svg viewBox=\"0 0 32 32\"><path d=\"M12 30l2-14h4l2 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M11 16h10l-1-4h-8z\" fill=\"currentColor\"/><path d=\"M14 12l1-8h2l1 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><g class=\"a-orbit\"><circle cx=\"24\" cy=\"14\" r=\"2\" fill=\"#d7261e\"/></g><path class=\"a-slide\" d=\"M21 20q6 2 3 6t-4 3\" stroke=\"#f59e0b\" stroke-width=\"1.6\" fill=\"none\" stroke-dasharray=\"3 2\"/></svg>", "cutlet": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 20q0-8 11-9t11 7q0 6-11 6T5 20z\" fill=\"#d97706\"/><path d=\"M9 18l3 2M14 15l3 3M19 15l3 3M11 22l3-2\" stroke=\"#92400e\" stroke-width=\"1.2\"/><path class=\"a-siz\" d=\"M8 8l1-3M16 7V3M24 8l-1-3\" stroke=\"#94a3b8\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>", "boat": "<svg viewBox=\"0 0 32 32\"><g class=\"a-bob\"><path d=\"M4 18h24l-3 6H7z\" fill=\"currentColor\"/><rect x=\"10\" y=\"11\" width=\"11\" height=\"7\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M15 11V6l5 3z\" fill=\"#d7261e\"/></g><path class=\"a-wav\" d=\"M0 28q2-2 4 0t4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0\" stroke=\"#3b82f6\" stroke-width=\"1.8\" fill=\"none\"/></svg>", "bag": "<svg viewBox=\"0 0 32 32\"><g class=\"a-swing\"><path d=\"M7 12h18l-2 17H9z\" fill=\"currentColor\"/><path d=\"M12 12V9a4 4 0 0 1 8 0v3\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><path d=\"M12 19h8\" stroke=\"#fff\" stroke-width=\"1.6\" opacity=\".7\"/></g></svg>", "gift": "<svg viewBox=\"0 0 32 32\"><g class=\"a-hop\"><rect x=\"6\" y=\"13\" width=\"20\" height=\"15\" rx=\"1.5\" fill=\"currentColor\"/><rect x=\"5\" y=\"10\" width=\"22\" height=\"5\" rx=\"1\" fill=\"currentColor\"/><path d=\"M16 10v18\" stroke=\"#fde68a\" stroke-width=\"2.4\"/><path d=\"M16 10q-6-6-6-1t6 1q6-6 6-1t-6 1\" stroke=\"#fde68a\" stroke-width=\"1.8\" fill=\"none\"/></g></svg>", "shirt": "<svg viewBox=\"0 0 32 32\"><path d=\"M16 3a2 2 0 1 1 2 2l-2 2\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><g class=\"a-swing2\"><path d=\"M16 7 5 12l2 4h18l2-4z\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M10 11l-4 4 3 3 2-2v12h10V16l2 2 3-3-4-4-3-1q-2 2-6 0z\" fill=\"currentColor\"/></g></svg>", "cap": "<svg viewBox=\"0 0 32 32\"><g class=\"a-wob\"><path d=\"M7 16a9 9 0 0 1 18 0z\" fill=\"#d7261e\"/><path d=\"M7 16a9 9 0 0 0 18 0z\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M7 16h18\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.8\" fill=\"#fff\" opacity=\".8\"/></g></svg>", "kuji": "<svg viewBox=\"0 0 32 32\"><rect x=\"5\" y=\"15\" width=\"22\" height=\"14\" rx=\"2\" fill=\"currentColor\"/><path d=\"M11 15h10\" stroke=\"#fff\" stroke-width=\"2\"/><g class=\"a-pop\"><rect x=\"11\" y=\"5\" width=\"10\" height=\"12\" rx=\"1\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M13.5 13l2.5-6 2.5 6M14.4 11h3.2\" stroke=\"#d7261e\" stroke-width=\"1.5\" fill=\"none\"/></g><path class=\"a-blink\" d=\"M25 6l1 2 2 1-2 1-1 2-1-2-2-1 2-1z\" fill=\"#f59e0b\"/></svg>", "wheel": "<svg viewBox=\"0 0 32 32\"><g class=\"a-spin\"><circle cx=\"16\" cy=\"14\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M16 4v20M6 14h20M8.9 6.9l14.2 14.2M23.1 6.9 8.9 21.1\" stroke=\"currentColor\" stroke-width=\"1\"/><circle cx=\"26.00\" cy=\"14.00\" r=\"2\" fill=\"#d7261e\"/><circle cx=\"23.07\" cy=\"21.07\" r=\"2\" fill=\"#d7261e\"/><circle cx=\"16.00\" cy=\"24.00\" r=\"2\" fill=\"#d7261e\"/><circle cx=\"8.93\" cy=\"21.07\" r=\"2\" fill=\"#d7261e\"/><circle cx=\"6.00\" cy=\"14.00\" r=\"2\" fill=\"#d7261e\"/><circle cx=\"8.93\" cy=\"6.93\" r=\"2\" fill=\"#d7261e\"/><circle cx=\"16.00\" cy=\"4.00\" r=\"2\" fill=\"#d7261e\"/><circle cx=\"23.07\" cy=\"6.93\" r=\"2\" fill=\"#d7261e\"/></g><path d=\"M16 14 10 30M16 14l6 16\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>", "gacha": "<svg viewBox=\"0 0 32 32\"><rect x=\"7\" y=\"2\" width=\"18\" height=\"15\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"9\" r=\"2.4\" fill=\"#f472b6\"/><circle cx=\"18\" cy=\"7\" r=\"2.2\" fill=\"#facc15\"/><circle cx=\"19\" cy=\"12\" r=\"2.4\" fill=\"#60a5fa\"/><rect x=\"8\" y=\"16\" width=\"16\" height=\"13\" rx=\"2\" fill=\"currentColor\"/><g class=\"a-knob\"><circle cx=\"16\" cy=\"21\" r=\"3\" fill=\"#fff\"/><path d=\"M14 21h4\" stroke=\"currentColor\" stroke-width=\"1.6\"/></g><g class=\"a-drop\"><circle cx=\"20.5\" cy=\"27\" r=\"1.7\" fill=\"#f472b6\"/></g></svg>", "grill": "<svg viewBox=\"0 0 32 32\"><path class=\"a-flame\" d=\"M10 15q-3-4 1-8 0 3 2 4 1-4 4-6-1 5 2 6 1-2 0-4 4 3 2 8z\" fill=\"#f97316\"/><path class=\"a-flame2\" d=\"M13 15q-1-3 2-5 0 2 2 3 1-2 0-3 3 2 1 5z\" fill=\"#fde047\"/><rect x=\"4\" y=\"15\" width=\"24\" height=\"4\" rx=\"1\" fill=\"currentColor\"/><path d=\"M7 19l-2 9M25 19l2 9M16 19v9\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M7 15v-1M11 15v-1M15 15v-1M19 15v-1M23 15v-1\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/></svg>", "torii": "<svg viewBox=\"0 0 32 32\"><g class=\"a-tor\" style=\"animation-delay:0.7s\" transform=\"translate(10 4) scale(0.64)\"><path d=\"M3 7q11 2 22 0l-.8 2.6q-10 1.4-20.4 0z\" fill=\"#d7261e\"/><rect x=\"6\" y=\"11\" width=\"16\" height=\"2\" fill=\"#d7261e\"/><rect x=\"7.5\" y=\"9\" width=\"2.2\" height=\"20\" fill=\"#d7261e\"/><rect x=\"18.3\" y=\"9\" width=\"2.2\" height=\"20\" fill=\"#d7261e\"/></g><g class=\"a-tor\" style=\"animation-delay:0.35s\" transform=\"translate(5 2) scale(0.8200000000000001)\"><path d=\"M3 7q11 2 22 0l-.8 2.6q-10 1.4-20.4 0z\" fill=\"#d7261e\"/><rect x=\"6\" y=\"11\" width=\"16\" height=\"2\" fill=\"#d7261e\"/><rect x=\"7.5\" y=\"9\" width=\"2.2\" height=\"20\" fill=\"#d7261e\"/><rect x=\"18.3\" y=\"9\" width=\"2.2\" height=\"20\" fill=\"#d7261e\"/></g><g class=\"a-tor\" style=\"animation-delay:0.0s\" transform=\"translate(0 0) scale(1.0)\"><path d=\"M3 7q11 2 22 0l-.8 2.6q-10 1.4-20.4 0z\" fill=\"#d7261e\"/><rect x=\"6\" y=\"11\" width=\"16\" height=\"2\" fill=\"#d7261e\"/><rect x=\"7.5\" y=\"9\" width=\"2.2\" height=\"20\" fill=\"#d7261e\"/><rect x=\"18.3\" y=\"9\" width=\"2.2\" height=\"20\" fill=\"#d7261e\"/></g></svg>", "leafbridge": "<svg viewBox=\"0 0 32 32\"><path d=\"M2 24q14-12 28 0\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M6 20v8M11 17v11M16 16v12M21 17v11M26 20v8\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M2 18q14-12 28 0\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path class=\"a-leaf\" d=\"M22 3q4 0 4 4-4 0-4-4z\" fill=\"#ea580c\"/></svg>", "lantern": "<svg viewBox=\"0 0 32 32\"><path d=\"M16 2v3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><g class=\"a-lant\"><rect x=\"12\" y=\"5\" width=\"8\" height=\"2\" fill=\"currentColor\"/><ellipse cx=\"16\" cy=\"15\" rx=\"7\" ry=\"8\" fill=\"#d7261e\"/><path d=\"M9.6 12h12.8M9.2 15h13.6M9.6 18h12.8\" stroke=\"#7f1d1d\" stroke-width=\".8\"/><rect x=\"12\" y=\"23\" width=\"8\" height=\"2\" fill=\"currentColor\"/><ellipse class=\"a-glow\" cx=\"16\" cy=\"15\" rx=\"4\" ry=\"5\" fill=\"#fde68a\" opacity=\".5\"/></g></svg>", "arrow": "<svg viewBox=\"0 0 32 32\"><circle cx=\"26\" cy=\"16\" r=\"5\" fill=\"none\" stroke=\"#d7261e\" stroke-width=\"1.8\"/><circle cx=\"26\" cy=\"16\" r=\"2\" fill=\"#d7261e\"/><g class=\"a-shoot\"><path d=\"M3 16h18\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M21 13.5l3 2.5-3 2.5z\" fill=\"currentColor\"/><path d=\"M3 14l2 2-2 2M5 14l2 2-2 2\" stroke=\"currentColor\" stroke-width=\"1.2\" fill=\"none\"/></g></svg>", "stage": "<svg viewBox=\"0 0 32 32\"><circle class=\"a-rise\" cx=\"23\" cy=\"10\" r=\"4\" fill=\"#f59e0b\"/><path d=\"M3 15h22l-2-3H5z\" fill=\"currentColor\"/><rect x=\"5\" y=\"15\" width=\"18\" height=\"3\" fill=\"currentColor\" opacity=\".8\"/><path d=\"M6 18v11M11 18v11M16 18v11M21 18v11M5 23h17M5 27h17\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg>", "steps": "<svg viewBox=\"0 0 32 32\"><path d=\"M3 29h6v-5h6v-5h6v-5h6v-5h3\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><g class=\"a-hop2\"><circle cx=\"9\" cy=\"20\" r=\"2.2\" fill=\"#d7261e\"/></g></svg>", "pagoda": "<svg viewBox=\"0 0 32 32\"><path d=\"M11 9q2.5 -2 3.75 -5h2.5q1.25 3 3.75 5z\" fill=\"currentColor\"/><rect x=\"14.1\" y=\"9\" width=\"3.8\" height=\"2.6\" fill=\"currentColor\" opacity=\".7\"/><path d=\"M9.5 14q3.25 -2 4.875 -5h3.25q1.625 3 4.875 5z\" fill=\"currentColor\"/><rect x=\"13.5\" y=\"14\" width=\"4.9\" height=\"2.6\" fill=\"currentColor\" opacity=\".7\"/><path d=\"M8 19q4.0 -2 6.0 -5h4.0q2.0 3 6.0 5z\" fill=\"currentColor\"/><rect x=\"13.0\" y=\"19\" width=\"6.1\" height=\"2.6\" fill=\"currentColor\" opacity=\".7\"/><path d=\"M6.5 24q4.75 -2 7.125 -5h4.75q2.375 3 7.125 5z\" fill=\"currentColor\"/><rect x=\"12.4\" y=\"24\" width=\"7.2\" height=\"2.6\" fill=\"currentColor\" opacity=\".7\"/><path d=\"M16 1v4\" stroke=\"currentColor\" stroke-width=\"1.2\"/><circle class=\"a-snow\" style=\"animation-delay:0s\" cx=\"5\" cy=\"2\" r=\"1\" fill=\"#93c5fd\"/><circle class=\"a-snow\" style=\"animation-delay:0.8s\" cx=\"27\" cy=\"2\" r=\"1\" fill=\"#93c5fd\"/><circle class=\"a-snow\" style=\"animation-delay:1.5s\" cx=\"9\" cy=\"2\" r=\"1\" fill=\"#93c5fd\"/><circle class=\"a-snow\" style=\"animation-delay:2.1s\" cx=\"24\" cy=\"2\" r=\"1\" fill=\"#93c5fd\"/></svg>", "fish": "<svg viewBox=\"0 0 32 32\"><g class=\"a-swim\"><path d=\"M5 16q7-8 17 0-10 8-17 0z\" fill=\"currentColor\"/><path d=\"M22 16l6-5v10z\" fill=\"currentColor\"/><circle cx=\"10\" cy=\"15\" r=\"1.2\" fill=\"#fff\"/></g><circle class=\"a-bub\" cx=\"5\" cy=\"10\" r=\"1.2\" fill=\"none\" stroke=\"#60a5fa\" stroke-width=\"1\"/></svg>", "bowl": "<svg viewBox=\"0 0 32 32\"><path class=\"a-stm\" d=\"M11 11q-2-3 0-5\"/><path class=\"a-stm\" style=\"animation-delay:.7s\" d=\"M16 11q-2-3 0-6\"/><path class=\"a-stm\" style=\"animation-delay:1.4s\" d=\"M21 11q-2-3 0-5\"/><path d=\"M4 15h24q-1 9-12 10Q5 24 4 15z\" fill=\"currentColor\"/><path d=\"M10 27h12\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "steamer": "<svg viewBox=\"0 0 32 32\"><path class=\"a-stm\" d=\"M11 9q-2-3 0-5\"/><path class=\"a-stm\" style=\"animation-delay:.7s\" d=\"M16 9q-2-3 0-6\"/><path class=\"a-stm\" style=\"animation-delay:1.4s\" d=\"M21 9q-2-3 0-5\"/><rect x=\"5\" y=\"12\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#d6b48a\"/><rect x=\"5\" y=\"19\" width=\"22\" height=\"7\" rx=\"2\" fill=\"#c49a6c\"/><path d=\"M5 15h22M5 22h22\" stroke=\"#8b6b45\" stroke-width=\"1\"/></svg>", "bamboo": "<svg viewBox=\"0 0 32 32\"><g class=\"a-sway\" style=\"animation-delay:0s;transform-origin:9px 30px\"><path d=\"M9 30V3\" stroke=\"#16a34a\" stroke-width=\"2.6\"/><path d=\"M7.5 10h3M7.5 18h3M7.5 25h3\" stroke=\"#166534\" stroke-width=\"1\"/><path d=\"M9 8q4-1 6 1M9 15q-4-1-6 1\" stroke=\"#22c55e\" stroke-width=\"1.4\" fill=\"none\"/></g><g class=\"a-sway\" style=\"animation-delay:0.4s;transform-origin:16px 30px\"><path d=\"M16 30V3\" stroke=\"#16a34a\" stroke-width=\"2.6\"/><path d=\"M14.5 10h3M14.5 18h3M14.5 25h3\" stroke=\"#166534\" stroke-width=\"1\"/><path d=\"M16 8q4-1 6 1M16 15q-4-1-6 1\" stroke=\"#22c55e\" stroke-width=\"1.4\" fill=\"none\"/></g><g class=\"a-sway\" style=\"animation-delay:0.8s;transform-origin:23px 30px\"><path d=\"M23 30V3\" stroke=\"#16a34a\" stroke-width=\"2.6\"/><path d=\"M21.5 10h3M21.5 18h3M21.5 25h3\" stroke=\"#166534\" stroke-width=\"1\"/><path d=\"M23 8q4-1 6 1M23 15q-4-1-6 1\" stroke=\"#22c55e\" stroke-width=\"1.4\" fill=\"none\"/></g></svg>", "zen": "<svg viewBox=\"0 0 32 32\"><ellipse class=\"a-ripple\" style=\"animation-delay:0.0s\" cx=\"16\" cy=\"18\" rx=\"4\" ry=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><ellipse class=\"a-ripple\" style=\"animation-delay:0.6s\" cx=\"16\" cy=\"18\" rx=\"8\" ry=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><ellipse class=\"a-ripple\" style=\"animation-delay:1.2s\" cx=\"16\" cy=\"18\" rx=\"12\" ry=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><ellipse cx=\"16\" cy=\"17\" rx=\"3\" ry=\"2\" fill=\"#6b7280\"/></svg>", "river": "<svg viewBox=\"0 0 32 32\"><path d=\"M2 18q14-10 28 0\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M7 18.0 v6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M12 18.0 v6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M16 18.0 v6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M20 18.0 v6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M25 18.0 v6\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path class=\"a-wav\" d=\"M0 27q2-2 4 0t4 0 4 0 4 0 4 0 4 0 4 0 4 0 4 0\" stroke=\"#3b82f6\" stroke-width=\"1.8\" fill=\"none\"/></svg>", "gold": "<svg viewBox=\"0 0 32 32\"><path d=\"M5 13q11-6 22 0z\" fill=\"#ca8a04\"/><rect x=\"8\" y=\"13\" width=\"16\" height=\"5\" fill=\"#eab308\"/><path d=\"M6 19q10-4 20 0z\" fill=\"#ca8a04\"/><rect x=\"9\" y=\"19\" width=\"14\" height=\"6\" fill=\"#facc15\"/><path d=\"M3 27h26\" stroke=\"#3b82f6\" stroke-width=\"2\"/><path d=\"M16 9V5\" stroke=\"#ca8a04\" stroke-width=\"1.4\"/><path class=\"a-spark\" d=\"M25 4l1 2.2 2.2 1-2.2 1L25 10l-1-2.2-2.2-1 2.2-1z\" fill=\"#fde047\"/><path class=\"a-spark\" style=\"animation-delay:.8s\" d=\"M6 6l.7 1.5 1.5.7-1.5.7L6 10.4l-.7-1.5-1.5-.7 1.5-.7z\" fill=\"#fde047\"/></svg>", "plum": "<svg viewBox=\"0 0 32 32\"><g class=\"a-spin2\"><circle cx=\"16.00\" cy=\"11.00\" r=\"4\" fill=\"#f9a8d4\"/><circle cx=\"20.76\" cy=\"14.45\" r=\"4\" fill=\"#f9a8d4\"/><circle cx=\"18.94\" cy=\"20.04\" r=\"4\" fill=\"#f9a8d4\"/><circle cx=\"13.06\" cy=\"20.05\" r=\"4\" fill=\"#f9a8d4\"/><circle cx=\"11.24\" cy=\"14.46\" r=\"4\" fill=\"#f9a8d4\"/><circle cx=\"16\" cy=\"16\" r=\"2.4\" fill=\"#facc15\"/></g><circle class=\"a-fall\" cx=\"26\" cy=\"6\" r=\"1.6\" fill=\"#f9a8d4\"/></svg>", "silver": "<svg viewBox=\"0 0 32 32\"><path d=\"M4 28q12-14 24 0z\" fill=\"#d1d5db\"/><path d=\"M8 27q8-7 16 0\" stroke=\"#9ca3af\" stroke-width=\"1\" fill=\"none\"/><path d=\"M12 27q4-4 8 0\" stroke=\"#9ca3af\" stroke-width=\"1\" fill=\"none\"/><path d=\"M10 12q6-4 12 0z\" fill=\"currentColor\"/><rect x=\"12\" y=\"12\" width=\"8\" height=\"5\" fill=\"currentColor\" opacity=\".8\"/><path class=\"a-spark\" d=\"M25 5l1 2.2 2.2 1-2.2 1L25 11l-1-2.2-2.2-1 2.2-1z\" fill=\"#cbd5e1\"/></svg>", "vane": "<svg viewBox=\"0 0 32 32\"><path d=\"M6 30V18l10-7 10 7v12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"13\" y=\"22\" width=\"6\" height=\"8\" fill=\"currentColor\"/><path d=\"M16 11V5\" stroke=\"currentColor\" stroke-width=\"1.4\"/><g class=\"a-vane\"><path d=\"M10 5h12\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M13 5q0-4 3-4t3 2l2 1-2 1h-4z\" fill=\"#d97706\"/></g></svg>", "port": "<svg viewBox=\"0 0 32 32\"><path d=\"M12 30q2-8 2-14t-2-11h8q-2 5-2 11t2 14z\" fill=\"#d7261e\"/><rect x=\"11\" y=\"4\" width=\"10\" height=\"3\" rx=\"1\" fill=\"#d7261e\"/><circle class=\"a-beam\" cx=\"16\" cy=\"3\" r=\"2.2\" fill=\"#fde047\"/><path class=\"a-beam\" d=\"M18 3l12-3v6z\" fill=\"#fde047\" opacity=\".5\"/></svg>", "onsen": "<svg viewBox=\"0 0 32 32\"><path class=\"a-stm\" d=\"M10 14q-3-3 0-6t0-6\"/><path class=\"a-stm\" style=\"animation-delay:.7s\" d=\"M16 14q-3-3 0-6t0-6\"/><path class=\"a-stm\" style=\"animation-delay:1.4s\" d=\"M22 14q-3-3 0-6t0-6\"/><path d=\"M4 20q12 9 24 0\" stroke=\"#b45309\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"16\" cy=\"20\" rx=\"12\" ry=\"3.4\" fill=\"#d97706\" opacity=\".55\"/></svg>", "key": "<svg viewBox=\"0 0 32 32\"><g class=\"a-swing\"><circle cx=\"11\" cy=\"11\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\"/><path d=\"M15 15l11 11M22 22l3-3M25 25l2-2\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></g></svg>", "bed": "<svg viewBox=\"0 0 32 32\"><path d=\"M3 26V12M3 21h26v5M8 17h6v4H8zM15 18h14v3H15z\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text class=\"a-z\" x=\"20\" y=\"11\" font-size=\"7\" font-weight=\"900\" fill=\"currentColor\">z</text><text class=\"a-z\" style=\"animation-delay:.6s\" x=\"25\" y=\"6\" font-size=\"5\" font-weight=\"900\" fill=\"currentColor\">z</text></svg>", "moon": "<svg viewBox=\"0 0 32 32\"><path class=\"a-moon\" d=\"M22 3a8 8 0 1 0 7 11 6.5 6.5 0 0 1-7-11z\" fill=\"#f59e0b\"/><path d=\"M3 29V17M3 25h24v4M7 21h6v4H7zM14 22h13v3H14z\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><text class=\"a-z\" x=\"11\" y=\"14\" font-size=\"7\" font-weight=\"900\" fill=\"currentColor\">z</text><text class=\"a-z\" style=\"animation-delay:.7s\" x=\"15\" y=\"9\" font-size=\"5\" font-weight=\"900\" fill=\"currentColor\">z</text></svg>", "sunrise": "<svg viewBox=\"0 0 32 32\"><g class=\"a-rise2\"><circle cx=\"16\" cy=\"20\" r=\"6\" fill=\"#f59e0b\"/><path d=\"M16 9v3M7 13l2 2M25 13l-2 2M4 20h3M25 20h3\" stroke=\"#f59e0b\" stroke-width=\"2\" stroke-linecap=\"round\"/></g><rect x=\"0\" y=\"21\" width=\"32\" height=\"11\" fill=\"#fff\"/><path d=\"M2 22h28\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M8 27h16\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".5\"/></svg>", "suitcase": "<svg viewBox=\"0 0 32 32\"><g class=\"a-roll\"><rect x=\"8\" y=\"9\" width=\"16\" height=\"17\" rx=\"2.5\" fill=\"currentColor\"/><path d=\"M13 9V5h6v4\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"/><path d=\"M12 13v9M16 13v9M20 13v9\" stroke=\"#fff\" stroke-width=\"1.3\" opacity=\".6\"/><circle class=\"a-wheel\" cx=\"11.5\" cy=\"28\" r=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle class=\"a-wheel\" cx=\"20.5\" cy=\"28\" r=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/></g><path class=\"a-dash\" d=\"M0 31h6M10 31h6\" stroke=\"currentColor\" stroke-width=\"1.4\" opacity=\".4\"/></svg>"},RU=[["^回 ", "moon"], ["^從 .* 出發$", "sunrise"], ["→", "suitcase"], ["機場起飛|抵達神戶機場", "plane"], ["^★ 道頓堀$", "neon"], ["道頓堀簡單吃", "bowl"], ["Taito", "claw"], ["大阪城", "castle"], ["換道頓堀觀光船票", "ticket"], ["Tonton", "pot"], ["HARUKAS 近鐵本店", "tall"], ["通天閣", "tsuten"], ["かつくら", "cutlet"], ["クルーズ", "boat"], ["買伴手禮", "gift"], ["阪急梅田本店", "bag"], ["nano|UNIQLO", "shirt"], ["LUCUA・Grand", "bag"], ["午餐・LUCUA", "bowl"], ["HEP FIVE 購物", "bag"], ["Cross Store", "cap"], ["一番賞", "kuji"], ["摩天輪", "wheel"], ["C-pla", "gacha"], ["燒肉|神戶牛", "grill"], ["伏見稻荷", "torii"], ["東福寺", "leafbridge"], ["祇園|先斗町", "lantern"], ["三十三間堂", "arrow"], ["清水寺", "stage"], ["二年坂", "steps"], ["八坂之塔", "pagoda"], ["錦市場", "fish"], ["四條河原町晚餐", "bowl"], ["竹林", "bamboo"], ["天龍寺", "zen"], ["渡月橋", "river"], ["金閣寺", "gold"], ["北野天滿宮", "plum"], ["銀閣寺", "silver"], ["異人館", "vane"], ["南京町", "steamer"], ["美利堅", "port"], ["金之湯|有馬溫泉街", "onsen"], ["三宮午餐", "bag"], ["拿行李|退房", "key"], ["^(★ )?(Apartment Hotel 11 Namba Minami III|MIMARU KYOTO 河原町五條)$", "bed"]].map(([r,k])=>[new RegExp(r),k]);
+document.querySelectorAll('.sched>li:not(.leg)').forEach(li=>{const h=li.querySelector('h3');if(!h)return;const t=h.textContent.trim();const r=RU.find(([re])=>re.test(t));if(!r)return;const e=document.createElement('span');e.className='egg';e.setAttribute('aria-hidden','true');e.innerHTML=SV[r[1]];h.appendChild(e)});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('play',e.isIntersecting)),{rootMargin:'40px'});
+document.querySelectorAll('.egg').forEach(e=>io.observe(e));
+// scroll: transfer + parallax
+const H1SDA=CSS.supports&&CSS.supports('animation-timeline','scroll()');const h1=document.querySelector('.hero h1');if(!H1SDA&&!rm)h1.style.willChange='transform,opacity';const dates=[...document.querySelectorAll('.dhead .date')];let raf=0;
+const up=()=>{raf=0;if(window.__jump)return;const vh=innerHeight,R=[];
+ for(const d of bands){const r=d.getBoundingClientRect();R.push([d,Math.max(0,Math.min(1,(vh*.85-r.top)/(vh*.6)))])}
+ const D=rm?[]:dates.map(d=>{const r=d.getBoundingClientRect();return [d,r.bottom<-100||r.top>vh+100?0:Math.max(-14,Math.min(14,(r.top-vh*.4)*-.05))]});
+ for(const [d,p] of R){const v=p.toFixed(3);if(d._v===v)continue;d._v=v;const l=d.querySelector('.xl'),i=l.firstElementChild,sv=l.querySelector('svg');i.style.transform='scaleX('+v+')';sv.style.transform='translate3d('+((l.clientWidth-64)*p).toFixed(1)+'px,0,0)'}
+ if(rm)return;const y=scrollY;if(!H1SDA&&y<vh*1.2){h1.style.transform=`translate3d(0,${(y*-.1).toFixed(1)}px,0)`;h1.style.opacity=Math.max(.15,1-y/(vh*.9)).toFixed(2)}
+ for(const [d,t] of D){const v=`translate3d(0,${t.toFixed(1)}px,0)`;if(d._t!==v){d._t=v;d.style.transform=v}}};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up();
+}
+</script>
+<style>html.jumping .egg *,html.jumping .mvi *{animation-play-state:paused!important}</style>
+<script>
+{
+const nav=document.getElementById('nav'),navBar=nav.closest('.nav');let t=0;
+const end=()=>{window.__jump=false;document.documentElement.classList.remove('jumping');dispatchEvent(new Event('scroll'))};
+addEventListener('scroll',()=>{if(window.__jump){clearTimeout(t);t=setTimeout(end,140)}},{passive:true});
+nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();
+ const off=navBar.offsetHeight,ty=Math.max(0,el.getBoundingClientRect().top+scrollY-off),dy=ty-scrollY,H=innerHeight;
+ window.__jump=true;document.documentElement.classList.add('jumping');document.querySelectorAll('.dhead .date').forEach(d=>{d.style.transform='';d._t='';d.querySelectorAll('.fc').forEach(c=>{c.classList.remove('fl');c.textContent=c.dataset.c})});clearTimeout(t);t=setTimeout(end,1200);
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(rm){scrollTo({top:ty,behavior:'instant'});return}
+ scrollTo({top:ty,behavior:'instant'});
+ let fix=0;const corr=()=>{const d=el.getBoundingClientRect().top-off;if(Math.abs(d)>2)scrollBy({top:d,behavior:'instant'});if(++fix<6)requestAnimationFrame(corr)};requestAnimationFrame(corr);
+ const w=el.querySelector('.wrap')||el;w.classList.remove('arrive');void w.offsetWidth;w.classList.add('arrive');
+ clearTimeout(window._af);window._af=setTimeout(()=>{w.classList.remove('arrive');const d=el.querySelector('.dhead .date');if(d&&window.__flip)window.__flip(d)},420);
+},true);
+}
+</script>
+<style>
+/* 現在地：整框發亮 */
+.sched li.now>div,.sched li.meal.now>div{border:2.5px solid var(--now)!important;border-radius:8px!important;padding:12px 14px!important;margin-left:-8px!important;background:#fff5f4!important;animation:glowbox 2.2s ease-in-out infinite}
+.sched li.now>div::before{left:auto!important;right:0;top:auto!important;bottom:0;height:4px!important;width:calc(var(--pg,0)*100%)!important;left:0!important;background:var(--now)!important;border-radius:0 0 6px 6px;opacity:.85}
+@keyframes glowbox{0%,100%{box-shadow:0 0 0 0 rgba(215,38,30,.0),0 0 14px rgba(215,38,30,.18)}50%{box-shadow:0 0 0 5px rgba(215,38,30,.16),0 0 26px rgba(215,38,30,.35)}}
+.box:has(li.now){border-color:var(--now)!important;border-left-color:var(--now)!important}
+.con.moving{border:2.5px dashed var(--now)!important;border-radius:8px;padding:12px 14px!important;background:#fff5f4!important;animation:glowbox 2.2s ease-in-out infinite;margin-left:6px}
+li.leg.moving>div{border:2.5px dashed var(--now);border-radius:8px;padding:8px 12px;background:#fff5f4;animation:glowbox 2.2s ease-in-out infinite}
+</style>
+<style>.arrive{animation:arrive .38s cubic-bezier(.2,.8,.2,1)}@keyframes arrive{from{opacity:.25;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.arrive{animation:none}}</style>
+<style>
+.dhead .date{font-variant-numeric:tabular-nums}
+.date .fw{display:inline-flex;white-space:nowrap}
+.date .fc.dg{width:.56em;text-align:center}
+
+/* progress bar */
+.sched li.now>div::before{content:none!important}
+.pgb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;margin:8px 0 2px;font-family:var(--num);font-size:15px;font-weight:600;color:var(--ink)}
+.pgb .tr2{position:relative;height:12px;background:#fde2df;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(215,38,30,.25)}
+.pgb .tr2 i{position:absolute;left:0;top:0;bottom:0;width:var(--pg,0%);background:repeating-linear-gradient(-45deg,#d7261e 0 8px,#b91c1c 8px 16px);background-size:22.6px 100%;border-radius:6px;animation:barber 1s linear infinite}
+.pgb .tr2 b{position:absolute;top:50%;left:var(--pg,0%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid #d7261e;box-shadow:0 0 0 3px rgba(215,38,30,.2)}
+@keyframes barber{to{background-position:22.6px 0}}
+.pgb em{font-style:normal}
+.pgb .pc{grid-column:1/-1;font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:#b91c1c}
+@media (prefers-reduced-motion:reduce){.pgb .tr2 i{animation:none}}
+</style>
+<style>
+/* split-flap date */
+.dhead .date{line-height:1}
+.date .fw{display:inline-flex;gap:.05em;padding-bottom:.08em;border-bottom:.07em solid var(--c)}
+.sf{position:relative;display:inline-block;width:.66em;height:1.08em;perspective:5em;font-family:var(--num);font-weight:700}
+.sf.sl{width:.4em}
+.sf .h{font-size:1em;position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#17191d;color:#fff;backface-visibility:hidden}
+.sf .h.ht{top:0;border-radius:.09em .09em 0 0;transform-origin:50% 100%;background:#1f2228}
+.sf .h.hb{bottom:0;border-radius:0 0 .09em .09em;transform-origin:50% 0}
+.sf .h b{position:absolute;left:0;right:0;height:200%;display:flex;align-items:center;justify-content:center;line-height:1;font-weight:700;transform:translateY(var(--gy,0em))}
+.sf .h.ht b{top:0}.sf .h.hb b{bottom:0}
+.sf .f1,.sf .f2{z-index:2}
+.sf .f2{transform:rotateX(90deg)}
+.sf::after{content:"";position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:#000;z-index:4}
+.sf::before{content:"";position:absolute;top:calc(50% - .06em);width:.05em;height:.12em;left:-.01em;background:#4b5563;z-index:5;border-radius:1px;box-shadow:.62em 0 0 #4b5563}
+.sf.sl::before{box-shadow:.36em 0 0 #4b5563}
+.sf.sl .h{background:#17191d}
+.dhead .date{font-size:clamp(46px,10vw,88px)!important;color:var(--c)}
+.dhead .date small{margin-top:12px}
+</style>
+<script>
+{
+const fix=()=>{const d=document.querySelector('.dhead .date .sf .h b');if(!d)return;const cs=getComputedStyle(d),fs=parseFloat(getComputedStyle(d.closest('.date')).fontSize);const c=document.createElement('canvas').getContext('2d');c.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;const m=c.measureText('0123456789');const FA=m.fontBoundingBoxAscent,FD=m.fontBoundingBoxDescent,A=m.actualBoundingBoxAscent,D=m.actualBoundingBoxDescent;if(!(FA>0))return;const off=-((FA-FD)/2-(A-D)/2)/fs;document.documentElement.style.setProperty('--gy',off.toFixed(3)+'em')};
+fix();document.fonts&&document.fonts.ready.then(fix);addEventListener('resize',fix);
+}
+</script>
+<style>
+.egg{width:34px;height:34px;vertical-align:-8px}
+.egg *{transform-box:fill-box}
+.egg .a-stm{stroke:#94a3b8;stroke-width:1.8;fill:none;stroke-linecap:round;opacity:0}
+.egg:not(.play) *,.mvi:not(.play) *,.mvi:not(.play) svg{animation:none!important}.egg{contain:layout paint;will-change:transform}
+.a-fly{animation:fly 2.6s ease-in-out infinite}@keyframes fly{0%{transform:translate(-4px,4px)}50%{transform:translate(3px,-3px)}100%{transform:translate(-4px,4px)}}
+.a-dash{animation:dash 1s linear infinite}@keyframes dash{to{transform:translateX(-6px)}}
+.a-blink{animation:blink2 1.2s steps(2) infinite}@keyframes blink2{50%{opacity:.15}}
+.a-glow{animation:glow2 1.6s ease-in-out infinite}@keyframes glow2{50%{opacity:.35}}
+.a-claw{animation:claw 2.4s ease-in-out infinite}@keyframes claw{0%,100%{transform:translateY(0)}45%,55%{transform:translateY(7px)}}
+.a-flag{transform-origin:0 50%;animation:flag .8s ease-in-out infinite alternate}@keyframes flag{to{transform:scaleX(.7) skewY(8deg)}}
+.a-wig{transform-origin:50% 50%;animation:wig 1.8s ease-in-out infinite}@keyframes wig{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-8deg)}90%{transform:rotate(6deg)}}
+.a-bub{animation:bub 1.8s ease-in infinite}@keyframes bub{0%{transform:translateY(4px);opacity:0}30%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+.a-win{animation:blink2 2s steps(2) infinite}
+.a-orbit{transform-origin:-8px 50%;animation:spin 3s linear infinite}
+.a-slide{animation:dash2 1s linear infinite}@keyframes dash2{to{stroke-dashoffset:-10}}
+.a-siz{animation:siz .9s ease-in-out infinite alternate}@keyframes siz{from{opacity:.2;transform:translateY(2px)}to{opacity:1;transform:translateY(-1px)}}
+.a-bob{animation:bob2 2s ease-in-out infinite}
+.a-swing{transform-origin:50% 0;animation:swing 1.8s ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.a-swing2{transform-origin:50% 0;animation:swing 2.2s ease-in-out infinite alternate}
+.a-hop{animation:hop 1.4s cubic-bezier(.3,0,.3,1) infinite}@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
+.a-pop{animation:pop2 2.2s ease-in-out infinite}@keyframes pop2{0%,100%{transform:translateY(6px)}40%,70%{transform:translateY(-1px)}}
+.a-spin{transform-origin:center;animation:spin 8s linear infinite}
+.a-spin2{transform-origin:center;animation:spin 6s linear infinite}
+.a-knob{transform-origin:center;animation:knob 2.4s ease-in-out infinite}@keyframes knob{0%,40%{transform:rotate(0)}70%,100%{transform:rotate(360deg)}}
+.a-drop{animation:drop 2.4s ease-in infinite}@keyframes drop{0%,65%{transform:translateY(-5px);opacity:0}75%{opacity:1}100%{transform:translateY(0);opacity:1}}
+.a-flame{transform-origin:50% 100%;animation:flame .5s ease-in-out infinite alternate}.a-flame2{transform-origin:50% 100%;animation:flame .4s ease-in-out infinite alternate-reverse}@keyframes flame{from{transform:scaleY(.85) skewX(-4deg)}to{transform:scaleY(1.08) skewX(4deg)}}
+.a-tor{animation:tor 2.4s ease-in-out infinite}@keyframes tor{0%,100%{opacity:.35}30%,60%{opacity:1}}
+.a-leaf{animation:leaf 3s ease-in infinite}@keyframes leaf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(-14px,16px) rotate(200deg);opacity:0}}
+.a-lant{transform-origin:50% 0;animation:swing 2s ease-in-out infinite alternate}
+.a-shoot{animation:shoot 1.8s cubic-bezier(.5,0,.8,.6) infinite}@keyframes shoot{0%{transform:translateX(-4px);opacity:0}15%{opacity:1}70%,100%{transform:translateX(5px);opacity:1}}
+.a-rise{animation:rise 3s ease-in-out infinite alternate}@keyframes rise{from{transform:translateY(5px);opacity:.6}to{transform:translateY(-2px);opacity:1}}
+.a-hop2{animation:steps2 2.4s ease-in-out infinite}@keyframes steps2{0%{transform:translate(0,0)}25%{transform:translate(6px,-5px)}50%{transform:translate(12px,-10px)}75%{transform:translate(18px,-15px)}100%{transform:translate(0,0)}}
+.a-snow{animation:snow2 2.6s linear infinite}@keyframes snow2{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+.a-swim{animation:swim 1.6s ease-in-out infinite alternate}@keyframes swim{from{transform:translateX(-2px) rotate(-3deg)}to{transform:translateX(2px) rotate(3deg)}}
+.a-sway{animation:sway 2.4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.a-ripple{transform-origin:center;animation:ripple 1.8s ease-out infinite}@keyframes ripple{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:0;transform:scale(1.2)}}
+.a-spark{transform-origin:center;animation:spark 1.6s ease-in-out infinite}@keyframes spark{0%,100%{transform:scale(.3);opacity:0}50%{transform:scale(1);opacity:1}}
+.a-fall{animation:leaf 3.2s ease-in infinite}
+.a-vane{transform-origin:16px 5px;transform-box:view-box;animation:vane 4s ease-in-out infinite}@keyframes vane{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+.a-beam{animation:blink2 1.4s steps(2) infinite}
+.a-z{animation:zz 2s ease-in-out infinite}@keyframes zz{0%{opacity:0;transform:translate(0,3px)}40%{opacity:1}100%{opacity:0;transform:translate(3px,-4px)}}
+.a-wav{animation:wav 2s linear infinite}
+.egg .a-stm{animation:steam 2.2s ease-in-out infinite}
+</style>
+<style>
+/* departure board — JR Central LCD style */
+.board{position:relative;margin:14px 0 0;background:#060708;border-radius:6px;overflow:hidden;box-shadow:0 0 0 4px #2a2c30,0 0 0 5px #0d0e10,0 8px 20px rgba(0,0,0,.22);color:#fff;font-family:"Frutiger","Segoe UI","Helvetica Neue","Noto Sans TC","Hiragino Sans",sans-serif}
+.bd-top{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;background:#f08300;color:#fff}
+.bd-ttl{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap}
+.bd-ttl b{font-size:16px;font-weight:800;letter-spacing:.08em}
+.bd-ttl em{font-style:normal;font-size:11px;font-weight:600;opacity:.9;letter-spacing:.02em}
+.bd-city{margin-left:auto;flex:none;font-size:12px;font-weight:800;letter-spacing:.12em;background:var(--c,#333);color:#fff;padding:4px 8px 4px 10px;border-radius:3px;box-shadow:0 0 0 1.5px #fff}
+.bd-clk{flex:none;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.bd-clk small{font-size:10px;font-weight:700;margin-right:5px;background:#fff;color:#d7261e;padding:2px 4px;border-radius:2px;vertical-align:3px}
+.bd-cols,.bd-row{display:grid;grid-template-columns:40px 44px minmax(0,1fr);column-gap:8px;padding:0 10px}
+.bd-cols{height:24px;align-items:center;background:#1a1c20;border-bottom:1px solid #2c2f35}
+.bd-cols b{font-size:10px;font-weight:600;color:#a9aeb7;letter-spacing:.12em;transition:opacity .25s}
+.bd-cols .c1{text-align:center}
+.bd-rows{position:relative;height:120px;overflow:hidden}
+.bd-rw{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .6s}
+.bd-rw.in{transform:translateY(100%);opacity:0}.bd-rw.out{transform:translateY(-100%);opacity:0}
+.bd-row{height:60px;align-items:center;border-bottom:1px solid #22252a}
+.bd-row:nth-child(2){background:#0d0f12}
+.bd-k{justify-self:stretch;text-align:center;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 0 4px .06em;border-radius:3px;color:#fff;background:var(--k)}
+.bd-k.w{background:#fff;color:#111}
+.bd-t{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em;color:#fff}
+.bd-d{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.bd-d b{display:block;font-size:19px;font-weight:800;letter-spacing:.04em;white-space:nowrap;overflow:hidden}.bd-d b>span{display:inline-block}.bd-d b.ov{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent)}.bd-d b.ov>span{animation:bdlp var(--pd,7s) linear infinite}.bd-d b>span>em.gap{display:inline-block;width:48px}@keyframes bdlp{0%,18%{transform:translateX(0)}100%{transform:translateX(var(--ov))}}
+.bd-d b i{font-style:normal;font-size:12px;font-weight:800;color:#111;background:#ffd400;border-radius:2px;padding:1px 5px;margin-right:6px;vertical-align:3px;letter-spacing:.06em}
+.bd-d em{font-style:normal;font-size:11.5px;font-weight:600;color:#9aa1ab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.bd-d em u{text-decoration:none;color:#ffd400}.bd-d em{display:grid}.bd-d em>span{grid-area:1/1;min-width:0;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s}.bd-d em>span{opacity:0;transition-delay:0s}.board:not([data-lg]) .bd-d em>.zh,.board[data-lg=ja] .bd-d em>.ja,.board[data-lg=en] .bd-d em>.en,.board[data-lg=zh] .bd-d em>.zh{opacity:1;transition-delay:.25s}
+.bd-full{height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.bd-full b{font-size:19px;font-weight:800;letter-spacing:.08em}.bd-full em{font-style:normal;font-size:12px;color:#9aa1ab;letter-spacing:.04em}
+.bd-msg{height:30px;background:#101216;border-top:1px solid #2c2f35;overflow:hidden;position:relative}
+.bd-mi{position:absolute;inset:0}.bd-mi>.tki{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;white-space:nowrap;will-change:transform;padding:0!important;backface-visibility:hidden}
+.bd-mi span{padding-right:56px;font-size:13.5px;font-weight:600;color:#e8e9eb;letter-spacing:.04em}
+.bd-mi span i{font-style:normal;font-weight:800;margin-right:6px;color:#111;background:#ffd400;padding:1px 5px;border-radius:2px;font-size:11.5px}
+.bd-mi span i.o{background:#f08300;color:#fff}.bd-mi span i.r{background:#d7261e;color:#fff}.bd-mi span i.g{background:#0b8f45;color:#fff}.bd-mi span i.b{background:#1d6fd8;color:#fff}
+.bd-mi span s{text-decoration:none;color:#555b64;margin:0 12px}
+@keyframes bdmi{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bd-mi,.bd-d b.ov>span{animation:none}.bd-rw{transition:none}}
+@media (max-width:360px){.bd-ttl em{display:none}}
+</style>
+<script>
+{
+// ---- departure board (JR Central LCD style) ----
+const MB=document.getElementById('mbd'),MBR=document.getElementById('mbdr'),MMI=document.getElementById('mbdmi');const bar=document.getElementById('nowbar'),B=document.getElementById('board'),ROWS=document.getElementById('bdrows'),MI=document.getElementById('bdmi'),CLK=document.getElementById('bdclk'),CITYB=document.getElementById('bdcity'),LB=[...B.querySelectorAll('.bd-cols b')];
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RMq=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const Ticker=box=>{let list=[],idx=0,running=false,first=true;const SP=75,GAP=64;
+ const launch=()=>{if(!list.length){running=false;return}running=true;const html=list[idx%list.length];idx++;
+  if(RMq){box.innerHTML='<span class="tki" style="transform:translateX(10px)">'+html+'</span>';box.animate([],{duration:4000}).onfinish=launch;return}
+  const sp=document.createElement('span');sp.className='tki';sp.innerHTML=html;box.appendChild(sp);
+  const cw=box.clientWidth||340,w=sp.offsetWidth,x0=first?10:cw;first=false;
+  const a=sp.animate([{transform:`translate3d(${x0}px,0,0)`},{transform:`translate3d(${-w-2}px,0,0)`}],{duration:(x0+w+2)/SP*1000,easing:'linear'});a.onfinish=()=>sp.remove();
+  const nx=Math.max(0,(w+GAP-(cw-x0))/SP*1000);box.animate([],{duration:nx}).onfinish=launch};
+ return{set(l){list=l;if(idx>=l.length)idx=0;if(!running)launch()}}};
+const TK1=Ticker(MI),TK2=Ticker(MMI);
+const tm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const dur=n=>n>=60?Math.floor(n/60)+' 小時'+(n%60?' '+n%60+' 分':''):n+' 分';
+const CITY={osaka:['大阪','var(--osk)','Osaka','大阪'],kyoto:['京都','var(--shu)','Kyoto','京都'],kobe:['神戶','var(--ai)','Kobe','神戸']};
+const cityOf=sec=>{const c=sec.getAttribute('style')||'';return c.includes('shu')?'kyoto':c.includes('--ai')?'kobe':'osaka'};
+const WD='日一二三四五六';
+const title=li=>{const h=li.querySelector('h3');if(!h)return'';let t=(h.childNodes[0]&&h.childNodes[0].nodeType===3?h.childNodes[0].textContent:h.textContent).replace(/^★\s*/,'').trim();if(t.includes('→'))t=t.split('→').pop().trim();return t.replace(/（[^）]*）|\([^)]*\)/g,'').trim()};
+const KIND={sight:['観光','#0b8f45','Sightseeing','観光スポット','觀光景點','觀光'],food:['食事','#d7261e','Meal','お食事','用餐','用餐'],shop:['買物','#1d6fd8','Shopping','お買い物','購物','購物'],move:['移動','#e07a00','Transfer','乗り換え・移動','交通移動','移動'],stay:['宿泊','w','Hotel','ホテル','住宿','住宿']};
+const kind=li=>{const t=(li.querySelector('h3')?.textContent||'')+' ';if(/→|機場|空港|前往|起飛|抵達/.test(t))return'move';if(li.classList.contains('home')||/^回 |從 .*出發|入住|Hotel|飯店/.test(t))return'stay';if(/午餐|晚餐|早餐|燒肉|壽喜燒|拉麵|Tonton|力丸|食|喫茶|咖啡|甜點|居酒屋|串|烏龍|牛排|和牛|丼/.test(t))return'food';if(/逛|採買|百貨|一番賞|Bandai|UNIQLO|GU|商店街|LUCUA|阪急|HEP|伴手禮|購物|藥妝|Loft|nano|扭蛋|C-pla/.test(t))return'shop';return'sight'};
+const rowsOf=di=>{const sec=document.getElementById('day'+(di+1));return sec?[...sec.querySelectorAll('.sched>li[data-s]')].filter(r=>!r.classList.contains('leg')):[]};
+const BK=[[1,735,'Tonton 壽喜燒','4 位'],[2,1230,'燒肉力丸','4 位']];
+const HT=[[0,'Apartment Hotel 11 Namba Minami III'],[3,'MIMARU KYOTO KAWARAMACHI GOJO'],[6,'相鐵 FRESA INN 神戶三宮']];
+const wx=di=>{const li=document.querySelectorAll('.wstrip>li')[di];return li?(li.querySelector('span')?.textContent||'')+' '+(li.querySelector('em')?.textContent||'').replace(' / ','／'):''};
+let lg=0;const LGS=['zh','ja'];setInterval(()=>{if(document.hidden)return;lg=(lg+1)%2;const L=LGS[lg];B.dataset.lg=L;MB.dataset.lg=L;LB.forEach(b=>{b.style.opacity=0;setTimeout(()=>{b.textContent=b.dataset[L==='ja'?'j':L==='en'?'e':'z'];b.style.opacity=1},250)})},4000);
+let lastKey='',lastMsg='';
+const rowHTML=(x,m,first)=>{const[li,flag]=x,k=KIND[kind(li)],s0=+li.dataset.s,c=CITY[cityOf(li.closest('section.day'))];
+ const ja=[k[3],c[3]],enl=[k[2],c[2]],zh=[k[4],c[0]];if(first&&!flag){const d=s0-m;zh.unshift('<u>還有 '+dur(d)+'</u>');ja.unshift('<u>あと '+(d>=60?Math.floor(d/60)+' 時間'+(d%60?' '+d%60+' 分':''):d+' 分')+'</u>');enl.unshift('<u>in '+(d>=60?Math.floor(d/60)+' h'+(d%60?' '+d%60+' min':''):d+' min')+'</u>')}
+ return`<div class="bd-row"><span class="bd-k${k[1]==='w'?' w':''}" style="--k:${k[1]}"><span class="zh">${k[5]}</span><span class="ja">${k[0]}</span></span><span class="bd-t">${tm(s0)}</span><span class="bd-d"><b><span>${flag?'<i>'+flag+'</i>':''}${esc(title(li))}</span></b><em><span class="ja">${ja.join(' ・ ')}</span><span class="zh">${zh.join(' ・ ')}</span></em></span></div>`};
+const fit=root=>root.querySelectorAll('.bd-d b').forEach(b=>{const sp=b.firstElementChild,w=sp.offsetWidth;if(w-b.clientWidth>2){const one=sp.innerHTML;sp.innerHTML=one+'<em class="gap"></em>'+one;b.classList.add('ov');const L=w+48;b.style.setProperty('--ov',-L+'px');b.style.setProperty('--pd',(L/38/0.82).toFixed(1)+'s')}});
+const swap=html=>{const old=ROWS.querySelector('.bd-rw:not(.out)');const n=document.createElement('div');n.className='bd-rw'+(old?' in':'');n.innerHTML=html;n._h=html;ROWS.appendChild(n);fit(n);
+ if(old){requestAnimationFrame(()=>requestAnimationFrame(()=>{old.classList.add('out');n.classList.remove('in')}));setTimeout(()=>old.remove(),700)}};
+const draw=()=>{const ns=window.__ns;if(!ns)return;const{di,m,demo}=ns;
+ CLK.innerHTML=(demo?'<small>試看</small>':'')+tm(m);
+ let up=[],html='',msg=[],city=null;
+ if(di<0){rowsOf(0).forEach(r=>up.push([r,'1/13']));city='kobe';
+  msg=['<i class="r">出發倒數</i>還有 '+(-di)+' 天','<i>1/13（三）</i>16:30 抵達神戶機場','<i class="g">訂位</i>1/14 12:15 Tonton 壽喜燒 4 位','<i class="g">訂位</i>1/15 20:30 燒肉力丸 4 位','<i class="b">天氣</i>一月平均 大阪 9.7°／3°・京都 9.1°／1.5°'];const pk=document.getElementById('pcount')?.textContent;if(pk)msg.push('<i class="b">行李</i>已勾 '+pk);msg.push('<i>回程</i>1/20 17:30 神戶機場起飛')}
+ else if(di>7){html='<div class="bd-full"><b>ご乗車ありがとうございました</b><em>旅程結束，歡迎回家・Thank you for traveling</em></div>';msg=['大阪 → 京都 → 神戶　7 泊 8 日　おつかれさまでした']}
+ else{const sec=document.getElementById('day'+(di+1));city=cityOf(sec);rowsOf(di).forEach(r=>{if(+r.dataset.s>m)up.push([r,''])});if(di<7&&up.length<2)rowsOf(di+1).forEach(r=>up.push([r,'明日']));
+  const cur=rowsOf(di).find(r=>+r.dataset.s<=m&&m<+r.dataset.e);
+  if(cur)msg.push('<i class="r">現在地</i>'+esc(title(cur))+'・'+tm(+cur.dataset.e)+' 出發');else if(document.querySelector('.moving'))msg.push('<i class="r">移動中</i>前往 '+(up[0]?esc(title(up[0][0])):''));
+  if(up[0]&&!up[0][1]){const els=[...sec.querySelectorAll('.sched>li,.con')],ix=els.indexOf(up[0][0]);let lg=null;for(let j=ix-1;j>=0;j--){const e=els[j];if(e.matches('li.leg,.con')){lg=e;break}if(e.dataset.s!==undefined)break}
+   if(lg){const mode=(lg.querySelector('.lg')?.textContent||'').trim(),fare=(lg.querySelector('.fare')?.textContent||'').replace(/^車資\s*/,'').trim();if(mode){const t=esc(mode)+(fare?'・'+esc(fare):'')+' → '+esc(title(up[0][0]));if(!cur&&document.querySelector('.moving'))msg[0]='<i class="r">移動中</i>'+t;else msg.splice(cur?1:0,0,'<i class="o">下一段交通</i>'+t)}}}
+  const w=wx(di);if(w)msg.push('<i class="b">今日天氣</i>'+w);
+  BK.filter(b=>b[0]===di&&b[1]>m||b[0]===di+1).forEach(b=>msg.push('<i class="g">訂位</i>'+(b[0]===di?'今天 ':'明天 ')+tm(b[1])+' '+b[2]+' '+b[3]));
+  if(di<7){const h=HT.filter(h=>h[0]<=di).pop();msg.push('<i>'+(h[0]===di?'今晚入住':'今晚住')+'</i>'+h[1])}
+  HT.filter(h=>h[0]===di+1).forEach(h=>msg.push('<i>明天換飯店</i>退房後前往 '+h[1]));
+  if(di===7)msg.push('<i class="r">回程</i>17:30 神戶機場起飛・15:30 前到機場');else if(di===6)msg.push('<i class="r">回程</i>明天 17:30 神戶機場起飛');
+  if(!up.length)html='<div class="bd-full"><b>本日の行程は終了しました</b><em>今天行程結束，好好休息</em></div>'}
+ if(!html)html=up.slice(0,2).map((x,i)=>rowHTML(x,m,i===0)).join('');
+ {let mh='';if(up[0]){const[li,flag]=up[0],k=KIND[kind(li)],s0=+li.dataset.s,d=s0-m;mh=`<span class="bd-k${k[1]==='w'?' w':''}" style="--k:${k[1]}"><span class="zh">${k[5]}</span><span class="ja">${k[0]}</span></span><span class="mt">${tm(s0)}</span><b class="mn"><span>${flag?'<i>'+flag+'</i>':''}${esc(title(li))}</span></b>${flag?'':`<em class="mc"><span class="zh">還有 ${dur(d)}</span><span class="ja">あと ${d>=60?Math.floor(d/60)+' 時間'+(d%60?' '+d%60+' 分':''):d+' 分'}</span></em>`}`}else mh='<b class="mn"><span>'+(di>7?'ご乗車ありがとうございました':'本日の行程は終了しました')+'</span></b>';
+  const mk=mh.replace(/<em class="mc">.*?<\/em>/,'');if(MBR._k===mk&&MBR._h!==mh){MBR._h=mh;const t=document.createElement('div');t.innerHTML=mh;const n=t.querySelector('.mc'),o=MBR.querySelector('.mc');if(n&&o)o.innerHTML=n.innerHTML}
+  else if(MBR._h!==mh){MBR._h=mh;MBR._k=mk;MBR.innerHTML=mh;const b=MBR.querySelector('.mn'),sp=b.firstElementChild,w=sp.offsetWidth;if(w-b.clientWidth>2){const one=sp.innerHTML;sp.innerHTML=one+'<em class="gap"></em>'+one;b.classList.add('ov');const L=w+48;b.style.setProperty('--ov',-L+'px');b.style.setProperty('--pd',(L/38/0.82).toFixed(1)+'s')}}}
+ if(city){CITYB.style.display='';CITYB.style.setProperty('--c',CITY[city][1]);CITYB.textContent=CITY[city][0]}else CITYB.style.display='none';
+ const key=html.replace(/<u>.*?<\/u>/g,'');
+ if(key!==lastKey){lastKey=key;swap(html)}else{const cur=ROWS.querySelector('.bd-rw:not(.out)');if(cur&&cur._h!==html){cur._h=html;const t=document.createElement('div');t.innerHTML=html;const ne=t.querySelectorAll('.bd-d em'),oe=cur.querySelectorAll('.bd-d em');if(ne.length===oe.length)oe.forEach((e,i)=>{if(e.innerHTML!==ne[i].innerHTML)e.innerHTML=ne[i].innerHTML});else{cur.innerHTML=html;fit(cur)}}}
+ const mh=msg.join('\u0001');if(mh!==lastMsg){lastMsg=mh;TK1.set(msg);TK2.set(msg)}};
+new MutationObserver(draw).observe(bar,{childList:true,characterData:true,subtree:true});setTimeout(draw,60);
+
+const pc=document.getElementById('pcount');if(pc)new MutationObserver(draw).observe(pc,{childList:true,characterData:true,subtree:true});
+}
+</script>
+<style>
+/* ===== scroll motion pack ===== */
+section.day{position:relative;overflow:clip}
+.wm{position:absolute;right:-.06em;top:.2em;font-size:clamp(150px,38vw,360px);font-weight:900;line-height:.9;color:var(--c);opacity:.06;pointer-events:none;z-index:0;writing-mode:vertical-rl;letter-spacing:-.05em}
+section.day>.wrap{position:relative;z-index:1}
+.js-motion .dhead{opacity:0;transform:translate3d(-28px,0,0) rotate(-1.2deg);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js-motion .dhead.seen{opacity:1;transform:none}
+.box.skw,.con.skw{will-change:transform;outline:1px solid transparent;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.wt[data-n]{font-variant-numeric:tabular-nums}
+</style>
+<script>
+{
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KJ={osaka:'大阪',kyoto:'京都',kobe:'神戶'};
+const secs=[...document.querySelectorAll('section.day')];
+secs.forEach((sec,i)=>{const c=(sec.getAttribute('style')||'');const city=c.includes('shu')?'kyoto':c.includes('--ai')?'kobe':'osaka';const w=document.createElement('div');w.className='wm';w.setAttribute('aria-hidden','true');w.textContent=KJ[city];sec.prepend(w)});
+if(!rm){
+ const wms=secs.map(s=>s.querySelector('.wm'));const iow=new IntersectionObserver(es=>es.forEach(e=>{e.target.querySelector('.wm').style.willChange=e.isIntersecting?'transform':''}));secs.forEach(x=>iow.observe(x));const vis=new Set();const iob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)vis.add(e.target);else{vis.delete(e.target);e.target.style.transform='';e.target.classList.remove('skw')}}));document.querySelectorAll('.flow>.box').forEach(x=>iob.observe(x));
+ let last=scrollY,vel=0,raf=0,lastT=performance.now();
+ const frame=()=>{raf=0;if(window.__jump){vel=0}const now=performance.now(),y=scrollY,dt=Math.max(16,now-lastT);const v=(y-last)/dt*16;last=y;lastT=now;vel+= (v-vel)*.3;vel*=.94;
+  const H=innerHeight,sk=Math.max(-7,Math.min(7,vel*.35));
+  const T=[];secs.forEach((sec,i)=>{const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>H)return;T.push([wms[i],`translate3d(0,${((r.top)*-.35).toFixed(1)}px,0)`])});for(const [w,t] of T)w.style.transform=t;const st=Math.abs(sk)<.05?'':`translateZ(0) skewY(${sk.toFixed(2)}deg) scale(${(1-Math.min(.04,Math.abs(sk)*.006)).toFixed(3)})`;for(const x of vis){if(x._s!==st){x._s=st;x.style.transform=st;x.classList.toggle('skw',!!st)}}
+  if(Math.abs(vel)>.05)raf=requestAnimationFrame(frame);else for(const x of vis){x._s='';x.style.transform='';x.classList.remove('skw')}};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});frame();
+ // count-up for weather temps
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(!e.isIntersecting){el._run=(el._run||0)+1;el.textContent='0°';return}const id=el._run=(el._run||0)+1,to=parseFloat(el.dataset.n),t0=performance.now();const step=t=>{if(el._run!==id)return;const p=Math.min(1,(t-t0)/900),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(1).replace(/\.0$/,'')+'°';if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+ document.querySelectorAll('.wt').forEach(el=>{const n=parseFloat(el.textContent);if(!isNaN(n)){el.dataset.n=n;el.textContent='0°';io.observe(el)}});
+}
+}
+</script>
+
+<style>
+/* composited leg icons */
+.mv-train{position:relative;width:44px;height:16px;overflow:hidden;contain:paint}
+.mv-train .trk2{position:absolute;left:0;right:0;bottom:1px;border-bottom:1.6px dashed currentColor}
+.mv-train svg.trn{position:absolute;left:0;top:0;width:27px;height:14px;transform:translate3d(-28px,0,0)}
+.mv-train.play svg.trn{animation:trn 2.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes trn{0%{transform:translate3d(-28px,0,0)}100%{transform:translate3d(46px,0,0)}}
+
+.mv-walk.play svg{animation:stepx2 1.4s ease-in-out infinite alternate}
+.mv-bus.play svg{animation:busb .9s ease-in-out infinite alternate}
+@keyframes stepx2{from{transform:translate3d(0,0,0)}to{transform:translate3d(5px,0,0)}}
+@keyframes busb{from{transform:translate3d(0,0,0)}to{transform:translate3d(4px,-1.5px,0)}}
+.mv-bus.play .bs{animation:none}
+</style>
+<script>
+{
+const vis=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)),{rootMargin:'40px'});
+document.querySelectorAll('.egg,.mv-walk').forEach(e=>io.observe(e));
+let t=0,on=false;
+addEventListener('scroll',()=>{if(!on){on=true;for(const e of vis)e.classList.add('hold')}clearTimeout(t);t=setTimeout(()=>{on=false;document.querySelectorAll('.hold').forEach(e=>e.classList.remove('hold'))},160)},{passive:true});
+}
+</script>
+<style>.egg.hold *,.mv-walk.hold .arm,.mv-walk.hold .lgg{animation-play-state:paused!important}</style>
+<style>section.cv{content-visibility:auto}</style>
+<script>
+{const go=()=>{document.querySelectorAll('section.day,section.wxs,section.packs,section.tips').forEach(x=>x.classList.add('cv'))};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,1200))}
+</script>
+<style>
+@supports (animation-timeline: view()){
+ .js-motion .sched>.tl{animation:tlgrow linear both;animation-timeline:view(block 62% 38%);transform:none}
+ @keyframes tlgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+}
+</style>
+<style>.sched>.tl::before,.sched>.tl::after{content:none!important;display:none!important}.sched>li.tl{margin:0!important;padding:0!important;min-height:0!important;border:0!important;background:var(--c)!important}</style>
+<style>
+.con{position:relative}
+@supports (animation-timeline: view()){
+ .js-motion .con:not(.moving):not(.gap)::after{content:"";position:absolute;left:-3px;top:0;bottom:0;width:3px;background:var(--c);transform-origin:0 0;animation:tlgrow linear both;animation-timeline:view(block 62% 38%)}
+
+}
+</style>
+<style>
+/* prominent progress */
+.js-motion .sched::before{width:5px!important;left:-1px!important;background:color-mix(in srgb,var(--c) 16%,#fff)!important}
+.js-motion .sched>.tl{width:5px!important;left:-1px!important;border-radius:3px}
+.sched>li.tlh{opacity:0;position:absolute;left:-1px;top:0;width:5px;height:100%;margin:0!important;padding:0!important;list-style:none;pointer-events:none;z-index:2;background:none!important}
+.sched>li.tlh::after{content:none!important}
+.sched>li.tlh::before{content:""!important;display:block!important;position:absolute;left:50%;top:0;width:16px!important;height:16px!important;margin:-8px 0 0 -8px;border-radius:50%;background:#fff!important;border:4px solid var(--c)!important;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent),0 2px 6px rgba(0,0,0,.2);transform:none!important;animation:none!important}
+@supports (animation-timeline: view()){
+ .js-motion .sched>li.tlh{animation:tlhead linear both;animation-timeline:view(block 62% 38%)}
+ @keyframes tlhead{0%{transform:translateY(0);opacity:0}2%{opacity:1}98%{opacity:1}100%{transform:translateY(100%);opacity:0}}
+ .js-motion .con:not(.moving):not(.gap){border-left-width:5px;margin-left:13px}
+ .js-motion .con:not(.moving):not(.gap)::after{left:-5px!important;width:5px!important;border-radius:3px}
+ .js-motion .con:not(.moving):not(.gap)::before{content:"";position:absolute;left:-15.5px;top:-13px;width:26px;height:100%;pointer-events:none;background:radial-gradient(circle at 50% 13px,#fff 0 4px,var(--c) 4.5px 8px,color-mix(in srgb,var(--c) 22%,transparent) 8.5px 12px,transparent 12.5px) 50% 0/26px 26px no-repeat;overflow:visible;animation:tlhead linear both;animation-timeline:view(block 62% 38%);z-index:2}
+}
+</style>
+<style>
+.a-moon{transform-origin:center;animation:moonb 3s ease-in-out infinite}@keyframes moonb{50%{transform:rotate(-12deg) scale(1.06)}}
+.a-rise2{animation:rise3 3.2s ease-in-out infinite}@keyframes rise3{0%{transform:translateY(10px)}50%,70%{transform:translateY(0)}100%{transform:translateY(10px)}}
+.a-roll{animation:roll 2s ease-in-out infinite}@keyframes roll{0%,100%{transform:translateX(-3px) rotate(-2deg)}50%{transform:translateX(3px) rotate(2deg)}}
+.a-wheel{transform-origin:center;animation:spin .6s linear infinite}
+</style>
+<style>
+@supports (animation-timeline: scroll()){
+ @media (prefers-reduced-motion:no-preference){
+  .js-motion .hero h1{animation:h1px linear both;animation-timeline:scroll(root block);animation-range:0 120vh;will-change:transform,opacity}
+  @keyframes h1px{0%{transform:translate3d(0,0,0);opacity:1}63.75%{opacity:.15}100%{transform:translate3d(0,-12vh,0);opacity:.15}}
+ }
+}
+</style>
+<style>
+.bd-k{display:grid}.bd-k>span{grid-area:1/1;transition:opacity .25s;opacity:0}
+.board[data-lg=zh] .bd-k>.zh,.board[data-lg=ja] .bd-k>.ja,.mbd[data-lg=zh] .bd-k>.zh,.mbd[data-lg=ja] .bd-k>.ja,.mbd[data-lg=zh] .mc>.zh,.mbd[data-lg=ja] .mc>.ja{opacity:1;transition-delay:.25s}
+.mbd{position:absolute;left:0;right:0;top:calc(100% + 2px);background:#060708;color:#fff;font-family:"Frutiger","Segoe UI","Helvetica Neue","Noto Sans TC","Hiragino Sans",sans-serif;box-shadow:0 6px 14px rgba(0,0,0,.18);transform:translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility 0s .3s}
+.mbd.on{transform:none;opacity:1;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.mbd-r{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-left:4px solid #f08300}
+.mbd .bd-k{flex:none;width:38px;font-size:10.5px;padding:3px 0}
+.mbd .mt{flex:none;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.mbd .mn{flex:1;min-width:0;font-size:15px;font-weight:800;letter-spacing:.03em;white-space:nowrap;overflow:hidden}
+.mbd .mn>span{display:inline-block}.mbd .mn.ov{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 14px),transparent)}.mbd .mn.ov>span{animation:bdlp var(--pd,7s) linear infinite}.mbd .mn em.gap{display:inline-block;width:48px}
+.mbd .mn i{font-style:normal;font-size:10.5px;font-weight:800;color:#111;background:#ffd400;border-radius:2px;padding:1px 4px;margin-right:5px;vertical-align:2px}
+.mbd .mc{flex:none;display:grid;font-style:normal;font-size:11.5px;font-weight:700;color:#ffd400;white-space:nowrap}.mbd .mc>span{grid-area:1/1;opacity:0;transition:opacity .25s;text-align:right}
+.mbd-m{height:24px;background:#101216;border-top:1px solid #2c2f35;overflow:hidden;position:relative}
+.mbd-m .bd-mi span{font-size:12px}
+@media (prefers-reduced-motion:reduce){.mbd .mn.ov>span{animation:none}}
+.hero h1{margin-top:0!important}.hero .meta{margin-top:clamp(16px,3vw,26px)}
+</style>
+<style>
+/* compact sticky nav + in-flow mini board */
+.nav .row{padding:5px 10px!important;gap:4px!important}
+.nav a{flex-direction:row!important;align-items:baseline!important;gap:4px;min-height:30px!important;padding:5px 9px!important;font-size:11.5px!important;line-height:1!important;white-space:nowrap}
+.nav a b{font-size:14.5px!important}
+.nav a b small.wd{font-size:10.5px!important;margin-left:1px}
+.mbd{position:relative!important;top:auto!important;left:auto;right:auto;transform:none!important;opacity:1!important;visibility:visible!important;box-shadow:none;transition:none!important}
+.mbd-r{height:32px}
+.mbd-m{height:22px}
+</style>
+<style>
+#topbtn{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;display:grid;place-items:center;border:0;background:var(--ink);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s,right .25s cubic-bezier(.2,.8,.2,1)}
+#topbtn.on{opacity:1;transform:none;pointer-events:auto}
+#topbtn:active{transform:scale(.94)}
+#topbtn:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+</style>
+<script>
+{const T=document.getElementById('topbtn'),N=document.getElementById('nowbtn');
+const pos=()=>{const vis=N&&getComputedStyle(N).display!=='none'&&parseFloat(getComputedStyle(N).opacity)>.5;T.style.right=vis?(14+N.offsetWidth+8)+'px':'14px'};
+let raf=0;const chk=()=>{raf=0;T.classList.toggle('on',scrollY>innerHeight*.8);pos()};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(chk)},{passive:true});
+if(N)new MutationObserver(()=>setTimeout(pos,220)).observe(N,{attributes:true,attributeFilter:['style']});
+T.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});chk()}
+</script>
+<style>
+.mbdw{overflow:hidden}
+.mbd{transform:translate3d(0,-100%,0)!important;transition:transform .45s cubic-bezier(.2,.8,.2,1)!important;will-change:transform}
+.mbdw.on .mbd{transform:translate3d(0,0,0)!important}
+@media (prefers-reduced-motion:reduce){.mbd{transition:none!important}}
+</style>
+<script>
+{const W=document.getElementById('mbdw'),H=document.querySelector('.hero');if(W&&H)new IntersectionObserver(es=>{W.classList.toggle('on',!es[0].isIntersecting)},{threshold:0,rootMargin:'-2px 0px 0px 0px'}).observe(H)}
+</script>
+<script>
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>

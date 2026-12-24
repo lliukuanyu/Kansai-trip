@@ -990,14 +990,15 @@ fix();document.fonts&&document.fonts.ready.then(fix);addEventListener('resize',f
 const MB=document.getElementById('mbd'),MBR=document.getElementById('mbdr'),MMI=document.getElementById('mbdmi');const bar=document.getElementById('nowbar'),B=document.getElementById('board'),ROWS=document.getElementById('bdrows'),MI=document.getElementById('bdmi'),CLK=document.getElementById('bdclk'),CITYB=document.getElementById('bdcity'),LB=[...B.querySelectorAll('.bd-cols b')];
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RMq=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const Ticker=box=>{let list=[],idx=0,running=false,first=true;const SP=75,GAP=64;
- const launch=()=>{if(!list.length){running=false;return}running=true;const html=list[idx%list.length];idx++;
-  if(RMq){box.innerHTML='<span class="tki" style="transform:translateX(10px)">'+html+'</span>';box.animate([],{duration:4000}).onfinish=launch;return}
+const Ticker=box=>{let list=[],idx=0,running=false,first=true,timer=null,key='';const SP=75,GAP=64;
+ const launch=()=>{timer=null;if(!list.length){running=false;return}running=true;const html=list[idx%list.length];idx++;
+  if(RMq){box.innerHTML='<span class="tki" style="transform:translateX(10px)">'+html+'</span>';timer=box.animate([],{duration:4000});timer.onfinish=launch;return}
   const sp=document.createElement('span');sp.className='tki';sp.innerHTML=html;box.appendChild(sp);
   const cw=box.clientWidth||340,w=sp.offsetWidth,x0=first?10:cw;first=false;
   const a=sp.animate([{transform:`translate3d(${x0}px,0,0)`},{transform:`translate3d(${-w-2}px,0,0)`}],{duration:(x0+w+2)/SP*1000,easing:'linear'});a.onfinish=()=>sp.remove();
-  const nx=Math.max(0,(w+GAP-(cw-x0))/SP*1000);box.animate([],{duration:nx}).onfinish=launch};
- return{set(l){list=l;if(idx>=l.length)idx=0;if(!running)launch()}}};
+  const nx=Math.max(0,(w+GAP-(cw-x0))/SP*1000);timer=box.animate([],{duration:nx});timer.onfinish=launch};
+ // 內容一變就整條重來，不會還在跑舊的「現在地」
+ return{set(l){const k=l.join('\u0001');if(k===key)return;key=k;list=l;idx=0;first=true;if(timer){timer.onfinish=null;timer.cancel();timer=null}box.querySelectorAll('.tki').forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.remove()});launch()}}};
 const TK1=Ticker(MI),TK2=Ticker(MMI);
 const tm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const dur=n=>n>=60?Math.floor(n/60)+' 小時'+(n%60?' '+n%60+' 分':''):n+' 分';
@@ -1010,7 +1011,7 @@ const PLATE={sight:['観光','#B9DA4C','#10130A','かんこう','觀光'],food:[
 const plate=(li,sm)=>{const p=PLATE[kind(li)];return`<span class="bd-k" style="--k:${p[1]};--ki:${p[2]}"><b>${p[0]}</b>${sm?'':`<small><span class="ja">${p[3]}</span><span class="zh">${p[4]}</span></small>`}</span>`};
 const spread=t=>/^[\u3040-\u30ff\u4e00-\u9fff]{2,4}$/.test(t)?[...t].join(t.length===2?'\u3000':' '):t;
 const dayNo=li=>{const id=li.closest('section.day')?.id||'day1';return 12+ +id.slice(3)};
-const kind=li=>{const t=(li.querySelector('h3')?.textContent||'')+' ';if(/→|機場|空港|前往|起飛|抵達/.test(t))return'move';if(li.classList.contains('home')||/^回 |從 .*出發|入住|Hotel|飯店/.test(t))return'stay';if(/午餐|晚餐|早餐|燒肉|壽喜燒|拉麵|Tonton|力丸|食|喫茶|咖啡|甜點|居酒屋|串|烏龍|牛排|和牛|丼/.test(t))return'food';if(/逛|採買|百貨|一番賞|Bandai|UNIQLO|GU|商店街|LUCUA|阪急|HEP|伴手禮|購物|藥妝|Loft|nano|扭蛋|C-pla/.test(t))return'shop';return'sight'};
+const kind=li=>{const t=(li.querySelector('h3')?.textContent||'')+' ',c=li.classList;if(c.contains('move')||/機場|空港|起飛|抵達/.test(t))return'move';if(c.contains('home')||/^回 |從 .*出發|入住|Hotel|飯店|退房|MIMARU|FRESA/.test(t))return'stay';if(/伏見稻荷|摩天輪/.test(t))return'sight';if(c.contains('meal')||/午餐|晚餐|早餐|燒肉|壽喜燒|拉麵|Tonton|力丸|喫茶|咖啡|甜點|居酒屋|烏龍|牛排|和牛|丼|かつくら/.test(t))return'food';if(/逛|採買|百貨|近鐵本店|一番賞|Bandai|UNIQLO|GU|商店街|LUCUA|阪急|HEP|伴手禮|購物|藥妝|Loft|nano|扭蛋|C-pla|錦市場/.test(t))return'shop';return'sight'};
 const rowsOf=di=>{const sec=document.getElementById('day'+(di+1));return sec?[...sec.querySelectorAll('.sched>li[data-s]')].filter(r=>!r.classList.contains('leg')):[]};
 const BK=[[1,735,'Tonton 壽喜燒','4 位'],[2,1230,'燒肉力丸','4 位']];
 const HT=[[0,'Apartment Hotel 11 Namba Minami III'],[3,'MIMARU KYOTO KAWARAMACHI GOJO'],[6,'相鐵 FRESA INN 神戶三宮']];
@@ -1042,11 +1043,11 @@ const draw=()=>{const ns=window.__ns;if(!ns)return;const{di,m,demo}=ns;
   if(!up.length)html='<div class="bd-full"><b>本日の行程は終了しました</b><em>今天行程結束，好好休息</em></div>'}
  if(!html)html=up.slice(0,2).map((x,i)=>rowHTML(x,m,i===0)).join('');
  {let mh='';const MNO=document.getElementById('mbdno'),MK=document.getElementById('mbdk');let cd='';
- if(up[0]){const[li,flag]=up[0],p=PLATE[kind(li)],s0=+li.dataset.s,d=s0-m;mh=`<b class="mn"><span>${flag?'<i>'+flag+'</i>':''}${esc(title(li))}</span></b><i class="sl">／</i><span class="mt">${tm(s0)}</span>`;
-  MNO.textContent=dayNo(li);MK.innerHTML=`<span class="zh">${p[4]}</span><span class="ja">${p[0]}</span>`;MK.style.display='';MNO.style.display='';if(!flag)cd='<i>下個行程</i>還有 '+dur(d)}
+ if(up[0]){const[li,flag]=up[0],p=PLATE[kind(li)],s0=+li.dataset.s,d=s0-m;mh=`<b class="mn"><span>${flag?'<i>'+flag+'</i>':''}${esc(title(li))}</span></b><i class="sl">／</i><span class="mt">${tm(s0)}</span>${flag?'':`<em class="mc"><span class="zh">還有 ${dur(d)}</span><span class="ja">あと ${d>=60?Math.floor(d/60)+' 時間'+(d%60?' '+d%60+' 分':''):d+' 分'}</span></em>`}`;
+  MNO.textContent=dayNo(li);MK.innerHTML=`<span class="zh">${p[4]}</span><span class="ja">${p[0]}</span>`;MK.style.display='';MNO.style.display='';}
  else{mh='<b class="mn"><span>'+(di>7?'ご乗車ありがとうございました':'本日の行程は終了しました')+'</span></b>';MNO.style.display='none';MK.style.display='none'}
  {const ml=cd?[cd,...msg]:msg,mk2=ml.join('\u0001');if(mk2!==MMI._k){MMI._k=mk2;TK2.set(ml)}}
-  const mk=mh;if(MBR._k===mk&&MBR._h!==mh){MBR._h=mh;const t=document.createElement('div');t.innerHTML=mh;const n=t.querySelector('.mc'),o=MBR.querySelector('.mc');if(n&&o)o.innerHTML=n.innerHTML}
+  const mk=mh.replace(/<em class="mc">.*?<\/em>/,'');if(MBR._k===mk&&MBR._h!==mh){MBR._h=mh;const t=document.createElement('div');t.innerHTML=mh;const n=t.querySelector('.mc'),o=MBR.querySelector('.mc');if(n&&o)o.innerHTML=n.innerHTML}
   else if(MBR._h!==mh){MBR._h=mh;MBR._k=mk;MBR.innerHTML=mh;const b=MBR.querySelector('.mn'),sp=b.firstElementChild,w=sp.offsetWidth;if(w-b.clientWidth>2){const one=sp.innerHTML;sp.innerHTML=one+'<em class="gap"></em>'+one;b.classList.add('ov');const L=w+48;b.style.setProperty('--ov',-L+'px');b.style.setProperty('--pd',(L/38/0.82).toFixed(1)+'s')}}}
  if(city){CITYB.style.display='';CITYB.style.setProperty('--c',CITY[city][1]);CITYB.textContent=CITY[city][0]}else CITYB.style.display='none';
  const key=html.replace(/<u>.*?<\/u>/g,'');
@@ -1315,6 +1316,11 @@ html.sp-sda #spt{animation:sptrain linear both;animation-timeline:--days;animati
 .mbd .tvr .sl{flex:none;font-style:normal;color:#e6e6e6;font-weight:300;font-size:22px}
 .mbd .tvr .mt{flex:none;font-family:"BoardDigits","Barlow Condensed",sans-serif!important;font-size:26px!important;font-weight:500!important;color:#FF8A3D}
 @media (prefers-reduced-motion:reduce){.tva i{animation:none;opacity:1}}
+</style>
+<style>
+.mbd .tvr .mc{flex:none;margin-left:auto;display:grid;font-style:normal;font-size:13px;font-weight:600;color:#4BE38B!important;align-self:center}
+.mbd .tvr .mc>span{grid-area:1/1;opacity:0;transition:opacity .25s;text-align:right}
+.mbd[data-lg=zh] .tvr .mc>.zh,.mbd[data-lg=ja] .tvr .mc>.ja{opacity:1;transition-delay:.25s}
 </style>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}

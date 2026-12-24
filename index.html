@@ -136,7 +136,7 @@ li.leg.moving::before{display:block!important;content:"";position:absolute;left:
   <div class="wrap">
     <h1><span class="h1a">大阪</span><span class="h1b">京都</span><span class="h1c">神戶</span></h1>
     <div class="meta"><span>2027.1.13 — 1.20</span><span>7 泊 8 日</span><span id="nowbar" role="status"></span></div>
-    <div class="board" id="board" data-lg="zh" aria-hidden="true"><div class="bd-top"><span class="bd-ttl"><b>次の行程</b><em>下個行程</em></span><span class="bd-city" id="bdcity"></span><span class="bd-clk" id="bdclk"></span></div><div class="bd-cols"><span class="c1"><b data-j="種別" data-e="Type" data-z="類別">類別</b></span><span class="c2"><b data-j="時刻" data-e="Time" data-z="時間">時間</b></span><span class="c3"><b data-j="行先" data-e="For" data-z="前往">前往</b></span><span class="c4"><b data-j="日付" data-z="日期">日期</b></span></div><div class="bd-rows" id="bdrows"></div><div class="bd-msg"><div class="bd-mi" id="bdmi"></div></div></div>
+    <div class="board" id="board" data-lg="zh" aria-hidden="true"><div class="bd-top"><span class="bd-ttl"><b>次の行程</b><em>下個行程</em></span><span class="bd-city" id="bdcity"></span><span class="bd-clk" id="bdclk"></span></div><div class="bd-cols"><span class="c1"><b data-j="種別" data-e="Type" data-z="類別">類別</b></span><span class="c2"><b data-j="時刻" data-e="Time" data-z="時間">時間</b></span><span class="c3"><b data-j="行先" data-e="For" data-z="前往">前往</b></span></div><div class="bd-rows" id="bdrows"></div><div class="bd-msg"><div class="bd-mi" id="bdmi"></div></div></div>
     <div hidden aria-hidden="true"><div id="rail"><div class="trk"></div><div class="train" id="train"><em id="trainlbl"></em></div></div></div>
     <details id="demo"><summary>試看旅行中的樣子</summary>
       <div class="dm"><label>日期 <select id="dmd"><option value="13">1/13</option><option value="14">1/14</option><option value="15">1/15</option><option value="16">1/16</option><option value="17">1/17</option><option value="18">1/18</option><option value="19">1/19</option><option value="20">1/20</option></select></label>
@@ -951,7 +951,7 @@ fix();document.fonts&&document.fonts.ready.then(fix);addEventListener('resize',f
 .bd-city{margin-left:auto;flex:none;font-size:13px;font-weight:600;letter-spacing:.04em;background:var(--c,#333);color:#fff;padding:3px 7px;border-radius:3px;box-shadow:none}
 .bd-clk{flex:none;min-width:58px;text-align:right;font-family:var(--dg);font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;color:#12151C;letter-spacing:.01em}
 .bd-clk small{font-family:"PingFang TC","Noto Sans TC",sans-serif;font-size:10px;font-weight:700;margin-right:5px;background:#D7261E;color:#fff;padding:2px 4px;border-radius:2px;vertical-align:4px}
-.bd-cols,.bd-row{display:grid;grid-template-columns:56px 56px minmax(0,1fr) 34px;column-gap:8px;padding:0 12px}
+.bd-cols,.bd-row{display:grid;grid-template-columns:56px 56px minmax(0,1fr);column-gap:8px;padding:0 12px}
 .bd-cols{height:26px;align-items:center;background:#1C2756;border:0}
 .bd-cols b{font-size:12px;font-weight:500;color:#CBD5F3;letter-spacing:.06em;transition:opacity .25s}
 .bd-cols .c1,.bd-cols .c4{text-align:center}
@@ -982,7 +982,7 @@ fix();document.fonts&&document.fonts.ready.then(fix);addEventListener('resize',f
 .bd-mi span i,.bd-mi span i.o,.bd-mi span i.r,.bd-mi span i.g,.bd-mi span i.b{font-style:normal;font-weight:500;margin-right:8px;color:#B9DA4C;background:none;padding:0;border-radius:0;font-size:15px}
 .bd-mi>.tki::before{content:"|";color:#56659E;margin-right:14px}
 @media (prefers-reduced-motion:reduce){.bd-mi,.bd-d b.ov>span{animation:none}.bd-rw{transition:none}}
-@media (max-width:360px){.bd-ttl em{display:none}.bd-cols,.bd-row{grid-template-columns:52px 48px minmax(0,1fr) 30px}}
+@media (max-width:360px){.bd-ttl em{display:none}.bd-cols,.bd-row{grid-template-columns:52px 50px minmax(0,1fr)}}
 </style>
 <script>
 {
@@ -1019,7 +1019,7 @@ let lg=0;const LGS=['zh','ja'];setInterval(()=>{if(document.hidden)return;lg=(lg
 let lastKey='',lastMsg='';
 const rowHTML=(x,m,first)=>{const[li,flag]=x,s0=+li.dataset.s,c=CITY[cityOf(li.closest('section.day'))];
  let wz='',wj='';if(first&&!flag){const d=s0-m;wz='<u>還有 '+dur(d)+'</u>';wj='<u>あと '+(d>=60?Math.floor(d/60)+' 時間'+(d%60?' '+d%60+' 分':''):d+' 分')+'</u>'}
- return`<div class="bd-row">${plate(li)}<span class="bd-t">${tm(s0)}</span><span class="bd-d"><b><span>${flag?'<i>'+flag+'</i>':''}${esc(spread(title(li)))}</span></b><em><span class="ja">${c[3]}${wj}</span><span class="zh">${c[0]}${wz}</span></em></span><span class="bd-dt">${dayNo(li)}</span></div>`};
+ return`<div class="bd-row">${plate(li)}<span class="bd-t">${tm(s0)}</span><span class="bd-d"><b><span>${flag?'<i>'+flag+'</i>':''}${esc(spread(title(li)))}</span></b><em><span class="ja">${c[3]}${wj}</span><span class="zh">${c[0]}${wz}</span></em></span></div>`};
 const fit=root=>root.querySelectorAll('.bd-d b').forEach(b=>{const sp=b.firstElementChild,w=sp.offsetWidth;if(w-b.clientWidth>2){const one=sp.innerHTML;sp.innerHTML=one+'<em class="gap"></em>'+one;b.classList.add('ov');const L=w+48;b.style.setProperty('--ov',-L+'px');b.style.setProperty('--pd',(L/38/0.82).toFixed(1)+'s')}});
 const swap=html=>{const old=ROWS.querySelector('.bd-rw:not(.out)');const n=document.createElement('div');n.className='bd-rw'+(old?' in':'');n.innerHTML=html;n._h=html;ROWS.appendChild(n);fit(n);
  if(old){requestAnimationFrame(()=>requestAnimationFrame(()=>{old.classList.add('out');n.classList.remove('in')}));setTimeout(()=>old.remove(),700)}};

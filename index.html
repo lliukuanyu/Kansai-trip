@@ -1043,7 +1043,7 @@ const draw=()=>{const ns=window.__ns;if(!ns)return;const{di,m,demo}=ns;
   if(!up.length)html='<div class="bd-full"><b>本日の行程は終了しました</b><em>今天行程結束，好好休息</em></div>'}
  if(!html)html=up.slice(0,2).map((x,i)=>rowHTML(x,m,i===0)).join('');
  {let mh='';const MNO=document.getElementById('mbdno'),MK=document.getElementById('mbdk');let cd='';
- if(up[0]){const[li,flag]=up[0],p=PLATE[kind(li)],s0=+li.dataset.s,d=s0-m;mh=`<b class="mn"><span>${flag?'<i>'+flag+'</i>':''}${esc(title(li))}</span></b><i class="sl">／</i><span class="mt">${tm(s0)}</span>`;{const C=document.getElementById('mbdc');const h=flag?'':`<span class="zh">還有 ${dur(d)}</span><span class="ja">あと ${d>=60?Math.floor(d/60)+' 時間'+(d%60?' '+d%60+' 分':''):d+' 分'}</span>`;if(C._h!==h){C._h=h;C.innerHTML=h}C.style.display=h?'':'none';C.parentElement.classList.toggle('nc',!h)}
+ if(up[0]){const[li,flag]=up[0],p=PLATE[kind(li)],s0=+li.dataset.s,d=s0-m;{const cdh=flag?'':`<span class="zh">還有 ${dur(d)}</span><span class="ja">あと ${d>=60?Math.floor(d/60)+' 時間'+(d%60?' '+d%60+' 分':''):d+' 分'}</span>`;mh=`<b class="mn"><span>${flag?'<i>'+flag+'</i>':''}${esc(title(li))}</span></b><i class="sl">／</i><span class="mtw"><span class="mt">${tm(s0)}</span>${cdh?`<em class="mc">${cdh}</em>`:''}</span>`}
   MNO.textContent=dayNo(li);MK.innerHTML=`<span class="zh">${p[4]}</span><span class="ja">${p[0]}</span>`;MK.style.display='';MNO.style.display='';}
  else{mh='<b class="mn"><span>'+(di>7?'ご乗車ありがとうございました':'本日の行程は終了しました')+'</span></b>';MNO.style.display='none';MK.style.display='none';document.getElementById('mbdc').style.display='none';document.querySelector('.tvgo').classList.add('nc')}
  {const ml=cd?[cd,...msg]:msg,mk2=ml.join('\u0001');if(mk2!==MMI._k){MMI._k=mk2;TK2.set(ml)}}
@@ -1332,6 +1332,18 @@ html.sp-sda #spt{animation:sptrain linear both;animation-timeline:--days;animati
 .mbd .tvgo.nc{background:none;box-shadow:none;padding:0}
 .mbd .tvt .tvc{background:none!important;color:#FFD400!important;padding:0!important;font-size:14px!important;font-weight:700}
 .mbd .tvgo .tva i{border-top-width:5px;border-bottom-width:5px;border-left-width:8px}
+</style>
+<style>
+/* 倒數疊在時間下面 */
+.mbd .tvgo{background:none!important;box-shadow:none!important;padding:0!important}
+.mbd #mbdc{display:none!important}
+.mbd .tvr{height:44px!important;align-items:center!important;padding-top:2px!important}
+.mbd .tvr .sl{align-self:center}
+.mbd .tvr .mtw{flex:none;display:flex;flex-direction:column;align-items:center;line-height:1}
+.mbd .tvr .mtw .mt{line-height:1}
+.mbd .tvr .mtw .mc{display:grid;margin:3px 0 0!important;font-style:normal;font-size:11px!important;font-weight:700;color:#4BE38B!important;letter-spacing:.02em}
+.mbd .tvr .mtw .mc>span{grid-area:1/1;opacity:0;transition:opacity .25s;text-align:center;white-space:nowrap}
+.mbd[data-lg=zh] .tvr .mtw .mc>.zh,.mbd[data-lg=ja] .tvr .mtw .mc>.ja{opacity:1;transition-delay:.25s}
 </style>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}

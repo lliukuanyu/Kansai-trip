@@ -506,7 +506,7 @@ document.getElementById('dmgo').addEventListener('click',()=>{q='2027-01-'+docum
 document.getElementById('dmoff').addEventListener('click',()=>{q=null;tick();scrollTo({top:0,behavior:'smooth'})});
 // 時間軸小電車：停在「現在」的位置，時間到就沿著線開到下一站
 const TLT=document.createElement('div');TLT.id='tlt';TLT.setAttribute('aria-hidden','true');
-TLT.innerHTML='<i class="tlt-r"></i><svg viewBox="0 0 18 32" width="18" height="32"><rect x="2.5" y="3" width="15" height="29" rx="5" fill="rgba(0,0,0,.22)"/><rect x="1.5" y="1.5" width="15" height="29" rx="5" fill="#fff" stroke="#111418" stroke-width="2"/><rect x="4" y="21" width="10" height="6.5" rx="2" fill="#1c2536"/><rect x="1.5" y="15" width="15" height="3.2" fill="var(--c,#f08300)"/><rect x="5" y="5" width="8" height="2.6" rx="1.3" fill="#1c2536"/><circle cx="5.2" cy="28.6" r="1.4" fill="#ffd400"/><circle cx="12.8" cy="28.6" r="1.4" fill="#ffd400"/></svg>';
+TLT.innerHTML='<i class="tlt-r"></i><svg viewBox="0 0 18 32" width="20" height="35"><rect x="2.5" y="3" width="15" height="29" rx="5" fill="rgba(0,0,0,.25)"/><rect x="1.5" y="1.5" width="15" height="29" rx="5" fill="#E0352B" stroke="#111418" stroke-width="2"/><rect x="4" y="21" width="10" height="6.5" rx="2" fill="#1c2536"/><rect x="1.5" y="15" width="15" height="3.2" fill="#fff"/><rect x="5" y="5" width="8" height="2.6" rx="1.3" fill="#1c2536"/><circle cx="5.2" cy="28.6" r="1.4" fill="#ffd400"/><circle cx="12.8" cy="28.6" r="1.4" fill="#ffd400"/></svg>';
 let placeTrain=()=>{const n=jst(),m=n.min,el=document.querySelector('.sched>li.now,.moving');if(!el){TLT.remove();return}
  let box,top,f=0;
  if(el.matches('.con')){const sec=el.closest('section'),rows=[...sec.querySelectorAll('.sched>li[data-s]')];let pv=null,nx=null;for(const r of rows){if(+r.dataset.e<=m)pv=r;else if(+r.dataset.s>m){nx=r;break}}
@@ -1211,9 +1211,9 @@ T.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-re
 {const W=document.getElementById('mbdw'),H=document.querySelector('.hero');if(W&&H)new IntersectionObserver(es=>{W.classList.toggle('on',!es[0].isIntersecting)},{threshold:0,rootMargin:'-2px 0px 0px 0px'}).observe(H)}
 </script>
 <style>
-#tlt{position:absolute;left:1.5px;top:0;z-index:6;width:18px;height:32px;transform:translate(-50%,-50%);transition:top 1.6s cubic-bezier(.45,0,.2,1);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+#tlt{position:absolute;left:1.5px;top:0;z-index:7;width:20px;height:35px;transform:translate(-50%,-50%);transition:top 1.6s cubic-bezier(.45,0,.2,1);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
 #tlt svg{display:block;animation:tltb 1.1s ease-in-out infinite}
-#tlt .tlt-r{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--now,#e0352b);animation:tltr 1.8s ease-out infinite}
+#tlt .tlt-r{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--now,#e0352b);animation:tltr 1.8s ease-out infinite}
 #tlt.mv svg{animation:tltb .45s ease-in-out infinite}
 @keyframes tltb{50%{transform:translateY(1px)}}
 @keyframes tltr{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.5);opacity:0}}

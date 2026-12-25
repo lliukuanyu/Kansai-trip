@@ -477,7 +477,7 @@ let q=new URLSearchParams(location.search).get('now')||(location.hash.match(/now
 const jst=()=>{if(q){const m=q.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);if(m)return{y:+m[1],mo:+m[2],d:+m[3],min:(+m[4])*60+ +m[5]}}const d=new Date(Date.now()+9*36e5);return{y:d.getUTCFullYear(),mo:d.getUTCMonth()+1,d:d.getUTCDate(),min:d.getUTCHours()*60+d.getUTCMinutes()}};
 const btn=document.getElementById('nowbtn'),bar=document.getElementById('nowbar');let target=null;
 const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-function clear(){document.querySelectorAll('.now,.moving').forEach(e=>e.classList.remove('now','moving'));document.querySelectorAll('.nowtag').forEach(e=>e.remove());document.querySelectorAll('.nav a.today').forEach(e=>e.classList.remove('today'))}
+function clear(){document.querySelectorAll('.now,.moving,.leaving').forEach(e=>e.classList.remove('now','moving','leaving'));document.querySelectorAll('.nowtag,.dltag').forEach(e=>e.remove());document.querySelectorAll('.nav a.today').forEach(e=>e.classList.remove('today'))}
 function tag(li,txt,sub){const t=document.createElement('span');t.className='nowtag';t.innerHTML='<b><i></i>'+txt+'</b>'+(sub?'<em>'+sub+'</em>':'');li.querySelector(':scope>div').prepend(t)}
 function tick(){clear();const n=jst();const di=Math.round((Date.UTC(n.y,n.mo-1,n.d)-T0)/864e5);target=null;window.__ns={di,m:n.min,demo:!!q,d:n.d};
  if(di<0){bar.style.display='block';bar.textContent='距離出發還有 '+(-di)+' 天（1/13 16:30 抵達神戶機場）';btn.style.display='none';return}
@@ -487,7 +487,7 @@ function tick(){clear();const n=jst();const di=Math.round((Date.UTC(n.y,n.mo-1,n
  const els=[...sec.querySelectorAll('.sched>li,.con')];const rows=els.filter(e=>e.dataset.s!==undefined);
  const m=n.min;let msg='';
  const cur=rows.find(r=>+r.dataset.s<=m&&m<+r.dataset.e);
- if(cur){cur.classList.add('now');const S=+cur.dataset.s,E=+cur.dataset.e,rem=E-m;cur.style.setProperty('--pg',((m-S)/Math.max(1,E-S)).toFixed(3));tag(cur,'現在地',rem>0?'還有 '+rem+' 分・'+fmt(E)+' 出發':'');if(E>S){const pg=Math.round((m-S)/(E-S)*100);cur.querySelector('.nowtag').insertAdjacentHTML('beforeend',`<span class="pgb" style="--pg:${pg}%"><em>${fmt(S)}</em><span class="tr2"><i></i><b></b></span><em>${fmt(E)}</em></span>`)}target=cur;msg='現在地：'+cur.querySelector('h3').textContent}
+ if(cur){cur.classList.add('now');const S=+cur.dataset.s,E=+cur.dataset.e,rem=E-m;cur.style.setProperty('--pg',((m-S)/Math.max(1,E-S)).toFixed(3));const lv=rem>0&&rem<=10&&E>S;if(lv)cur.classList.add('leaving');tag(cur,lv?'準備出發':'現在地',rem>0?'還有 '+rem+' 分・'+fmt(E)+' 出發':'');if(E>S){const pg=Math.round((m-S)/(E-S)*100);cur.querySelector('.nowtag').insertAdjacentHTML('beforeend',`<span class="pgb" style="--pg:${pg}%"><em>${fmt(S)}</em><span class="tr2"><i></i><b></b></span><em>${fmt(E)}</em></span>`)}target=cur;msg='現在地：'+cur.querySelector('h3').textContent}
  else{let prev=null,next=null;for(const r of rows){if(+r.dataset.e<=m)prev=r;else if(+r.dataset.s>m){next=r;break}}
   if(!prev){next=rows[0];next.classList.add('now');tag(next,'出發前',fmt(+next.dataset.s)+' 出門'+' 出發');target=next;msg='今天 '+fmt(+next.dataset.s)+' 出發'}
   else if(!next){prev.classList.add('now');tag(prev,'今天結束','好好休息');target=prev;msg='今天的行程結束了，好好休息'}
@@ -516,7 +516,14 @@ let placeTrain=()=>{const n=jst(),m=n.min,el=document.querySelector('.sched>li.n
  const bw=box.matches('.con')?parseFloat(getComputedStyle(box).borderLeftWidth)||3:0;TLT.style.left=(box.matches('.con')?-bw/2:1.5)+'px';
  TLT.classList.toggle('mv',el.matches('.moving'));TLT.style.top=top+'px';
  if(moved){void TLT.offsetWidth;TLT.style.transition=''}};
-{const _t=tick;tick=function(){_t();placeTrain()}}
+// 快打烊、快截止：截止前 30 分鐘在那一站加上黃色提醒
+const DL=[[1,'09:30',/大阪城/,'御座船換票 09:30 截止'],[1,'19:40',/とんぼり/,'19:40 前到乘船處（19:45 班）'],[2,'20:00',/阪急梅田本店 買/,'阪急 20:00 打烊'],[3,'15:30',/東福寺/,'東福寺 15:30 最後入場・16:00 關門'],[4,'15:00',/八坂之塔/,'法觀寺 15:00 關閉'],[4,'17:00',/錦市場/,'錦市場 17:00 左右收攤'],[7,'14:45',/拿行李/,'14:45 要搭上 Port Liner'],[7,'15:30',/神戶機場起飛/,'15:30 前完成報到']];
+const deadlines=()=>{const n=jst(),di=Math.round((Date.UTC(n.y,n.mo-1,n.d)-T0)/864e5),m=n.min,out=[];
+ for(const [d,t,re,label] of DL){if(d!==di)continue;const dl=+t.slice(0,2)*60+ +t.slice(3),left=dl-m;if(left<=0||left>30)continue;
+  const li=[...document.querySelectorAll('#day'+(d+1)+' .sched>li[data-s]')].find(x=>re.test(x.querySelector('h3')?.textContent||''));if(!li)continue;
+  const box=li.querySelector(':scope>div');if(box&&!box.querySelector('.dltag'))box.insertAdjacentHTML('afterbegin','<span class="dltag"><b>⏰</b>'+label+'<em>還有 '+left+' 分</em></span>');out.push(label+'・還有 '+left+' 分')}
+ window.__dl=out};
+{const _t=tick;tick=function(){_t();placeTrain();deadlines()}}
 addEventListener('resize',()=>{if(TLT.parentElement)placeTrain()});
 const tltIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))requestAnimationFrame(placeTrain)});let tltBox=null;
 {const _p=placeTrain;placeTrain=()=>{_p();const b=TLT.parentElement;if(b!==tltBox){if(tltBox)tltIO.unobserve(tltBox);tltBox=b;if(b)tltIO.observe(b)}}}
@@ -1052,7 +1059,7 @@ const draw=()=>{const ns=window.__ns;if(!ns)return;const{di,m,demo}=ns;
  if(city){CITYB.style.display='';CITYB.style.setProperty('--c',CITY[city][1]);CITYB.textContent=CITY[city][0]}else CITYB.style.display='none';
  const key=html.replace(/<u>.*?<\/u>/g,'');
  if(key!==lastKey){lastKey=key;swap(html)}else{const cur=ROWS.querySelector('.bd-rw:not(.out)');if(cur&&cur._h!==html){cur._h=html;const t=document.createElement('div');t.innerHTML=html;const ne=t.querySelectorAll('.bd-d em'),oe=cur.querySelectorAll('.bd-d em');if(ne.length===oe.length)oe.forEach((e,i)=>{if(e.innerHTML!==ne[i].innerHTML)e.innerHTML=ne[i].innerHTML});else{cur.innerHTML=html;fit(cur)}}}
- const mh=msg.join('\u0001');if(mh!==lastMsg){lastMsg=mh;TK1.set(msg)}};
+ (window.__dl||[]).slice().reverse().forEach(t=>msg.unshift('<i class="r">注意</i>'+t));const lv=!!document.querySelector('.sched>li.now.leaving');B.classList.toggle('leave',lv);MB.classList.toggle('leave',lv);if(lv)msg.unshift('<i class="r">準備出發</i>'+esc(title(document.querySelector('.sched>li.now.leaving')))+' 快到出發時間了');const mh=msg.join('\u0001');if(mh!==lastMsg){lastMsg=mh;TK1.set(msg)}};
 new MutationObserver(draw).observe(bar,{childList:true,characterData:true,subtree:true});setTimeout(draw,60);
 
 const pc=document.getElementById('pcount');if(pc)new MutationObserver(draw).observe(pc,{childList:true,characterData:true,subtree:true});
@@ -1372,6 +1379,24 @@ html.sp-sda #spt{animation:sptrain linear both;animation-timeline:--days;animati
  addEventListener('resize',()=>requestAnimationFrame(()=>move(true)));
  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>move(true));kick()}}
 </script>
+<style>
+/* 準備出發：最後 10 分鐘 */
+.sched li.now.leaving>div{border-color:#f5a400!important;background:#fff8e6!important;animation:leavebox 1.4s ease-in-out infinite!important}
+@keyframes leavebox{0%,100%{box-shadow:0 0 0 0 rgba(245,164,0,.0)}50%{box-shadow:0 0 0 6px rgba(245,164,0,.28)}}
+.sched li.leaving .nowtag b{background:#f5a400!important;color:#1a1300!important;animation:leaveblink 1s steps(1) infinite}
+.sched li.leaving .nowtag b i{background:#1a1300!important}
+@keyframes leaveblink{50%{opacity:.55}}
+.sched li.leaving .pgb .tr2{background:#fdf0cc!important;box-shadow:inset 0 0 0 1px rgba(245,164,0,.35)!important}
+.sched li.leaving .pgb .tr2 i{background:repeating-linear-gradient(-45deg,#f5a400 0 8px,#d98e00 8px 16px)!important;background-size:22.6px 100%!important}
+.sched li.leaving .pgb .tr2 b{border-color:#f5a400!important}
+.board.leave .bd-row:first-child .bd-d em u,.mbd.leave .tvr .mtw .mc{color:#FFD400!important;animation:leaveblink 1s steps(1) infinite}
+/* 快打烊、快截止 */
+.dltag{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:3px 9px 3px 7px;border-radius:4px;background:#FFD400;color:#1a1300;font-size:13.5px;font-weight:800;line-height:1.35;animation:dlpulse 1.6s ease-in-out infinite}
+.dltag b{font-size:13px}
+.dltag em{font-style:normal;font-family:var(--num);font-weight:700;margin-left:4px;padding-left:8px;border-left:1.5px solid rgba(26,19,0,.35)}
+@keyframes dlpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,212,0,.0)}50%{box-shadow:0 0 0 5px rgba(255,212,0,.45)}}
+@media (prefers-reduced-motion:reduce){.dltag,.sched li.leaving .nowtag b,.sched li.now.leaving>div{animation:none!important}}
+</style>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>

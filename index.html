@@ -1350,6 +1350,28 @@ html.sp-sda #spt{animation:sptrain linear both;animation-timeline:--days;animati
 .mbd .tvr .nx>span{grid-area:1/1;opacity:0;transition:opacity .25s;white-space:nowrap}
 .mbd[data-lg=zh] .tvr .nx>.zh,.mbd[data-lg=ja] .tvr .nx>.ja{opacity:1;transition-delay:.25s}
 </style>
+<style>
+#nav{position:relative}
+#nav>a{position:relative;z-index:1}
+#nav .navpill{position:absolute;left:0;top:0;z-index:0;border-radius:4px;pointer-events:none;background:var(--ai);opacity:0;transition:transform .42s cubic-bezier(.3,.8,.2,1),width .42s cubic-bezier(.3,.8,.2,1),height .2s,opacity .2s;will-change:transform,width}
+#nav.haspill>a.on,#nav.haspill>a.on:hover{background:transparent!important}
+#nav.haspill>a{transition:color .25s}
+@media (prefers-reduced-motion:reduce){#nav .navpill{transition:none}}
+</style>
+<script>
+{const nav=document.getElementById('nav');if(nav){const pill=document.createElement('i');pill.className='navpill';pill.setAttribute('aria-hidden','true');nav.prepend(pill);
+ let cur=null,raf=0;
+ const move=(instant)=>{raf=0;const a=nav.querySelector('a.on');if(!a){pill.style.opacity=0;return}
+  const nc=a.style.getPropertyValue('--nc')||getComputedStyle(a).getPropertyValue('--nc')||'var(--ai)';
+  if(instant){pill.style.transition='none'}
+  pill.style.width=a.offsetWidth+'px';pill.style.height=a.offsetHeight+'px';pill.style.transform='translate3d('+a.offsetLeft+'px,'+a.offsetTop+'px,0)';pill.style.background=nc.trim();pill.style.opacity=1;
+  if(instant){void pill.offsetWidth;pill.style.transition=''}
+  nav.classList.add('haspill');cur=a};
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(()=>move(!cur))};
+ new MutationObserver(kick).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+ addEventListener('resize',()=>requestAnimationFrame(()=>move(true)));
+ (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>move(true));kick()}}
+</script>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>

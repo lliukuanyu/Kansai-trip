@@ -523,7 +523,12 @@ const deadlines=()=>{const n=jst(),di=Math.round((Date.UTC(n.y,n.mo-1,n.d)-T0)/8
   const li=[...document.querySelectorAll('#day'+(d+1)+' .sched>li[data-s]')].find(x=>re.test(x.querySelector('h3')?.textContent||''));if(!li)continue;
   const box=li.querySelector(':scope>div');if(box&&!box.querySelector('.dltag'))box.insertAdjacentHTML('afterbegin','<span class="dltag"><b>⏰</b>'+label+'<em>還有 '+left+' 分</em></span>');out.push(label+'・還有 '+left+' 分')}
  window.__dl=out};
-{const _t=tick;tick=function(){_t();placeTrain();deadlines()}}
+// 走過的行程變淡：之前的日子全部、今天已經結束的站
+const markDone=()=>{document.querySelectorAll('.done').forEach(e=>e.classList.remove('done'));const n=jst(),di=Math.round((Date.UTC(n.y,n.mo-1,n.d)-T0)/864e5),m=n.min;if(di<0)return;
+ document.querySelectorAll('section.day').forEach((sec,i)=>{if(i>di)return;const els=[...sec.querySelectorAll('.sched>li[data-s],.con')];
+  els.forEach((e,k)=>{if(e.matches('.con')){const nx=els.slice(k+1).find(x=>x.dataset.s!==undefined);if(i<di||(nx&&+nx.dataset.s<=m&&!nx.classList.contains('now')))e.classList.add('done');return}
+   if(e.classList.contains('now')||e.classList.contains('moving'))return;{const S=+e.dataset.s,E=+e.dataset.e;if(i<di||(E>S&&E<=m)||(E===S&&S<m))e.classList.add('done')}})})};
+{const _t=tick;tick=function(){_t();placeTrain();deadlines();markDone()}}
 addEventListener('resize',()=>{if(TLT.parentElement)placeTrain()});
 const tltIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))requestAnimationFrame(placeTrain)});let tltBox=null;
 {const _p=placeTrain;placeTrain=()=>{_p();const b=TLT.parentElement;if(b!==tltBox){if(tltBox)tltIO.unobserve(tltBox);tltBox=b;if(b)tltIO.observe(b)}}}
@@ -1398,7 +1403,56 @@ html.sp-sda #spt{animation:sptrain linear both;animation-timeline:--days;animati
 @media (prefers-reduced-motion:reduce){.dltag,.sched li.leaving .nowtag b,.sched li.now.leaving>div{animation:none!important}}
 </style>
 <script>
-if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+// 飯店卡片：日文名稱、地址、電話，點一下就複製
+{const H=[[/^★?\s*Apartment Hotel/,'アパートメントホテル11 難波南Ⅲ','〒556-0013 大阪府大阪市浪速区戎本町1-6-17','','無櫃台・自助入住'],[/^★?\s*MIMARU/,'MIMARU京都 河原町五条','〒600-8118 京都府京都市下京区西高瀬川筋五条下る平居町17-1','075-744-6750','櫃台 7:00–22:00'],[/^(★\s*)?(回\s*)?相鐵 FRESA INN/,'相鉄フレッサイン 神戸三宮','〒651-0095 兵庫県神戸市中央区旭通5-2-3','078-570-2031','']];
+ const seen=new Set();
+ document.querySelectorAll('section.day .sched>li[data-s]').forEach(li=>{const t=(li.querySelector('h3')?.textContent||'').trim();const k=H.findIndex(h=>h[0].test(t));if(k<0)return;
+  const day=(li.closest('section.day')||{}).id;const key=k+(k===2&&day==='day7'?'b':'');if(seen.has(key))return;
+  if(!(/^★/.test(t)||(k===2&&day==='day7'&&/^回/.test(t))))return;seen.add(key);
+  const [,jp,addr,tel,note]=H[k];const box=li.querySelector(':scope>div');if(!box)return;
+  box.insertAdjacentHTML('beforeend',`<div class="htc"><div class="htc-h"><b>給司機／櫃台看</b>${note?`<small>${note}</small>`:''}</div><p class="htc-jp">${jp}</p><button type="button" class="cp" data-cp="${addr}" data-lb="地址"><span>${addr}</span><em>複製</em></button>${tel?`<button type="button" class="cp" data-cp="${tel}" data-lb="電話"><span>☎ ${tel}</span><em>複製</em></button>`:''}</div>`)});
+ const toast=document.createElement('div');toast.className='cptoast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt=0;
+ const show=txt=>{toast.textContent=txt;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)};
+ const copy=async v=>{try{await navigator.clipboard.writeText(v);return true}catch(_){const ta=document.createElement('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,v.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok}};
+ document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const ok=await copy(b.dataset.cp);b.classList.remove('ok');void b.offsetWidth;b.classList.add('ok');show(ok?'已複製'+b.dataset.lb:'複製失敗，請長按文字自行複製')})}
 </script>
+<style>
+.htc{margin:12px 0 4px;padding:12px 12px 10px;border-radius:10px;background:#fff;border:1.5px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.htc-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.htc-h b{font-size:12.5px;font-weight:800;color:var(--mute,#64748b);letter-spacing:.06em}
+.htc-h small{font-size:12px;color:var(--mute,#64748b)}
+.htc-jp{margin:0 0 8px;font-size:19px;font-weight:900;line-height:1.35;color:var(--ink)}
+.htc .cp{display:flex;width:100%;align-items:center;gap:10px;margin:6px 0 0;padding:9px 10px;border:0;border-radius:8px;background:var(--card,#f6f8fb);color:var(--ink);font:inherit;font-size:14px;line-height:1.45;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .2s}
+.htc .cp span{flex:1;min-width:0}
+.htc .cp em{flex:none;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--c,#1d3557);border-radius:999px;padding:3px 10px}
+.htc .cp:active{transform:scale(.97)}
+.htc .cp.ok{animation:cpok .7s ease-out}
+.htc .cp.ok em{background:#0b8f45}
+@keyframes cpok{0%{box-shadow:0 0 0 0 rgba(11,143,69,.45)}100%{box-shadow:0 0 0 10px rgba(11,143,69,0)}}
+.cptoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#111418;color:#fff;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.cptoast.on{opacity:1;transform:translate(-50%,0)}
+/* 走過的行程 */
+.sched>li.done>div,.con.done{opacity:.42;filter:grayscale(.7);transform:scale(.985);transform-origin:left center;transition:opacity .5s,filter .5s,transform .5s}
+.sched>li.done::before{opacity:.5}
+.sched>li.done .egg,.sched>li.done .egg *{animation-play-state:paused!important}
+.sched>li.done>div:hover{opacity:.8}
+@media (prefers-reduced-motion:reduce){.cptoast,.htc .cp{transition:none}.htc .cp.ok{animation:none}}
+</style>
+<script>
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+ // 有新版行程：底部滑出提示，點一下就換
+ const up=()=>{if(document.getElementById('uptoast'))return;const t=document.createElement('button');t.id='uptoast';t.type='button';t.innerHTML='<b>行程已更新</b><span>點一下換成新版</span>';t.onclick=()=>location.reload();document.body.appendChild(t);requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('on')))};
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='updated')up()});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(window.__swHad)up()});navigator.serviceWorker.ready.then(()=>{window.__swHad=!!navigator.serviceWorker.controller})}
+</script>
+<style>
+#uptoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:95;display:flex;align-items:center;gap:10px;padding:11px 18px;border:0;border-radius:999px;background:#111418;color:#fff;font:inherit;font-size:14px;box-shadow:0 10px 26px rgba(0,0,0,.3);transform:translate(-50%,140%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .3s;cursor:pointer}
+#uptoast.on{transform:translate(-50%,0);opacity:1}
+#uptoast b{font-weight:800;color:#FFD400}
+#uptoast span{font-weight:600}
+#uptoast::before{content:"";width:8px;height:8px;border-radius:50%;background:#4BE38B;box-shadow:0 0 0 0 rgba(75,227,139,.6);animation:uppulse 1.6s ease-out infinite}
+@keyframes uppulse{100%{box-shadow:0 0 0 8px rgba(75,227,139,0)}}
+@media (prefers-reduced-motion:reduce){#uptoast{transition:none}#uptoast::before{animation:none}}
+</style>
 </body>
 </html>

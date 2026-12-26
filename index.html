@@ -1101,9 +1101,8 @@ const pc=document.getElementById('pcount');if(pc)new MutationObserver(draw).obse
 section.day{position:relative;overflow:clip}
 .wm{position:absolute;right:-.06em;top:.2em;font-size:clamp(150px,38vw,360px);font-weight:900;line-height:.9;color:var(--c);opacity:.06;pointer-events:none;z-index:0;writing-mode:vertical-rl;letter-spacing:-.05em}
 section.day>.wrap{position:relative;z-index:1}
-.js-motion .dhead{opacity:0;transform:translate3d(-28px,0,0) rotate(-1.2deg);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js-motion .dhead{opacity:0;transform:translate3d(-28px,0,0);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .js-motion .dhead.seen{opacity:1;transform:none}
-.box.skw,.con.skw{will-change:transform;outline:1px solid transparent;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .wt[data-n]{font-variant-numeric:tabular-nums}
 </style>
 <script>
@@ -1113,13 +1112,7 @@ const KJ={osaka:'大阪',kyoto:'京都',kobe:'神戶'};
 const secs=[...document.querySelectorAll('section.day')];
 secs.forEach((sec,i)=>{const c=(sec.getAttribute('style')||'');const city=c.includes('shu')?'kyoto':c.includes('--ai')?'kobe':'osaka';const w=document.createElement('div');w.className='wm';w.setAttribute('aria-hidden','true');w.textContent=KJ[city];sec.prepend(w)});
 if(!rm){
- const wms=secs.map(s=>s.querySelector('.wm'));const iow=new IntersectionObserver(es=>es.forEach(e=>{e.target.querySelector('.wm').style.willChange=e.isIntersecting?'transform':''}));secs.forEach(x=>iow.observe(x));const vis=new Set();const iob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)vis.add(e.target);else{vis.delete(e.target);e.target.style.transform='';e.target.classList.remove('skw')}}));document.querySelectorAll('.flow>.box').forEach(x=>iob.observe(x));
- let last=scrollY,vel=0,raf=0,lastT=performance.now();
- const frame=()=>{raf=0;if(window.__jump){vel=0}const now=performance.now(),y=scrollY,dt=Math.max(16,now-lastT);const v=(y-last)/dt*16;last=y;lastT=now;vel+= (v-vel)*.3;vel*=.94;
-  const H=innerHeight,sk=Math.max(-7,Math.min(7,vel*.35));
-  const T=[];secs.forEach((sec,i)=>{const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>H)return;T.push([wms[i],`translate3d(0,${((r.top)*-.35).toFixed(1)}px,0)`])});for(const [w,t] of T)w.style.transform=t;const st=Math.abs(sk)<.05?'':`translateZ(0) skewY(${sk.toFixed(2)}deg) scale(${(1-Math.min(.04,Math.abs(sk)*.006)).toFixed(3)})`;for(const x of vis){if(x._s!==st){x._s=st;x.style.transform=st;x.classList.toggle('skw',!!st)}}
-  if(Math.abs(vel)>.05)raf=requestAnimationFrame(frame);else for(const x of vis){x._s='';x.style.transform='';x.classList.remove('skw')}};
- addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(frame)},{passive:true});frame();
+ // 滑動時卡片歪斜的效果已移除
  // count-up for weather temps
  const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(!e.isIntersecting){el._run=(el._run||0)+1;el.textContent='0°';return}const id=el._run=(el._run||0)+1,to=parseFloat(el.dataset.n),t0=performance.now();const step=t=>{if(el._run!==id)return;const p=Math.min(1,(t-t0)/900),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(1).replace(/\.0$/,'')+'°';if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
  document.querySelectorAll('.wt').forEach(el=>{const n=parseFloat(el.textContent);if(!isNaN(n)){el.dataset.n=n;el.textContent='0°';io.observe(el)}});

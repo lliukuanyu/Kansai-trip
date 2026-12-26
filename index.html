@@ -1519,20 +1519,6 @@ html.js-rise .up.upd{transition:none!important;transform:none!important}
 }}
 </script>
 <script>
-// 滑動停下來時，置頂小看板像電車進站剎車一樣輕輕晃一下
-{const MB=document.getElementById('mbd'),W=document.getElementById('mbdw');
- if(MB&&W&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  let y0=scrollY,start=null,t=0,maxV=0,lastY=scrollY,lastT=performance.now(),busy=false;
-  const parts=()=>[...MB.querySelectorAll(':scope>.tvt,:scope>.tvr')];
-  const brake=()=>{t=0;if(start===null)return;const dist=scrollY-start,dir=Math.sign(dist);start=null;const v=maxV;maxV=0;
-   if(window.__jump||busy||!W.classList.contains('on')||Math.abs(dist)<240||v<0.6)return;
-   const a=Math.min(5,2+v*1.2)*dir;busy=true;let n=0;
-   parts().forEach((el,i)=>{const an=el.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(0,${a}px,0)`,offset:.28},{transform:`translate3d(0,${-a*.35}px,0)`,offset:.62},{transform:`translate3d(0,${a*.1}px,0)`,offset:.84},{transform:'translate3d(0,0,0)'}],{duration:620,delay:i*45,easing:'ease-out'});an.onfinish=an.oncancel=()=>{if(++n>=2)busy=false}});
-   if(parts().length<2)setTimeout(()=>busy=false,700)};
-  addEventListener('scroll',()=>{const now=performance.now(),y=scrollY;if(start===null)start=lastY;const v=Math.abs(y-lastY)/Math.max(8,now-lastT);if(v>maxV)maxV=v;lastY=y;lastT=now;clearTimeout(t);t=setTimeout(brake,140)},{passive:true});
- }}
-</script>
-<script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
  // 有新版行程：底部滑出提示，點一下就換
  const up=()=>{if(document.getElementById('uptoast'))return;const t=document.createElement('button');t.id='uptoast';t.type='button';t.innerHTML='<b>行程已更新</b><span>點一下換成新版</span>';t.onclick=()=>location.reload();document.body.appendChild(t);requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('on')))};

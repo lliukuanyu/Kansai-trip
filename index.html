@@ -1516,17 +1516,6 @@ html.js-rise .up.upd{transition:none!important;transform:none!important}
  els.forEach(el=>io.observe(el));
 }}
 </script>
-<style>
-/* ===== 時間軸跟著畫出來：底下的淡色軌道拿掉，滑到哪線就畫到哪 ===== */
-.js-motion .sched::before{opacity:0!important}
-.js-motion .sched>.tl{box-shadow:0 0 6px color-mix(in srgb,var(--c) 35%,transparent)}
-@supports (animation-timeline: view()){
- .js-motion .con:not(.moving):not(.gap){border-left-color:transparent!important}
-}
-@supports not (animation-timeline: view()){
- .js-motion .sched>.tl{transition:none}
-}
-</style>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
  // 有新版行程：底部滑出提示，點一下就換

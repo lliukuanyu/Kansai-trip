@@ -1220,7 +1220,8 @@ T.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-re
 @media (prefers-reduced-motion:reduce){.mbd{transition:none!important}}
 </style>
 <script>
-{const W=document.getElementById('mbdw'),H=document.querySelector('.hero');if(W&&H)new IntersectionObserver(es=>{W.classList.toggle('on',!es[0].isIntersecting)},{threshold:0,rootMargin:'-2px 0px 0px 0px'}).observe(H)}
+// 置頂小看板一開始就顯示（載入後滑入一次）
+{const W=document.getElementById('mbdw');if(W)requestAnimationFrame(()=>setTimeout(()=>W.classList.add('on'),250))}
 </script>
 <style>
 #tlt{position:absolute;left:1.5px;top:0;z-index:7;width:20px;height:35px;transform:translate(-50%,-50%);transition:top 1.6s cubic-bezier(.45,0,.2,1);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}

@@ -555,10 +555,14 @@ let cdKey='',cdVal='';const cdown=()=>{const n=jst(),di=Math.round((Date.UTC(n.y
  ds.forEach((c,k)=>{c.dataset.c=fv[k]||'0';if(!from)roll(c,v[k],k);else if(fv[k]!==v[k]){c.dataset.c=v[k];flipOne(c,v[k],130)}});cdKey=key;cdVal=val};
 {const _t=tick;tick=function(){_t();syncCards();cdown()}}
 // ===== 天黑自動夜間模式（旅行期間，依當地日出日落） =====
-let nightOn=null;const nightCheck=()=>{const n=jst(),di=Math.round((Date.UTC(n.y,n.mo-1,n.d)-T0)/864e5);const inTrip=di>=0&&di<=7;
- const sunset=17*60+12+Math.min(7,Math.max(0,di)),sunrise=7*60+5;const on=inTrip&&(n.min>=sunset||n.min<sunrise);if(on===nightOn)return;
- const R=document.documentElement;if(nightOn!==null&&!RMo){R.classList.add('nfade');clearTimeout(R._nf);R._nf=setTimeout(()=>R.classList.remove('nfade'),1600)}
- nightOn=on;R.classList.toggle('night',on);let mt=document.querySelector('meta[name=theme-color]');if(!mt){mt=document.createElement('meta');mt.name='theme-color';document.head.appendChild(mt)}mt.content=on?'#0d1422':'#ffffff'};
+let nightOn=null;const LSK='kt-theme',lsG=()=>{try{return localStorage.getItem(LSK)}catch(e){return window.__thm||null}},lsS=v=>{window.__thm=v;try{v?localStorage.setItem(LSK,v):localStorage.removeItem(LSK)}catch(e){}};
+const autoNight=()=>{const n=jst(),di=Math.round((Date.UTC(n.y,n.mo-1,n.d)-T0)/864e5);const inTrip=di>=0&&di<=7;const sunset=17*60+12+Math.min(7,Math.max(0,di)),sunrise=7*60+5;return inTrip&&(n.min>=sunset||n.min<sunrise)};
+const applyNight=on=>{if(on===nightOn)return;const R=document.documentElement;if(nightOn!==null&&!RMo){R.classList.add('nfade');clearTimeout(R._nf);R._nf=setTimeout(()=>R.classList.remove('nfade'),1600)}
+ nightOn=on;R.classList.toggle('night',on);let mt=document.querySelector('meta[name=theme-color]');if(!mt){mt=document.createElement('meta');mt.name='theme-color';document.head.appendChild(mt)}mt.content=on?'#0d1422':'#ffffff';
+ const tb=document.getElementById('thmbtn');if(tb){tb.setAttribute('aria-pressed',on);tb.setAttribute('aria-label',on?'切換成淺色':'切換成深色');tb.querySelector('em').textContent=on?'淺色':'深色'}};
+// 手動選的深淺色會一直保留，直到自動判斷剛好跟它一樣（例如天黑了又本來就選深色），之後就回到自動
+const nightCheck=()=>{const au=autoNight();let ov=lsG();if(ov&&(ov==='dark')===au){lsS(null);ov=null}applyNight(ov?ov==='dark':au)};
+window.__thmToggle=()=>{const au=autoNight(),want=!nightOn;lsS(want===au?null:(want?'dark':'light'));applyNight(want)};
 // ===== 營業中／已打烊燈號（只顯示今天、還沒走完的行程） =====
 const ocParse=t=>{if(/24\s*小時/.test(t))return [0,1440];const m=t.match(/(\d{1,2}):(\d{2})\s*[–\-~〜]\s*(翌\s*)?(\d{1,2}):(\d{2})/);if(!m)return null;const a=+m[1]*60+ +m[2];let b=+m[4]*60+ +m[5];if(m[3]||b<=a)b+=1440;return [a,b]};
 const hhmm=v=>{const nx=v>=1440;v%=1440;return (nx?'翌 ':'')+Math.floor(v/60)+':'+String(v%60).padStart(2,'0')};
@@ -1610,6 +1614,23 @@ if(T&&!RM&&T.animate){let x0=null;
   setTimeout(()=>{const x1=T.getBoundingClientRect().left,dx=x0-x1;x0=null;if(Math.abs(dx)<6)return;
    T.animate([{translate:dx+'px 0',scale:'1'},{translate:(dx*.5)+'px -2px',scale:'1.35',offset:.45},{translate:'0px 0',scale:'1'}],{duration:Math.min(1100,500+Math.abs(dx)*1.5),easing:'cubic-bezier(.3,.1,.2,1)'})},90)},true)}}
 </script>
+<button type="button" id="thmbtn" aria-pressed="false" aria-label="切換成深色"><span class="ti"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/><circle cx="17.5" cy="5.5" r="1" fill="currentColor"/><circle cx="20.5" cy="9" r=".7" fill="currentColor"/></svg></span><em>深色</em></button>
+<style>
+#thmbtn{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 16px 0 12px;border:0;border-radius:999px;background:#111418;color:#fff;font:inherit;font-size:14px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .4s,color .4s,transform .15s}
+#thmbtn:active{transform:scale(.94)}
+#thmbtn em{font-style:normal}
+#thmbtn .ti{position:relative;width:22px;height:22px;display:block}
+#thmbtn .ti svg{position:absolute;inset:0;width:22px;height:22px;transition:transform .55s cubic-bezier(.3,1.4,.4,1),opacity .3s}
+#thmbtn .sun{color:#ffd400;opacity:0;transform:rotate(-90deg) scale(.4)}
+#thmbtn .moon{color:#c7d2fe;opacity:1;transform:none}
+html.night #thmbtn{background:#e9edf4;color:#0d1422}
+html.night .bd-city{color:#0d1422!important}
+html.night #thmbtn .sun{opacity:1;transform:none;color:#f59e0b}
+html.night #thmbtn .moon{opacity:0;transform:rotate(90deg) scale(.4)}
+@media (prefers-reduced-motion:reduce){#thmbtn,#thmbtn .ti svg{transition:none}}
+</style>
+<script>document.getElementById('thmbtn').addEventListener('click',()=>window.__thmToggle&&window.__thmToggle())</script>
+<script>window.__thmToggle&&document.documentElement.classList.contains('night')&&(()=>{const tb=document.getElementById('thmbtn');tb.setAttribute('aria-pressed','true');tb.querySelector('em').textContent='淺色'})()</script>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
  // 有新版行程：底部滑出提示，點一下就換

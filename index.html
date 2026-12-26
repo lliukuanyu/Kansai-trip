@@ -1625,6 +1625,13 @@ if(T&&!RM&&T.animate){let x0=null;
 #thmbtn .moon{color:#c7d2fe;opacity:1;transform:none}
 html.night #thmbtn{background:#e9edf4;color:#0d1422}
 html.night .bd-city{color:#0d1422!important}
+html.night .con.moving{background:color-mix(in srgb,var(--c) 14%,#0d1422)!important}
+html.night .con.moving a.gl,html.night .con.moving a.gl *{color:var(--ink)!important}
+html.night .tipsday b.td{color:#fbbf24!important}
+html.night .tipsday b:not(.td),html.night .tip b[style*="b91c1c"]{color:#f87171!important}
+html.night{--eggbg:#152036}html.night .sched>li.meal>div{--eggbg:#1d2233}html.night .sched>li.now>div{--eggbg:#2a1722}html.night .hero{--eggbg:#0d1422}
+html.night .egg [fill="#fff"],html.night .egg [fill="#ffffff"],html.night .mvi [fill="#fff"]{fill:var(--eggbg)}
+
 html.night #thmbtn .sun{opacity:1;transform:none;color:#f59e0b}
 html.night #thmbtn .moon{opacity:0;transform:rotate(90deg) scale(.4)}
 @media (prefers-reduced-motion:reduce){#thmbtn,#thmbtn .ti svg{transition:none}}

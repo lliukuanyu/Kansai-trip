@@ -1491,13 +1491,30 @@ document.documentElement.classList.add('cityfx');
 const fx=document.createElement('div');fx.id='cityfx';fx.setAttribute('aria-hidden','true');fx.innerHTML=Object.keys(CT).map(c=>`<div class="cf" data-c="${c}" style="--c:var(${CT[c][1]})"><b>${c}</b></div>`).join('');document.body.prepend(fx);
 const sg=document.createElement('div');sg.id='citysign';sg.setAttribute('aria-hidden','true');document.body.appendChild(sg);
 const nav=document.querySelector('nav.nav');let cur='',ready=false,st=0,last={};
-const show=c=>{if(RM)return;const now=Date.now();if(last[c]&&now-last[c]<4000)return;last[c]=now;const [ro,cv,pv,nx]=CT[c];sg.style.setProperty('--c','var('+cv+')');sg.style.setProperty('--cst',((nav?nav.getBoundingClientRect().bottom:0)+14)+'px');
+const show=c=>{if(RM)return;const now=Date.now();if(last[c]&&now-last[c]<4000)return;last[c]=now;const [ro,cv,pv,nx]=CT[c];sg.style.setProperty('--c','var('+cv+')');sg.style.setProperty('--cst',((nav?nav.offsetHeight:0)+14)+'px');
  sg.innerHTML=`<div class="cs"><b>${c}</b><i>${ro}</i><p><span>${pv}</span><span>${nx}</span></p></div>`;sg.classList.remove('on');void sg.offsetWidth;sg.classList.add('on');clearTimeout(st);st=setTimeout(()=>sg.classList.remove('on'),1900)};
 const set=c=>{if(c===cur)return;const ks=Object.keys(CT),down=ks.indexOf(c)>=ks.indexOf(cur);fx.querySelectorAll('.cf').forEach(f=>{const on=f.dataset.c===c;if(f.classList.contains('on')&&!on){f.classList.toggle('up',down)}else if(on){f.classList.remove('up')}f.classList.toggle('on',on)});
  const prev=cur;cur=c;if(c&&ready&&!window.__jump)show(c);else if(c&&ready&&window.__jump){const w=()=>window.__jump?setTimeout(w,200):(cur===c&&prev!==c&&show(c));setTimeout(w,300)}};
 const vis=new Set();const secs=[...document.querySelectorAll('section.day')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));const s=secs.find(x=>vis.has(x));set(s?(s.querySelector('.wm')?.textContent||''):'')},{rootMargin:'-45% 0px -54% 0px'});
 secs.forEach(s=>io.observe(s));setTimeout(()=>ready=true,1200)}
+</script>
+<style>
+/* ===== 卡片依序浮上來（只跑一次） ===== */
+html.js-rise .flow>.box.rv,html.js-rise .flow>.box{opacity:0;transform:translate3d(0,26px,0);transition:opacity .6s ease var(--rd,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--rd,0s)}
+html.js-rise .box.rv .sched>li,html.js-rise .box .sched>li,html.js-rise .box.rv .con,html.js-rise .con{opacity:0;transform:translate3d(0,18px,0);transition:opacity .5s ease var(--rd,0s),transform .6s cubic-bezier(.2,.8,.2,1) var(--rd,0s)}
+html.js-rise .flow>.box.up,html.js-rise .box.rv .sched>li.up,html.js-rise .box .sched>li.up,html.js-rise .box.rv .con.up,html.js-rise .con.up{opacity:1;transform:none}
+html.js-rise .up.upd{transition:none!important;transform:none!important}
+</style>
+<script>
+{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('js-rise');
+ const els=[...document.querySelectorAll('.flow>.box,.box .sched>li,.con')];
+ const io=new IntersectionObserver(es=>{const ins=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+  ins.forEach((e,k)=>{const el=e.target;io.unobserve(el);const d=window.__jump?0:Math.min(k*70,420);el.style.setProperty('--rd',d+'ms');el.classList.add('up');
+   // 動畫跑完拿掉 transform，避免影響小電車與時間軸的位置計算
+   setTimeout(()=>{el.classList.add('upd');el.style.removeProperty('--rd')},d+750)})},{rootMargin:'0px 0px -6% 0px'});
+ els.forEach(el=>io.observe(el));
+}}
 </script>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});

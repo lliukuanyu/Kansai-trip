@@ -1662,6 +1662,31 @@ html.night #thmbtn .moon{opacity:0;transform:rotate(90deg) scale(.4)}
 <script>document.getElementById('thmbtn').addEventListener('click',()=>window.__thmToggle&&window.__thmToggle())</script>
 <script>window.__thmToggle&&document.documentElement.classList.contains('night')&&(()=>{const tb=document.getElementById('thmbtn');tb.setAttribute('aria-pressed','true');tb.querySelector('em').textContent='淺色'})()</script>
 <script>Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1200))]).then(()=>requestAnimationFrame(()=>window.__bootDone&&window.__bootDone()))</script>
+<style>
+/* 白色滑動小電車：改成固定在畫面 62% 那條線上，滑動急停時不會抖 */
+html.ftr .sched>li.tlh,html.ftr .con>.conh{display:none!important}
+#ftr{position:fixed;top:62%;left:0;z-index:6;width:16px;height:28px;margin:-14px 0 0 -8px;pointer-events:none;opacity:0;transition:opacity .18s ease;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
+#ftr.on{opacity:1}
+#ftr svg{display:block}
+</style>
+<script>
+{if('IntersectionObserver' in window&&document.querySelector('.sched')){
+ const SVG=(document.querySelector('.sched>li.tlh .tlhv svg')||{}).outerHTML;
+ if(SVG){const T=document.createElement('kt-ftrain');T.id='ftr';T.setAttribute('aria-hidden','true');T.innerHTML=SVG;document.body.appendChild(T);document.documentElement.classList.add('ftr');
+  const hits=new Set();let cur=null;
+  const pick=()=>{let best=null;for(const el of hits){if(!el.isConnected){hits.delete(el);continue}if(el.matches('.con.moving,.con.gap'))continue;best=el;if(el.matches('.sched'))break}
+   if(best!==cur){cur=best}
+   if(!cur){T.classList.remove('on');return}
+   const r=cur.getBoundingClientRect();const x=cur.matches('.con')?r.left+(parseFloat(getComputedStyle(cur).borderLeftWidth)||5)/2+.5:r.left+2;
+   T.style.left=x.toFixed(1)+'px';const sec=cur.closest('[style*="--c"]');if(sec)T.style.setProperty('--c',getComputedStyle(sec).getPropertyValue('--c'));
+   T.classList.add('on')};
+  const io=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?hits.add(e.target):hits.delete(e.target)}pick()},{rootMargin:'-61.6% 0px -38% 0px',threshold:0});
+  document.querySelectorAll('.sched,.con').forEach(el=>io.observe(el));
+  addEventListener('resize',pick);
+  // 「現在」那段交通在移動中時不顯示白車（紅車已經在那裡）
+  {const mo=new MutationObserver(()=>{if(!pk){pk=requestAnimationFrame(()=>{pk=0;pick()})}});let pk=0;document.querySelectorAll('.con').forEach(c=>mo.observe(c,{attributes:true,attributeFilter:['class']}))}
+ }}}
+</script>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>

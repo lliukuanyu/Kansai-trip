@@ -12,6 +12,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="關西行程">
 
+<script>
+// 開場先藏起來：等版面整理好、字型載完才顯示，避免先閃一下原始樣子；深淺色也在這裡先決定好
+(function(){var R=document.documentElement;R.classList.add('boot');
+ var t=null;try{t=localStorage.getItem('kt-theme')}catch(e){}
+ var q=new URLSearchParams(location.search).get('now')||(location.hash.match(/now=([\dT:-]+)/)||[])[1]||'',m=q.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/),y,mo,d,mi;
+ if(m){y=+m[1];mo=+m[2];d=+m[3];mi=m[4]*60+ +m[5]}else{var n=new Date(Date.now()+9*36e5);y=n.getUTCFullYear();mo=n.getUTCMonth()+1;d=n.getUTCDate();mi=n.getUTCHours()*60+n.getUTCMinutes()}
+ var di=Math.round((Date.UTC(y,mo-1,d)-Date.UTC(2027,0,13))/864e5),au=di>=0&&di<=7&&(mi>=1032+Math.min(7,Math.max(0,di))||mi<425);
+ if(t?t==='dark':au)R.classList.add('night');
+ window.__bootDone=function(){R.classList.remove('boot')};setTimeout(window.__bootDone,2500)})();
+</script>
+<style>html.boot body{opacity:0}body{transition:opacity .2s ease}html.night{background:#0d1422}</style>
 <title>關西八日行程</title>
 <meta name="claude:search" content="一份 8 天 7 夜的日本關西旅行行程表，依序住大阪、京都、神戶。逐日列出時間、景點、交通、票價與小提醒，旅途中會標出現在進行到哪一站。另有一月氣溫雨量資料與可勾選的行李清單，像一本旅遊手冊或旅のしおり。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1639,6 +1650,7 @@ html.night #thmbtn .moon{opacity:0;transform:rotate(90deg) scale(.4)}
 </style>
 <script>document.getElementById('thmbtn').addEventListener('click',()=>window.__thmToggle&&window.__thmToggle())</script>
 <script>window.__thmToggle&&document.documentElement.classList.contains('night')&&(()=>{const tb=document.getElementById('thmbtn');tb.setAttribute('aria-pressed','true');tb.querySelector('em').textContent='淺色'})()</script>
+<script>Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1200))]).then(()=>requestAnimationFrame(()=>window.__bootDone&&window.__bootDone()))</script>
 <script>
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
  // 有新版行程：底部滑出提示，點一下就換

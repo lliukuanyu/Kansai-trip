@@ -1544,8 +1544,9 @@ secs.forEach(s=>io.observe(s));setTimeout(()=>ready=true,1200)}
 </script>
 <style>
 /* ===== 卡片依序浮上來（只跑一次） ===== */
-html.js-rise .flow>.box.rv,html.js-rise .flow>.box{opacity:0;transform:translate3d(0,26px,0);transition:opacity .6s ease var(--rd,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--rd,0s)}
-html.js-rise .box.rv .sched>li:not(.tl):not(.tlh),html.js-rise .box .sched>li:not(.tl):not(.tlh),html.js-rise .box.rv .con,html.js-rise .con{opacity:0;transform:translate3d(0,18px,0);transition:opacity .5s ease var(--rd,0s),transform .6s cubic-bezier(.2,.8,.2,1) var(--rd,0s)}
+html.js-rise .flow>.box.rv,html.js-rise .flow>.box{opacity:0;transition:opacity .6s ease var(--rd,0s)}
+html.js-rise .con{opacity:0;transition:opacity .5s ease var(--rd,0s)}
+html.js-rise .box.rv .sched>li:not(.tl):not(.tlh),html.js-rise .box .sched>li:not(.tl):not(.tlh){opacity:0;transform:translate3d(0,18px,0);transition:opacity .5s ease var(--rd,0s),transform .6s cubic-bezier(.2,.8,.2,1) var(--rd,0s)}
 html.js-rise .flow>.box.up,html.js-rise .box.rv .sched>li.up:not(.tl):not(.tlh),html.js-rise .box .sched>li.up:not(.tl):not(.tlh),html.js-rise .box.rv .con.up,html.js-rise .con.up{opacity:1;transform:none}
 html.js-rise .up.upd{transition:none!important;transform:none!important}
 </style>

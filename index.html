@@ -1652,20 +1652,7 @@ html.night #thmbtn .moon{opacity:0;transform:rotate(90deg) scale(.4)}
 <script>window.__thmToggle&&document.documentElement.classList.contains('night')&&(()=>{const tb=document.getElementById('thmbtn');tb.setAttribute('aria-pressed','true');tb.querySelector('em').textContent='淺色'})()</script>
 <script>Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1200))]).then(()=>requestAnimationFrame(()=>window.__bootDone&&window.__bootDone()))</script>
 <script>
-if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
- // 有新版行程：底部滑出提示，點一下就換
- const up=()=>{if(document.getElementById('uptoast'))return;const t=document.createElement('button');t.id='uptoast';t.type='button';t.innerHTML='<b>行程已更新</b><span>點一下換成新版</span>';t.onclick=()=>location.reload();document.body.appendChild(t);requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('on')))};
- navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='updated')up()});
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(window.__swHad)up()});navigator.serviceWorker.ready.then(()=>{window.__swHad=!!navigator.serviceWorker.controller})}
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
-<style>
-#uptoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:95;display:flex;align-items:center;gap:10px;padding:11px 18px;border:0;border-radius:999px;background:#111418;color:#fff;font:inherit;font-size:14px;box-shadow:0 10px 26px rgba(0,0,0,.3);transform:translate(-50%,140%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .3s;cursor:pointer}
-#uptoast.on{transform:translate(-50%,0);opacity:1}
-#uptoast b{font-weight:800;color:#FFD400}
-#uptoast span{font-weight:600}
-#uptoast::before{content:"";width:8px;height:8px;border-radius:50%;background:#4BE38B;box-shadow:0 0 0 0 rgba(75,227,139,.6);animation:uppulse 1.6s ease-out infinite}
-@keyframes uppulse{100%{box-shadow:0 0 0 8px rgba(75,227,139,0)}}
-@media (prefers-reduced-motion:reduce){#uptoast{transition:none}#uptoast::before{animation:none}}
-</style>
 </body>
 </html>
